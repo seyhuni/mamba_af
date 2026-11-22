@@ -1,0 +1,48 @@
+{
+  "n_records": 1680,
+  "n_errors": 0,
+  "ecg_gb": 8.27,
+  "fs": 100,
+  "band_hz": [
+    0.5,
+    40.0
+  ],
+  "filter_order": 4,
+  "per_dataset": {
+    "cpsc2021_1.0.0": {
+      "records": 1425,
+      "with_signal": 1425,
+      "with_rhythm": 1425,
+      "hours": 480.1851236111111,
+      "beats": 2122819
+    },
+    "shdb-af_1.0.1": {
+      "records": 128,
+      "with_signal": 128,
+      "with_rhythm": 98,
+      "hours": 3050.3769444444442,
+      "beats": 13532134
+    },
+    "ltafdb_1.0.0": {
+      "records": 84,
+      "with_signal": 84,
+      "with_rhythm": 84,
+      "hours": 1960.6,
+      "beats": 8995973
+    },
+    "afdb_1.0.0": {
+      "records": 25,
+      "with_signal": 23,
+      "with_rhythm": 25,
+      "hours": 254.27938222222224,
+      "beats": 1223170
+    },
+    "nsrdb_1.0.0": {
+      "records": 18,
+      "with_signal": 18,
+      "with_rhythm": 18,
+      "hours": 437.49333333333334,
+      "beats": 1729629
+    }
+  }
+}

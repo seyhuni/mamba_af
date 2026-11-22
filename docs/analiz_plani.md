@@ -1,0 +1,183 @@
+# Analiz planı
+
+**Çalışma:** Uzun süreli EKG'de paroksismal AF ataklarının tespiti: seçici durum-uzay modeli (Mamba) ve spiking sinir ağı.
+
+**Durum:** Taslak. `python src\freeze_plan.py` çalıştırıldığında dondurulur; dondurma tarihi ve dosya özetleri `docs/analiz_plani_dondurma.json` dosyasına ve git geçmişine yazılır. Dondurmadan sonra yapılan her değişiklik bölüm 14'e "plan dışı" olarak işlenir.
+
+Bu plan hiçbir model eğitilmeden önce yazılmıştır. Dayandığı bilgiler: Faz 0 keşifsel analizi (`docs/faz_0_rapor.md`) ve Faz 1 literatür taraması (`docs/faz_1_rapor.md`).
+
+## 1. Araştırma sorusu ve hipotezler
+
+Soru: Saatler süren dinamik EKG kayıtlarında AF ataklarının başlangıç ve bitişini tespit etmede (a) uzun bağlamı doğrusal maliyetle işleyen Mamba, kısa pencereli ve dikkat tabanlı modellerden daha doğru ve veri tabanları arasında daha iyi genellenebilir mi; (b) aynı görevi yapan bir spiking ağ, kabul edilebilir bir doğruluk kaybıyla ne kadar enerji tasarrufu sağlar?
+
+| | Hipotez | Sınama |
+|---|---|---|
+| H1 | Uzun bağlamlı Mamba, kısa bağlamlı modellerden atak düzeyinde daha doğrudur; fark kısa ataklarda belirgindir | Birincil uç noktalarda (bölüm 8) uzun bağlamlı Mamba ile (i) aynı mimarinin 30 sn bağlamlı sürümü ve (ii) çapraz doğrulamada en iyi temel model arasındaki eşleştirilmiş fark; atak süresi katmanlarında atak duyarlılığı |
+| H2 | CPSC2021'de eğitilen Mamba, dış veri tabanlarına temel modellerden daha iyi genellenir | Dış setlerde atak düzeyi F1 farkı; iç çapraz doğrulama ile dış sonuç arasındaki düşüş |
+| H3 | Spiking ağ, en iyi sürekli modele göre küçük bir doğruluk kaybıyla büyük enerji tasarrufu sağlar | Dış atak düzeyi F1'de eşdeğerlik altı olmama (sınır 0,05 mutlak); tahmini enerji oranı; doğruluk-enerji Pareto eğrisi |
+
+Olumsuz sonuçlar da aynı ayrıntıyla raporlanır.
+
+## 2. Veri ve roller
+
+| Veri tabanı | Rol | Kullanılan kayıt | Not |
+|---|---|---|---|
+| CPSC2021 | Eğitim, çapraz doğrulama, iç test | 1.425 kayıt, 105 hasta | `RECORDS` dosyasında listelenen 11 kayıt arşivde yok; kullanılamıyor |
+| SHDB-AF | Dış doğrulama 1 | Ritim etiketli 98 kayıt | Etiketsiz 30 kayıt değerlendirmeye girmez |
+| LTAFDB | Dış doğrulama 2 | 84 kayıt | |
+| AFDB | Dış doğrulama 3 | Ham EKG modelleri: 23 kayıt; RR modelleri: 25 kayıt | 00735 ve 03665 kayıtlarının sinyali yok |
+| NSRDB | Yanlış alarm testi | 18 kayıt | Tamamı AF dışı kabul edilir |
+
+Dış veri tabanları hiçbir ayar, eşik seçimi, erken durdurma ya da model seçimi kararında kullanılmaz. Bu setlerde ilk çalıştırma Faz 5'te, bütün modeller ve eşikler sabitlendikten sonra yapılır.
+
+## 3. Ön işleme
+
+Uygulama: `src/faz2_preprocess.py`. Sabitler: `src/common.py`.
+
+1. **Kanallar:** Her kaydın ilk iki kanalı saklanır.
+2. **Eksik örnekler:** Doğrusal ara değerleme ile doldurulur; ilgili 10 sn'lik pencere kalite işareti alır.
+3. **Filtre:** Özgün örnekleme frekansında 4. dereceden Butterworth bant geçiren, 0,5-40 Hz, sıfır fazlı (ileri-geri).
+4. **Yeniden örnekleme:** Çok fazlı (polyphase) yöntemle **100 Hz**. Oranlar: 200 Hz için 1/2, 250 Hz için 2/5, 128 Hz için 25/32.
+5. **Saklama:** int16, 1 mikrovolt çözünürlük, ±32,767 mV'ta kırpma.
+6. **Kalite işareti:** 10 sn'lik pencere ve kanal başına. Düz: standart sapma < 10 µV. Yüksek genlik: tepe-tepe > 10 mV. Eksik: ara değerlenmiş örnek içeriyor. **Sinyal kaybı:** pencere iki kanalda birden düz.
+7. **Normalizasyon (model girdisinde):** Kanal, kaydın kendi standart sapmasına bölünür (±5 mV kırpma sonrası hesaplanır, alt sınır 10 µV). Yalnızca kaydın kendi sinyali kullanılır; başka kayıtlardan ya da etiketlerden istatistik alınmaz. Öğrenilen her ölçekleyici (ör. öznitelik ölçekleme) yalnızca ilgili eğitim katında hesaplanır.
+
+Gerekçe: 100 Hz, 0,5-40 Hz bandını taşımak için yeterlidir, eğitim setinin frekansının tam yarısıdır ve hesap ile disk yükünü yarıya indirir. RR aralıkları EKG'den değil veri tabanlarının özgün çözünürlükteki vuruş etiketlerinden alındığı için yeniden örneklemeden etkilenmez.
+
+## 4. Etiket kuralları
+
+Uygulama: `src/labels.py`. Her zaman dilimi üç değerden birini alır: AF (1), AF dışı (0), yok sayılan (-1). Yok sayılan bölgeler ne ödül ne ceza getirir.
+
+**CPSC2021:** Resmî yarışma tanımı değiştirilmeden kullanılır. `(AFIB` ve `(AFL` ile başlayan aralıklar AF, diğer her şey AF dışıdır. Ritim işareti olmayan kayıtlar AF dışıdır.
+
+**NSRDB:** Tamamı AF dışı.
+
+**SHDB-AF, LTAFDB, AFDB (birincil kural):**
+
+- `(AFIB` aralıkları AF.
+- `(AFL` aralıkları **yok sayılır**. Gerekçe: eğitim verisinde AFL toplam 0,44 saat ve tek bir hastada yoğunlaşmış; modelin AFL'yi öğrenmesi beklenemez, AFL'yi AF dışı saymak ise klinik olarak yanıltıcı olur.
+- İlk ritim işaretinden önceki bölüm yok sayılır (LTAFDB kayıt 64'te bu bölüm yaklaşık 18,9 saat).
+- Diğer bütün ritimler (N, SBR, SVTA, AT, J, B, T, VT, IVR, AB, PAT, NOD) AF dışı.
+- **Atak tanımının uyumlanması:** CPSC2021'de bir atak en az 5 vuruş içerir. Dış setler aynı tanıma getirilir: (i) iki AF aralığı arasında kalan ve 5 vuruştan az içeren AF dışı boşluk AF sayılır; (ii) 5 vuruştan az içeren AF aralığı yok sayılır. Vuruş sayıları veri tabanının kendi vuruş etiketlerinden alınır.
+
+**Sinyal kaybı (CPSC2021 dışındaki bütün setler):** İki kanalda birden düz olan 10 sn'lik pencereler yok sayılır. Gerekçe: bu bölümlerde EKG yoktur (ör. NSRDB 16265 kaydının son yaklaşık 3,2 saati düz çizgidir ve içinde hiç vuruş etiketi yoktur); değerlendirmeye katılırlarsa saat başına yanlış alarm ve özgüllük olduğundan iyi görünür. Tek kanalda düz ya da gürültülü pencereler birincil analizde değerlendirmede kalır. CPSC2021'de resmî skor tanımı gereği hiçbir bölüm dışlanmaz.
+
+**Duyarlılık analizleri:** (a) AFL = AF; (b) AFL = AF dışı; (c) klinik atak tanımı: 30 sn'den kısa boşluklar birleştirilir ve yalnızca 30 sn ve üzeri ataklar puanlanır.
+
+**Vuruş etiketi kaynakları:** CPSC2021, LTAFDB, NSRDB: `.atr`; SHDB-AF: `.qrs`; AFDB: varsa `.qrsc`, yoksa `.qrs`. SHDB-AF ve AFDB'de vuruşlar otomatik dedektör çıktısıdır; bu bir sınırlılıktır (bölüm 13).
+
+## 5. Bölme
+
+Uygulama: `src/faz2_make_splits.py`. Dosya: `configs/splits/cpsc2021_splits.json`. Tohum: 20261122.
+
+- Birim **hastadır**; bir hastanın bütün kayıtları aynı bölümdedir.
+- 105 hasta 6 bölüme ayrılır: bölüm 0 **iç test** (17 hasta), bölüm 1-5 **5 katlı çapraz doğrulama** (88 hasta).
+- Katmanlama hasta sınıfına göredir: paroksismal (en az bir paroksismal kaydı olan, 24 hasta), kalıcı (30), AF dışı (51). AFL içeren iki hasta (25 ve 79) ayrı bir tabakadır; böylece aynı bölüme düşemezler.
+- Tabaka içinde hastalar sıralanır (paroksismal: atak sayısı; diğerleri: toplam kayıt süresi) ve ardışık altışar hastalık bloklar altı bölüme rastgele dağıtılır.
+
+| Bölüm | Hasta | AF dışı | Kalıcı | Paroksismal | Kayıt | Paroksismal kayıt | Saat | Paroksismal atak |
+|---|---|---|---|---|---|---|---|---|
+| İç test | 17 | 8 | 5 | 4 | 269 | 47 | 78,5 | 113 |
+| Kat 1 | 16 | 8 | 5 | 3 | 260 | 39 | 88,6 | 71 |
+| Kat 2 | 19 | 9 | 5 | 5 | 211 | 43 | 85,5 | 257 |
+| Kat 3 | 17 | 8 | 5 | 4 | 259 | 39 | 70,9 | 106 |
+| Kat 4 | 18 | 9 | 5 | 4 | 212 | 30 | 81,9 | 60 |
+| Kat 5 | 18 | 9 | 5 | 4 | 214 | 31 | 74,7 | 70 |
+
+Kat 2'deki 257 atağın 183'ü 25 numaralı hastanın kısa AFL ataklarıdır.
+
+**Model geliştirme akışı:**
+
+1. Hiperparametre araması: model ailesi başına en çok 12 yapılandırma, yalnızca kat 1 ve kat 2 doğrulama katı olarak kullanılarak.
+2. Seçilen yapılandırma ile tam 5 katlı çapraz doğrulama; karar eşiği ve eğitim süresi (epok sayısı) kat dışı tahminlerden belirlenir.
+3. Son model: 88 geliştirme hastasının tamamıyla, sabit epok sayısıyla, 3 farklı tohumla eğitilir. İç test ve dış setlerde bildirilen ana sonuç, üç tohumun olasılık ortalamasıdır; tohumlar arası yayılım ayrıca verilir.
+
+İç test seti yalnızca Faz 5'te, eşikler sabitlendikten sonra açılır.
+
+## 6. Girdi temsilleri
+
+(i) Ham EKG, tek kanal, 100 Hz. (ii) RR aralığı dizisi. (iii) İkisi birlikte.
+
+Modeller tek kanal girdi alır. Eğitimde her örnek için iki kanaldan biri rastgele seçilir (derivasyondan bağımsızlık için). **Birincil değerlendirme her kaydın birinci kanalıyla yapılır.** İkincil: ikinci kanal ve iki kanalın olasılık ortalaması.
+
+## 7. Modeller ve adil karşılaştırma
+
+**Temel modeller:** (1) RR düzensizliği ve entropi öznitelikleri + XGBoost / lojistik regresyon; (2) 1B artık CNN (pencere tabanlı); (3) CNN + çift yönlü GRU; (4) yamalı Transformer; (5) yeniden uygulamalar: Wen ve Kang 2022 (RR-LSTM + dizi etiketleme + U-Net), Hu ve ark. 2023 (artık bloklar + Transformer kodlayıcı), yarışma birincisinden esinlenen derin artık ağ. Yeniden uygulamalar bu plandaki ön işleme ve bölmelere uyarlanır; özgün çalışmalarla birebir aynı olmadıkları belirtilir.
+
+**Önerilen modeller:** (6) yerel CNN kodlayıcı + çok katmanlı Mamba blokları, zaman adımı başına AF olasılığı, akışlı (durumunu taşıyan) çıkarım. Birincil sürüm tek yönlüdür (nedensel); çift yönlü sürüm ablasyondur. (7) LIF nöronlu, vekil gradyanla eğitilen spiking ağ; isteğe bağlı olarak Mamba'dan bilgi damıtma.
+
+**Bütün modeller için ortak:** aynı bölmeler, aynı ön işleme, aynı ayar bütçesi (12 yapılandırma), aynı son işlem.
+
+**Ortak son işlem (sabit):**
+
+1. Olasılık, modele özgü tek bir eşik ile ikiliye çevrilir. Eşik 0,05-0,95 aralığında 0,05 adımla taranır ve kat dışı tahminlerde resmî skoru en yüksek yapan değer seçilir.
+2. İki AF bölgesi arasındaki 3 sn'den kısa AF dışı boşluklar doldurulur.
+3. 3 sn'den kısa AF bölgeleri silinir.
+4. Yalnızca resmî skor için: tahmin edilen AF süresi kaydın %95'ini aşıyorsa kayıt kalıcı AF sayılır ve tek atak olarak kaydın tamamı bildirilir.
+
+2-4. adımlardaki sabitler (3 sn, 3 sn, %95) hiçbir model için ayarlanmaz.
+
+## 8. Uç noktalar
+
+**Birincil (iki tane):**
+
+- **P1:** CPSC2021 resmî skoru U, iç test setinde.
+- **P2:** Dış veri tabanlarında atak düzeyi F1 (bölüm 9.2); SHDB-AF, LTAFDB ve AFDB değerlerinin aritmetik ortalaması.
+
+**İkincil:** kat dışı (çapraz doğrulama) resmî skor; resmî skorun aynı kayıtlardaki kusursuz tahmin skoruna oranı (açık verinin tamamında kusursuz tahmin U = 2,6168 verir); her dış veri tabanı için ayrı ayrı atak düzeyi F1, duyarlılık ve pozitif öngörü değeri; uç nokta F1 (bölüm 9.3); süre düzeyi duyarlılık, özgüllük, F1; AF yükü hatası; NSRDB'de saat başına yanlış alarm; CPSC2021'de üç sınıflı kayıt sınıflandırma; atak süresi katmanlarında (< 30 sn, 30 sn - 5 dk, > 5 dk) atak duyarlılığı; verimlilik ölçüleri (bölüm 12).
+
+## 9. Metrik tanımları
+
+Değerlendirme zaman çizelgesi, etiketi -1 olmayan zamandır. Yok sayılan bölgeler hem referans hem tahmin ataklarını keser.
+
+1. **Resmî skor U:** `src/cpsc2021_score.py`, yarışmanın `score_2021.py` kodundan taşınmıştır; mantık değişmemiştir. Eşdeğerliği `src/faz2_checks.py` ile sınanır. Tahmin uç noktaları 100 Hz'ten özgün 200 Hz örnek indekslerine çevrilerek puanlanır.
+2. **Atak düzeyi F1:** Referans ve tahmin atakları, kesişim/birleşim (IoU) oranı en yüksek çiftten başlayarak bire bir eşleştirilir. IoU ≥ 0,5 olan eşleşme doğru pozitiftir; eşleşmeyen referans atakları yanlış negatif, eşleşmeyen tahmin atakları yanlış pozitiftir. Veri tabanı içinde ataklar kayıtlar üzerinden havuzlanır.
+3. **Uç nokta F1:** Başlangıç ve bitiş noktaları ayrı olaylar olarak ele alınır. Bir tahmin noktası, aynı türden bir referans noktasına ±5 sn içinde bire bir eşleşirse doğrudur. Duyarlılık analizi: ±2 sn ve ±10 sn.
+4. **Süre düzeyi:** Saniye ağırlıklı duyarlılık, özgüllük, pozitif öngörü değeri, F1.
+5. **AF yükü:** Kayıt başına AF süresi / değerlendirilen süre. Ortalama mutlak hata (yüzde puanı) ve Bland-Altman yanlılığı ile uyum sınırları.
+6. **Yanlış alarm (NSRDB):** Saat başına tahmin edilen atak sayısı ve saat başına yanlış AF dakikası.
+7. **Kayıt sınıfı (CPSC2021):** Resmî koddaki kuralla türetilen üç sınıf için doğruluk ve makro F1; AF var/yok için duyarlılık ve özgüllük.
+
+Bütün metrikler %95 güven aralığıyla verilir (bölüm 10).
+
+## 10. İstatistik
+
+- **Güven aralıkları:** Yüzdelik bootstrap, 10.000 yineleme. Yeniden örnekleme birimi CPSC2021'de hasta, dış setlerde kayıttır (veri tabanına göre katmanlı).
+- **Model karşılaştırmaları:** Aynı yeniden örneklemelerle eşleştirilmiş fark; iki yönlü p değeri bootstrap dağılımından.
+- **Çoklu karşılaştırma:** Holm düzeltmesi, aşağıdaki önceden tanımlı ailelerde.
+
+| Aile | Karşılaştırmalar | Uç nokta |
+|---|---|---|
+| H1 | Mamba (tam bağlam) - Mamba (30 sn bağlam); Mamba (tam bağlam) - çapraz doğrulamada en iyi temel model | P1 ve P2 (4 test) |
+| H2 | Mamba (tam bağlam) - her temel model | P2 (temel model sayısı kadar test) |
+| H3 | Spiking ağ - çapraz doğrulamada en iyi sürekli model | P2; tek yönlü, sınır -0,05 |
+
+"En iyi temel model" ve "en iyi sürekli model", kat dışı resmî skora göre, iç test ve dış setler açılmadan önce belirlenir. Bu aileler dışındaki bütün karşılaştırmalar keşifsel olarak işaretlenir.
+
+## 11. Ablasyonlar
+
+1. **Bağlam uzunluğu:** 30 sn, 5 dk, 30 dk, tam kayıt. İlk üçünde model o uzunlukta parçalarla eğitilir ve çıkarımda durum her parçada sıfırlanır (yarı yarıya örtüşen pencereler, olasılık ortalaması). "Tam kayıt"ta model 30 dakikalık parçalarla eğitilir, çıkarımda durum kayıt boyunca taşınır. CPSC2021 kayıtlarının çoğu kısa olduğundan (30 dakikayı geçen 335 kayıt) bu ablasyonun asıl okunacağı yer dış setlerdir.
+2. **Girdi temsili:** ham EKG, RR, ikisi birlikte.
+3. **Mamba blok sayısı** ve tek yönlü / çift yönlü tarama.
+4. **Spiking ağ:** zaman adımı sayısı, eşik değeri, girdi kodlaması (RR, delta kodlanmış EKG), damıtma var / yok.
+5. **Kalite:** Birincil analizde yalnızca sinyal kaybı pencereleri (bölüm 4) dışlanır. Duyarlılık analizi: değerlendirilen kanalda kalite işareti taşıyan bütün pencereler değerlendirme dışı.
+
+## 12. Verimlilik ve enerji
+
+Parametre sayısı; saniyelik EKG başına çarpma-toplama (MAC) sayısı; tepe GPU belleği; bu donanımda (RTX 5060 Ti, 16 GB) işlem hızı ve gecikme. Spiking ağ için ateşleme oranı, sinaptik işlem (SOP) sayısı ve 45 nm için işlem başına enerji değerleriyle tahmini enerji. Enerji sabitlerinin birincil kaynağı Faz 4'te doğrulanıp bu belgeye atıf olarak eklenir (plan dışı sayılmaz). Gerçek donanımda ölçüm yapılmadığı her sunumda belirtilir.
+
+## 13. Bilinen sınırlılıklar
+
+- İç test setinde 17 hasta, bunların 4'ü paroksismal; P1 için güven aralığı geniş olacaktır.
+- CPSC2021 gizli test seti yayımlanmadı; P1, yarışma sıralamasındaki değerlerle doğrudan karşılaştırılamaz. Açık veride kusursuz tahminin skoru 2,6168 iken yarışma birincisinin gizli test ortalaması 3,2275'tir; yani iki veri kümesinin kayıt bileşimi farklıdır.
+- Sıfır fazlı filtre nedensel değildir; gerçek zamanlı kullanım iddiası ayrıca nedensel filtreyle sınanmadıkça yapılmaz.
+- SHDB-AF ve AFDB'de vuruş etiketleri otomatik dedektör çıktısıdır.
+- SHDB-AF'te 128 kayıt 122 kişiye aittir; dış setlerde yeniden örnekleme kayıt düzeyindedir.
+- SHDB-AF dosyalarında 794 `(AFIB` işareti var; kaynak sayfası 809 bildiriyor (nedeni doğrulanamadı).
+- Dış setlerde AFL birincil analizde yok sayılır; sonuçlar "AF" içindir, "AF/AFL" için değil.
+
+## 14. Plan dışı değişiklikler
+
+Dondurmadan sonra yapılan her değişiklik buraya tarih, gerekçe ve etkilenen sonuçlarla yazılır.
+
+_Henüz yok._

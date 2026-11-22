@@ -1,0 +1,14 @@
+# Faz 0 paketleri. PyTorch burada YOK: GPU derlemesi ayrı komutla kurulur (KOMUTLAR.md, Adım 3).
+# Kurulumdan sonra tam sürümler "pip freeze > requirements.txt" ile sabitlenir.
+wfdb
+numpy
+scipy
+pandas
+pyarrow
+scikit-learn
+xgboost
+matplotlib
+statsmodels
+pyyaml
+snntorch
+tqdm

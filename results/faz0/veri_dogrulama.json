@@ -1,0 +1,112 @@
+[
+  {
+    "dataset": "cpsc2021_1.0.0",
+    "source_zip": "VERI\\cpsc2021_1.0.0\\cpsc2021_1.0.0.zip",
+    "archive_bytes": 1113858872,
+    "archive_sha256": "dc507fcb3542c6ccf630adc058f8f2d8d2ae29406d70b5c6354873695440fb50",
+    "archive_sha256_expected": null,
+    "archive_sha256_match": null,
+    "zip_wrapper_folder_removed": "paroxysmal-atrial-fibrillation-events-detection-from-dynamic-ecg-recordings-the-4th-china-physiological-signal-challenge-2021-1.0.0/",
+    "zip_members": 4294,
+    "zip_crc_verified": true,
+    "extracted_bytes": 1392566649,
+    "manifest_entries": 4293,
+    "sha256_verified_members": 4293,
+    "sha256_mismatched_members": [],
+    "manifest_missing_in_zip": [],
+    "unmanifested_members": [
+      "paroxysmal-atrial-fibrillation-events-detection-from-dynamic-ecg-recordings-the-4th-china-physiological-signal-challenge-2021-1.0.0/SHA256SUMS.txt"
+    ],
+    "extracted_to": "data\\raw\\cpsc2021_1.0.0\\extracted",
+    "seconds": 9.0,
+    "status": "ok"
+  },
+  {
+    "dataset": "shdb-af_1.0.1",
+    "source_zip": "VERI\\shdb-af_1.0.1\\shdb-af_1.0.1.zip",
+    "archive_bytes": 7816783253,
+    "archive_sha256": "50539ae06cb0695f8e4f682b4cdb4297f6d966ad27b808805d169aba13fa2834",
+    "archive_sha256_expected": "50539ae06cb0695f8e4f682b4cdb4297f6d966ad27b808805d169aba13fa2834",
+    "archive_sha256_match": true,
+    "zip_wrapper_folder_removed": "shdb-af-a-japanese-holter-ecg-database-of-atrial-fibrillation-1.0.1/",
+    "zip_members": 489,
+    "zip_crc_verified": true,
+    "extracted_bytes": 8887271676,
+    "manifest_entries": 488,
+    "sha256_verified_members": 488,
+    "sha256_mismatched_members": [],
+    "manifest_missing_in_zip": [],
+    "unmanifested_members": [
+      "shdb-af-a-japanese-holter-ecg-database-of-atrial-fibrillation-1.0.1/SHA256SUMS.txt"
+    ],
+    "extracted_to": "data\\raw\\shdb-af_1.0.1\\extracted",
+    "seconds": 38.8,
+    "status": "ok"
+  },
+  {
+    "dataset": "ltafdb_1.0.0",
+    "source_zip": "VERI\\ltafdb_1.0.0\\ltafdb_1.0.0.zip",
+    "archive_bytes": 1776262655,
+    "archive_sha256": "f23317afe0da5df044823465d21dfba6aeaafcab1219fe53706128fd86731d56",
+    "archive_sha256_expected": "f23317afe0da5df044823465d21dfba6aeaafcab1219fe53706128fd86731d56",
+    "archive_sha256_match": true,
+    "zip_wrapper_folder_removed": "files/",
+    "zip_members": 340,
+    "zip_crc_verified": true,
+    "extracted_bytes": 3649578582,
+    "manifest_entries": 339,
+    "sha256_verified_members": 339,
+    "sha256_mismatched_members": [],
+    "manifest_missing_in_zip": [],
+    "unmanifested_members": [
+      "files/SHA256SUMS.txt"
+    ],
+    "extracted_to": "data\\raw\\ltafdb_1.0.0\\extracted",
+    "seconds": 13.3,
+    "status": "ok"
+  },
+  {
+    "dataset": "afdb_1.0.0",
+    "source_zip": "VERI\\afdb_1.0.0\\afdb_1.0.0.zip",
+    "archive_bytes": 461033254,
+    "archive_sha256": "1f19cb2ac53b6d847f304cbd4bd11e7db32978c529213f88407e09053d8c817b",
+    "archive_sha256_expected": "1f19cb2ac53b6d847f304cbd4bd11e7db32978c529213f88407e09053d8c817b",
+    "archive_sha256_match": true,
+    "zip_wrapper_folder_removed": "files/",
+    "zip_members": 156,
+    "zip_crc_verified": true,
+    "extracted_bytes": 635350603,
+    "manifest_entries": 155,
+    "sha256_verified_members": 155,
+    "sha256_mismatched_members": [],
+    "manifest_missing_in_zip": [],
+    "unmanifested_members": [
+      "files/SHA256SUMS.txt"
+    ],
+    "extracted_to": "data\\raw\\afdb_1.0.0\\extracted",
+    "seconds": 2.9,
+    "status": "ok"
+  },
+  {
+    "dataset": "nsrdb_1.0.0",
+    "source_zip": "VERI\\nsrdb_1.0.0\\nsrdb_1.0.0.zip",
+    "archive_bytes": 611007827,
+    "archive_sha256": "89d5acd3b5bb8ba4ecf23154679cd6c59d6aa0dd9c48643cdc3e912117618540",
+    "archive_sha256_expected": "89d5acd3b5bb8ba4ecf23154679cd6c59d6aa0dd9c48643cdc3e912117618540",
+    "archive_sha256_match": true,
+    "zip_wrapper_folder_removed": "mit-bih-normal-sinus-rhythm-database-1.0.0/",
+    "zip_members": 97,
+    "zip_crc_verified": true,
+    "extracted_bytes": 610990291,
+    "manifest_entries": 96,
+    "sha256_verified_members": 96,
+    "sha256_mismatched_members": [],
+    "manifest_missing_in_zip": [],
+    "unmanifested_members": [
+      "mit-bih-normal-sinus-rhythm-database-1.0.0/SHA256SUMS.txt"
+    ],
+    "extracted_to": "data\\raw\\nsrdb_1.0.0\\extracted",
+    "seconds": 1.0,
+    "status": "ok"
+  }
+]

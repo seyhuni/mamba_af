@@ -1,0 +1,18 @@
+# ham ve işlenmiş veri (büyük, yeniden üretilebilir)
+VERI/
+data/
+# ortam
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# model ağırlıkları ve geçici dosyalar
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+*.part
+*.log
+# işletim sistemi
+Thumbs.db
+desktop.ini

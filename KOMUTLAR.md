@@ -1,0 +1,166 @@
+# Anaconda Prompt komutları
+
+Komutlar sırayla çalıştırılır. Her yeni Anaconda Prompt penceresinde önce şu iki satır yazılır:
+
+```bat
+cd /d "C:\Users\Workstation\Desktop\Makale\03_AF_Mamba_SNN"
+conda activate mlst
+```
+
+Faz 0 `mlst` ortamında çalıştırıldı (Python 3.11.17, PyTorch 2.7.1+cu128); sonraki fazlar da aynı ortamı kullanır. Aşağıdaki Faz 0 adımlarında geçen `mamba` ortam adı yerine `mlst` geçerlidir.
+
+---
+
+## Faz 0: kurulum ve veri hazırlığı
+
+### Adım 1. Klasöre geçin ve ekran kartını kontrol edin
+
+```bat
+cd /d "C:\Users\Workstation\Desktop\Makale\03_AF_Mamba_SNN"
+nvidia-smi
+```
+
+Tabloda ekran kartının adı, bellek miktarı ve sürücü sürümü görünmeli. RTX 50 serisi için sürücü 570 veya daha yeni olmalı. Komut bulunamazsa NVIDIA sürücüsü kurulu değildir.
+
+### Adım 2. Ortamı oluşturun (bir kez)
+
+```bat
+conda create -n mamba python=3.12 pip -y
+conda activate mamba
+python --version
+```
+
+Ortamın adı `mamba`; Anaconda'nın `envs` klasöründe oluşur ve yalnızca bu ortama kurulum yapılır. Satır başında `(mamba)` görünmeli ve sürüm `Python 3.12.x` olmalı.
+
+`conda create` kanal koşullarını kabul etmenizi isterse ekranda yazan `conda tos accept ...` komutlarını çalıştırıp `conda create` satırını yeniden deneyin.
+
+### Adım 3. PyTorch'un GPU derlemesini kurun (yaklaşık 3 GB indirir)
+
+```bat
+python -m pip install --upgrade pip
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+```
+
+### Adım 4. Diğer paketleri kurun ve sürümleri sabitleyin
+
+```bat
+pip install -r requirements-base.txt
+pip freeze > requirements.txt
+```
+
+### Adım 5. GPU testini çalıştırın
+
+```bat
+python src\faz0_check_gpu.py
+```
+
+Son satırda `SONUÇ: GPU KULLANIMA HAZIR` yazmalı. Yazmıyorsa ekrandaki çıktıyı Claude'a gönderin ve sonraki adımlara geçmeyin.
+
+### Adım 6. Veriyi kopyalayın, doğrulayın ve açın
+
+```bat
+python src\faz0_prepare_data.py
+```
+
+`VERI\` klasörüne dokunmaz; zip'leri `data\raw\` altına kopyalar, SHA-256 ile doğrular ve açar. Yaklaşık 11 GB kopyalanır; açılmış dosyalarla birlikte tahminen 25-35 GB yer tutar (komut başlarken boş alanı yazar). Süre diske bağlıdır (SSD'de tahminen 10-30 dakika). Yarıda kesilirse aynı komutu yeniden çalıştırın; biten veri setlerini atlar.
+
+Sonunda beş satırın hepsinde `ok` ve `Beş veri setinin tamamı doğrulandı ve açıldı.` yazmalı.
+
+Disk yeri darsa kopyalanan zip'leri açma sonrası silen sürüm (asıl zip'ler `VERI\` altında kalır):
+
+```bat
+python src\faz0_prepare_data.py --remove-zip-copy
+```
+
+### Adım 7. Keşifsel analizi çalıştırın
+
+```bat
+python src\faz0_eda.py
+```
+
+Bütün kayıtların başlıklarını, ritim etiketlerini ve sinyallerini okur (CPU işi; GPU kullanmaz). Süre tahminen 10-40 dakika. Çıktılar:
+
+- `docs\faz_0_rapor.md`: Faz 0 raporu
+- `results\eda\`: kayıt envanteri, ritim aralıkları, özet
+- `figures\eda\`: altı şekil
+
+Yalnızca hızlı bir ön bakış için (sinyal okumadan, birkaç dakika): `python src\faz0_eda.py --skip-quality`
+
+### Adım 8. Git deposunu başlatın (analiz planını Faz 2'de tarihli dondurmak için gerekli)
+
+```bat
+git --version
+```
+
+"git tanınmıyor" derse: `conda install -c conda-forge git -y`
+
+```bat
+git init
+git config user.name "Adınız Soyadınız"
+git config user.email "eposta@adresiniz"
+git add .gitignore requirements-base.txt requirements.txt KOMUTLAR.md PROMPT.md CLAUDE.md src docs results figures experiments
+git commit -m "Faz 0: kurulum, veri dogrulama, kesifsel analiz"
+```
+
+### Adım 9. Claude'a haber verin
+
+Sohbete **"Faz 0 komutları bitti"** yazın. Claude raporu ve sonuç dosyalarını klasörden kendisi okur; çıktı yapıştırmanız gerekmez. Bir adım hata verirse yalnızca o adımın ekran çıktısını gönderin.
+
+Faz 0 tamamlandı (22.11.2026). Faz 1 (literatür) Claude tarafından yapıldı; komut gerektirmedi.
+
+---
+
+## Faz 2: ön işleme, bölme ve analiz planı
+
+Bu fazda GPU kullanılmaz: iş dosya okuma ve filtreleme ağırlıklıdır, CPU'da paralel çalışır ve birkaç dakika sürer.
+
+### Adım 1. Eksik paket varsa kurun
+
+```bat
+pip install pyarrow
+```
+
+### Adım 2. Ön işleme, bölme doğrulaması ve kontroller (tek satır)
+
+```bat
+python src\faz2_preprocess.py && python src\faz2_make_splits.py && python src\faz2_checks.py
+```
+
+- `faz2_preprocess.py`: bütün kayıtları 100 Hz'e getirir, 0,5-40 Hz bant geçiren filtre uygular ve `data\processed\` altına yazar (yaklaşık 9 GB). Yarıda kesilirse aynı komut kaldığı yerden devam eder.
+- `faz2_make_splits.py`: kişi düzeyi bölmenin (`configs\splits\cpsc2021_splits.json`) birebir yeniden üretildiğini doğrular.
+- `faz2_checks.py`: taşınan resmî skor kodunu yarışmanın özgün koduyla karşılaştırır, etiket ve bölme istatistiklerini çıkarır, `docs\faz_2_rapor.md` raporunu yazar.
+
+Son satırda `SONUÇ: TÜM KONTROLLER GEÇTİ` yazmalı.
+
+### Adım 3. Claude'a haber verin
+
+Sohbete **"Faz 2 komutları bitti"** yazın. Claude raporu klasörden okur.
+
+### Adım 4. Analiz planını dondurun (Claude'un değerlendirmesinden ve sizin onayınızdan sonra)
+
+Önce `docs\analiz_plani.md` dosyasını okuyun. Uygunsa (ilk komut raporu son kurallarla yeniden üretir, ikincisi planı dondurur):
+
+```bat
+python src\faz2_checks.py && python src\freeze_plan.py
+```
+
+Bu komut planın ve bölmenin özet değerlerini `docs\analiz_plani_dondurma.json` dosyasına yazar ve git kuruluysa depoya işler. Git kurulu değilse önce `conda install -c conda-forge git -y` çalıştırın.
+
+---
+
+## Sonraki fazlar
+
+Eğitim komutları Faz 3'te bu dosyaya eklenecek.
+
+| Faz | İş | Nerede çalışır |
+|---|---|---|
+| 3 | Temel modeller: RR+XGBoost, CNN, CNN-GRU, Transformer, yeniden uygulamalar | İş istasyonu, GPU |
+| 4 | Mamba ve Spiking NN eğitimleri, ablasyonlar | İş istasyonu, GPU (en uzun bölüm) |
+| 5 | İç test, dış doğrulama, istatistik, verimlilik ölçümleri | İş istasyonu, GPU |
+| 6 | Makale taslağı ve tekrarlanabilirlik paketi | Claude + iş istasyonu |
+
+## Uzun işler için
+
+- Windows uyku modunu kapatın: Ayarlar > Sistem > Güç > Uyku: Hiçbir zaman.
+- Anaconda Prompt penceresini kapatmayın; pencere kapanırsa çalışan iş durur.
+- GPU kullanımını ikinci bir pencerede `nvidia-smi -l 5` ile izleyebilirsiniz.

@@ -1,0 +1,311 @@
+{
+  "integrity": {
+    "cpsc2021_1.0.0": {
+      "n": 1425,
+      "missing_files": 0,
+      "length_mismatch": 0,
+      "hours": 480.1851236111111,
+      "bad_win_pct_ch1_median": 0.0,
+      "bad_win_pct_ch1_max": 80.51948051948052,
+      "bad_win_pct_ch2_max": 16.666666666666664,
+      "clip_pct_max": 0.05165289256198347,
+      "nan_pct_max": 0.0,
+      "std_uv_ch1_median": 92.56102177478803
+    },
+    "shdb-af_1.0.1": {
+      "n": 128,
+      "missing_files": 0,
+      "length_mismatch": 0,
+      "hours": 3050.3769444444442,
+      "bad_win_pct_ch1_median": 0.0,
+      "bad_win_pct_ch1_max": 3.417602996254682,
+      "bad_win_pct_ch2_max": 0.32407407407407407,
+      "clip_pct_max": 0.0,
+      "nan_pct_max": 0.0,
+      "std_uv_ch1_median": 256.25844212612117
+    },
+    "ltafdb_1.0.0": {
+      "n": 84,
+      "missing_files": 0,
+      "length_mismatch": 0,
+      "hours": 1960.6,
+      "bad_win_pct_ch1_median": 0.3317770365344992,
+      "bad_win_pct_ch1_max": 33.33333333333333,
+      "bad_win_pct_ch2_max": 33.611111111111114,
+      "clip_pct_max": 0.0,
+      "nan_pct_max": 0.0,
+      "std_uv_ch1_median": 200.5338527802411
+    },
+    "afdb_1.0.0": {
+      "n": 23,
+      "missing_files": 0,
+      "length_mismatch": 0,
+      "hours": 234.27968888888898,
+      "bad_win_pct_ch1_median": 0.0,
+      "bad_win_pct_ch1_max": 0.6518196632265073,
+      "bad_win_pct_ch2_max": 0.2702702702702703,
+      "clip_pct_max": 0.0,
+      "nan_pct_max": 0.0,
+      "std_uv_ch1_median": 250.06232316147646
+    },
+    "nsrdb_1.0.0": {
+      "n": 18,
+      "missing_files": 0,
+      "length_mismatch": 0,
+      "hours": 437.49333333333334,
+      "bad_win_pct_ch1_median": 12.155479815934543,
+      "bad_win_pct_ch1_max": 20.402067777139575,
+      "bad_win_pct_ch2_max": 20.413555427914993,
+      "clip_pct_max": 0.0,
+      "nan_pct_max": 0.0,
+      "std_uv_ch1_median": 293.611961877848
+    }
+  },
+  "preprocess": {
+    "n_records": 1680,
+    "n_errors": 0,
+    "ecg_gb": 8.27,
+    "fs": 100,
+    "band_hz": [
+      0.5,
+      40.0
+    ],
+    "filter_order": 4,
+    "per_dataset": {
+      "cpsc2021_1.0.0": {
+        "records": 1425,
+        "with_signal": 1425,
+        "with_rhythm": 1425,
+        "hours": 480.1851236111111,
+        "beats": 2122819
+      },
+      "shdb-af_1.0.1": {
+        "records": 128,
+        "with_signal": 128,
+        "with_rhythm": 98,
+        "hours": 3050.3769444444442,
+        "beats": 13532134
+      },
+      "ltafdb_1.0.0": {
+        "records": 84,
+        "with_signal": 84,
+        "with_rhythm": 84,
+        "hours": 1960.6,
+        "beats": 8995973
+      },
+      "afdb_1.0.0": {
+        "records": 25,
+        "with_signal": 23,
+        "with_rhythm": 25,
+        "hours": 254.27938222222224,
+        "beats": 1223170
+      },
+      "nsrdb_1.0.0": {
+        "records": 18,
+        "with_signal": 18,
+        "with_rhythm": 18,
+        "hours": 437.49333333333334,
+        "beats": 1729629
+      }
+    }
+  },
+  "scorer": {
+    "status": "tamam",
+    "n_records": 400,
+    "n_comparisons": 1901,
+    "max_abs_diff": 0.0,
+    "n_mismatch": 0,
+    "mismatch_examples": [],
+    "n_both_raise": 0,
+    "n_only_one_raises": 0,
+    "one_raises_examples": [],
+    "seconds": 6.5
+  },
+  "ceiling": {
+    "U_all": 2.616842105263158,
+    "n": 1425,
+    "by_class": {
+      "AF dışı": {
+        "n": 721,
+        "U": 1.0
+      },
+      "kalıcı AF": {
+        "n": 475,
+        "U": 3.0
+      },
+      "paroksismal AF": {
+        "n": 229,
+        "U": 6.9126637554585155
+      }
+    },
+    "n_fail": 0,
+    "fail_examples": []
+  },
+  "labels": {
+    "cpsc2021_1.0.0": {
+      "primary": {
+        "n_records": 1425,
+        "n_records_with_af": 704,
+        "n_episodes": 1152,
+        "af_hours": 164.88192638888896,
+        "non_af_hours": 315.3031986111089,
+        "ignored_hours": 0.0,
+        "signal_loss_hours": 0.0,
+        "episode_median_s": 52.20749999999998,
+        "n_episodes_lt30s": 503,
+        "n_episodes_ge30s": 649
+      }
+    },
+    "shdb-af_1.0.1": {
+      "primary": {
+        "n_records": 98,
+        "n_records_with_af": 77,
+        "n_episodes": 739,
+        "af_hours": 455.98919861111125,
+        "non_af_hours": 1838.6514722222232,
+        "ignored_hours": 36.06960694444443,
+        "signal_loss_hours": 0.030555555555555555,
+        "episode_median_s": 61.51499999999942,
+        "n_episodes_lt30s": 260,
+        "n_episodes_ge30s": 479
+      },
+      "afl_pos": {
+        "n_records": 98,
+        "n_records_with_af": 77,
+        "n_episodes": 729,
+        "af_hours": 491.81326944444464,
+        "non_af_hours": 1838.6478541666675,
+        "ignored_hours": 0.24915416666666676,
+        "signal_loss_hours": 0.030555555555555555,
+        "episode_median_s": 60.215000000000146,
+        "n_episodes_lt30s": 255,
+        "n_episodes_ge30s": 474
+      },
+      "afl_neg": {
+        "n_records": 98,
+        "n_records_with_af": 77,
+        "n_episodes": 739,
+        "af_hours": 455.98919861111125,
+        "non_af_hours": 1874.471925000001,
+        "ignored_hours": 0.24915416666666676,
+        "signal_loss_hours": 0.030555555555555555,
+        "episode_median_s": 61.51499999999942,
+        "n_episodes_lt30s": 260,
+        "n_episodes_ge30s": 479
+      }
+    },
+    "ltafdb_1.0.0": {
+      "primary": {
+        "n_records": 84,
+        "n_records_with_af": 83,
+        "n_episodes": 3990,
+        "af_hours": 1011.7148828125,
+        "non_af_hours": 877.2202994791667,
+        "ignored_hours": 71.66481770833333,
+        "signal_loss_hours": 48.172222222222224,
+        "episode_median_s": 18.02734375,
+        "n_episodes_lt30s": 2405,
+        "n_episodes_ge30s": 1585
+      },
+      "afl_pos": {
+        "n_records": 84,
+        "n_records_with_af": 83,
+        "n_episodes": 3990,
+        "af_hours": 1011.7148828125,
+        "non_af_hours": 877.2202994791667,
+        "ignored_hours": 71.66481770833333,
+        "signal_loss_hours": 48.172222222222224,
+        "episode_median_s": 18.02734375,
+        "n_episodes_lt30s": 2405,
+        "n_episodes_ge30s": 1585
+      },
+      "afl_neg": {
+        "n_records": 84,
+        "n_records_with_af": 83,
+        "n_episodes": 3990,
+        "af_hours": 1011.7148828125,
+        "non_af_hours": 877.2202994791667,
+        "ignored_hours": 71.66481770833333,
+        "signal_loss_hours": 48.172222222222224,
+        "episode_median_s": 18.02734375,
+        "n_episodes_lt30s": 2405,
+        "n_episodes_ge30s": 1585
+      }
+    },
+    "afdb_1.0.0": {
+      "primary": {
+        "n_records": 25,
+        "n_records_with_af": 25,
+        "n_episodes": 295,
+        "af_hours": 95.12418888888888,
+        "non_af_hours": 157.49580999999998,
+        "ignored_hours": 1.6593833333333328,
+        "signal_loss_hours": 0.022222222222222223,
+        "episode_median_s": 99.3080000000009,
+        "n_episodes_lt30s": 62,
+        "n_episodes_ge30s": 233
+      },
+      "afl_pos": {
+        "n_records": 25,
+        "n_records_with_af": 25,
+        "n_episodes": 289,
+        "af_hours": 96.75672222222222,
+        "non_af_hours": 157.49580999999998,
+        "ignored_hours": 0.026849999999999995,
+        "signal_loss_hours": 0.022222222222222223,
+        "episode_median_s": 100.44400000000132,
+        "n_episodes_lt30s": 60,
+        "n_episodes_ge30s": 229
+      },
+      "afl_neg": {
+        "n_records": 25,
+        "n_records_with_af": 25,
+        "n_episodes": 295,
+        "af_hours": 95.12418888888888,
+        "non_af_hours": 159.12834333333333,
+        "ignored_hours": 0.026849999999999995,
+        "signal_loss_hours": 0.022222222222222223,
+        "episode_median_s": 99.3080000000009,
+        "n_episodes_lt30s": 62,
+        "n_episodes_ge30s": 233
+      }
+    },
+    "nsrdb_1.0.0": {
+      "primary": {
+        "n_records": 18,
+        "n_records_with_af": 0,
+        "n_episodes": 0,
+        "af_hours": 0.0,
+        "non_af_hours": 384.69055555555553,
+        "ignored_hours": 52.80277777777778,
+        "signal_loss_hours": 52.80277777777778,
+        "episode_median_s": null,
+        "n_episodes_lt30s": 0,
+        "n_episodes_ge30s": 0
+      }
+    }
+  },
+  "split": {
+    "reproduced": true,
+    "test_patients": [
+      1,
+      8,
+      12,
+      17,
+      18,
+      24,
+      32,
+      34,
+      52,
+      54,
+      55,
+      56,
+      64,
+      66,
+      79,
+      83,
+      99
+    ],
+    "n_records_without_part": 0
+  }
+}

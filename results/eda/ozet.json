@@ -1,0 +1,781 @@
+{
+  "cpsc2021_1.0.0": {
+    "n_records": 1425,
+    "n_with_signal": 1425,
+    "n_with_rhythm_ann": 1425,
+    "fs": "200",
+    "n_sig": "2",
+    "sig_names": "I;II (x1425)",
+    "units": "mV;mV",
+    "total_hours": 480.1851236111111,
+    "dur_median_min": 9.261500000000002,
+    "dur_min_min": 0.13958333333333334,
+    "dur_max_min": 411.11041666666665,
+    "annotated_hours": 480.1851236111111,
+    "n_records_with_af": 682,
+    "n_af_episodes": 968,
+    "af_hours": 164.44326805555556,
+    "af_burden_overall_pct": 34.24580645458181,
+    "n_afl_episodes": 184,
+    "afl_hours": 0.4386583333333333,
+    "n_beats": 2122819,
+    "beat_sources": "atr (x1425)",
+    "af_ep_median_s": 107.405,
+    "af_ep_q1_s": 14.52875,
+    "af_ep_q3_s": 463.92125,
+    "af_ep_min_s": 1.14,
+    "af_ep_max_s": 24666.62,
+    "n_af_ep_lt30s": 327,
+    "n_af_ep_lt5min": 658,
+    "n_af_ep_ge30min": 67,
+    "label_hours": {
+      "etiketsiz": 294.6552541666667,
+      "AFIB": 164.44326805555556,
+      "N": 20.647944444444445,
+      "AFL": 0.4386583333333334
+    },
+    "label_intervals": {
+      "etiketsiz": 923,
+      "AFIB": 968,
+      "N": 1126,
+      "AFL": 184
+    },
+    "quality": {
+      "q_nan_pct": {
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "q_flat_pct_ch1": {
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "q_highamp_pct_ch1": {
+        "median": 0.0,
+        "mean": 0.03771359008223517,
+        "max": 15.789473684210526
+      },
+      "q_bad_pct_ch1": {
+        "median": 0.0,
+        "mean": 0.03771359008223517,
+        "max": 15.789473684210526
+      },
+      "q_std_median_ch1": {
+        "median": 0.1067269779741764,
+        "mean": 0.12321958790292566,
+        "max": 0.6099799275398254
+      },
+      "q_flat_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "q_highamp_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.20605555626154706,
+        "max": 90.0
+      },
+      "q_bad_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.20605555626154706,
+        "max": 90.0
+      },
+      "q_std_median_ch2": {
+        "median": 0.23103150725364685,
+        "mean": 0.2668036940308769,
+        "max": 14.436286926269531
+      }
+    },
+    "n_records_bad_gt20pct_ch1": 0,
+    "n_rec_no_af": 743,
+    "n_rec_af_partial": 201,
+    "n_rec_af_ge95": 481,
+    "unlabeled_head_median_s": 577.72,
+    "unlabeled_head_max_s": 16602.635,
+    "unlabeled_head_max_record": "Training_set_I/data_43_8",
+    "bridging": {
+      "0": {
+        "n": 968,
+        "median_s": 107.405,
+        "lt30s": 327
+      },
+      "5": {
+        "n": 954,
+        "median_s": 113.97749999999999,
+        "lt30s": 313
+      },
+      "30": {
+        "n": 838,
+        "median_s": 176.4275,
+        "lt30s": 201
+      }
+    },
+    "records_without_signal": [],
+    "quality_worst": [
+      {
+        "record": "Training_set_I/data_12_7",
+        "bad_pct_ch1": 0.0,
+        "bad_pct_ch2": 90.0,
+        "std_median_ch1": 0.08330897986888885,
+        "std_median_ch2": 14.436286926269531
+      },
+      {
+        "record": "Training_set_I/data_9_10",
+        "bad_pct_ch1": 3.3333333333333335,
+        "bad_pct_ch2": 25.555555555555554,
+        "std_median_ch1": 0.3310568928718567,
+        "std_median_ch2": 0.6360521912574768
+      },
+      {
+        "record": "Training_set_II/data_93_2",
+        "bad_pct_ch1": 0.0,
+        "bad_pct_ch2": 16.666666666666664,
+        "std_median_ch1": 0.2170235812664032,
+        "std_median_ch2": 0.37485170364379883
+      }
+    ]
+  },
+  "shdb-af_1.0.1": {
+    "n_records": 128,
+    "n_with_signal": 128,
+    "n_with_rhythm_ann": 98,
+    "fs": "200",
+    "n_sig": "2",
+    "sig_names": "ECG1;ECG2 (x128)",
+    "units": "mV;mV",
+    "total_hours": 3050.3769444444442,
+    "dur_median_min": 1440.0,
+    "dur_min_min": 540.0,
+    "dur_max_min": 1445.0,
+    "annotated_hours": 2330.7102777777777,
+    "n_records_with_af": 77,
+    "n_af_episodes": 794,
+    "af_hours": 455.9401763888888,
+    "af_burden_overall_pct": 19.562284542015504,
+    "n_afl_episodes": 45,
+    "afl_hours": 35.820452777777774,
+    "n_beats": 13532154,
+    "beat_sources": "qrs (x128)",
+    "af_ep_median_s": 51.89,
+    "af_ep_q1_s": 16.74125,
+    "af_ep_q3_s": 317.32500000000005,
+    "af_ep_min_s": 1.975,
+    "af_ep_max_s": 86390.75,
+    "n_af_ep_lt30s": 310,
+    "n_af_ep_lt5min": 592,
+    "n_af_ep_ge30min": 102,
+    "label_hours": {
+      "N": 1829.9472625,
+      "AFIB": 455.9401763888889,
+      "AFL": 35.82045277777778,
+      "AT": 7.182002777777778,
+      "AB": 1.020601388888889,
+      "PAT": 0.32674861111111114,
+      "NOD": 0.2553625,
+      "etiketsiz": 0.21767083333333334
+    },
+    "label_intervals": {
+      "N": 910,
+      "AFIB": 794,
+      "AFL": 45,
+      "AT": 57,
+      "AB": 3,
+      "PAT": 1,
+      "NOD": 8,
+      "etiketsiz": 98
+    },
+    "quality": {
+      "q_nan_pct": {
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "q_flat_pct_ch1": {
+        "median": 0.0,
+        "mean": 0.0009946469907407408,
+        "max": 0.12731481481481483
+      },
+      "q_highamp_pct_ch1": {
+        "median": 0.0,
+        "mean": 0.03547570608965855,
+        "max": 3.1015917602996255
+      },
+      "q_bad_pct_ch1": {
+        "median": 0.0,
+        "mean": 0.03647035308039929,
+        "max": 3.1015917602996255
+      },
+      "q_std_median_ch1": {
+        "median": 0.24676146358251572,
+        "mean": 0.25733602175023407,
+        "max": 0.6593362092971802
+      },
+      "q_flat_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.0017180266203703704,
+        "max": 0.2199074074074074
+      },
+      "q_highamp_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.0008141171441476319,
+        "max": 0.057870370370370364
+      },
+      "q_bad_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.0025321437645180024,
+        "max": 0.2777777777777778
+      },
+      "q_std_median_ch2": {
+        "median": 0.15541832149028778,
+        "mean": 0.17442435288103297,
+        "max": 0.4531481862068176
+      }
+    },
+    "n_records_bad_gt20pct_ch1": 0,
+    "n_rec_no_af": 21,
+    "n_rec_af_partial": 74,
+    "n_rec_af_ge95": 3,
+    "unlabeled_head_median_s": 7.922499999999999,
+    "unlabeled_head_max_s": 8.71,
+    "unlabeled_head_max_record": "034",
+    "bridging": {
+      "0": {
+        "n": 794,
+        "median_s": 51.89,
+        "lt30s": 310
+      },
+      "5": {
+        "n": 734,
+        "median_s": 58.9225,
+        "lt30s": 267
+      },
+      "30": {
+        "n": 492,
+        "median_s": 118.67750000000001,
+        "lt30s": 125
+      }
+    },
+    "records_without_signal": [],
+    "quality_worst": [
+      {
+        "record": "113",
+        "bad_pct_ch1": 3.1015917602996255,
+        "bad_pct_ch2": 0.0,
+        "std_median_ch1": 0.2639106810092926,
+        "std_median_ch2": 0.15818923711776733
+      },
+      {
+        "record": "112",
+        "bad_pct_ch1": 1.1498257839721253,
+        "bad_pct_ch2": 0.0,
+        "std_median_ch1": 0.41018328070640564,
+        "std_median_ch2": 0.10460081696510315
+      },
+      {
+        "record": "131",
+        "bad_pct_ch1": 0.3472222222222222,
+        "bad_pct_ch2": 0.2777777777777778,
+        "std_median_ch1": 0.1345597803592682,
+        "std_median_ch2": 0.12834230065345764
+      }
+    ]
+  },
+  "ltafdb_1.0.0": {
+    "n_records": 84,
+    "n_with_signal": 84,
+    "n_with_rhythm_ann": 84,
+    "fs": "128",
+    "n_sig": "2",
+    "sig_names": "ECG;ECG (x84)",
+    "units": "mV;mV",
+    "total_hours": 1960.6,
+    "dur_median_min": 1440.0,
+    "dur_min_min": 368.0,
+    "dur_max_min": 1581.0,
+    "annotated_hours": 1960.6,
+    "n_records_with_af": 83,
+    "n_af_episodes": 7358,
+    "af_hours": 1030.8932118055557,
+    "af_burden_overall_pct": 52.58049636874199,
+    "n_afl_episodes": 0,
+    "afl_hours": 0.0,
+    "n_beats": 8995973,
+    "beat_sources": "atr (x84)",
+    "af_ep_median_s": 14.6640625,
+    "af_ep_q1_s": 3.7578125,
+    "af_ep_q3_s": 54.783203125,
+    "af_ep_min_s": 0.2734375,
+    "af_ep_max_s": 93914.5,
+    "n_af_ep_lt30s": 4704,
+    "n_af_ep_lt5min": 6771,
+    "n_af_ep_ge30min": 202,
+    "label_hours": {
+      "AFIB": 1030.8932118055557,
+      "N": 828.5481640625,
+      "SBR": 55.58101779513889,
+      "etiketsiz": 25.67834418402778,
+      "AB": 9.658483072916667,
+      "B": 4.6699609375,
+      "SVTA": 3.3266948784722223,
+      "T": 1.7104600694444445,
+      "VT": 0.40485243055555553,
+      "IVR": 0.1288107638888889
+    },
+    "label_intervals": {
+      "AFIB": 7358,
+      "N": 22834,
+      "SBR": 11326,
+      "etiketsiz": 84,
+      "AB": 4472,
+      "B": 2696,
+      "SVTA": 3268,
+      "T": 785,
+      "VT": 828,
+      "IVR": 137
+    },
+    "quality": {
+      "q_nan_pct": {
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "q_flat_pct_ch1": {
+        "median": 0.03033062869128443,
+        "mean": 0.1519515895002854,
+        "max": 3.5416666666666665
+      },
+      "q_highamp_pct_ch1": {
+        "median": 0.0,
+        "mean": 0.013675743563415546,
+        "max": 0.2628120893561104
+      },
+      "q_bad_pct_ch1": {
+        "median": 0.034722222222222224,
+        "mean": 0.16562733306370095,
+        "max": 3.5416666666666665
+      },
+      "q_std_median_ch1": {
+        "median": 0.1938517987728119,
+        "mean": 0.20030423391255595,
+        "max": 0.3886359930038452
+      },
+      "q_flat_pct_ch2": {
+        "median": 0.08596380471380471,
+        "mean": 0.6172729968591172,
+        "max": 10.3125
+      },
+      "q_highamp_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.0933223097469536,
+        "max": 5.1246214768227345
+      },
+      "q_bad_pct_ch2": {
+        "median": 0.11574074074074073,
+        "mean": 0.7105953066060708,
+        "max": 10.3125
+      },
+      "q_std_median_ch2": {
+        "median": 0.08816488087177277,
+        "mean": 0.10629545404974904,
+        "max": 0.5323284864425659
+      }
+    },
+    "n_records_bad_gt20pct_ch1": 0,
+    "n_rec_no_af": 1,
+    "n_rec_af_partial": 52,
+    "n_rec_af_ge95": 31,
+    "unlabeled_head_median_s": 106.53125,
+    "unlabeled_head_max_s": 67945.1484375,
+    "unlabeled_head_max_record": "64",
+    "bridging": {
+      "0": {
+        "n": 7358,
+        "median_s": 14.6640625,
+        "lt30s": 4704
+      },
+      "5": {
+        "n": 4243,
+        "median_s": 14.921875,
+        "lt30s": 2665
+      },
+      "30": {
+        "n": 1819,
+        "median_s": 25.1875,
+        "lt30s": 975
+      }
+    },
+    "records_without_signal": [],
+    "quality_worst": [
+      {
+        "record": "117",
+        "bad_pct_ch1": 3.5416666666666665,
+        "bad_pct_ch2": 10.3125,
+        "std_median_ch1": 0.2292620837688446,
+        "std_median_ch2": 0.0635848343372345
+      },
+      {
+        "record": "113",
+        "bad_pct_ch1": 0.4542278127183787,
+        "bad_pct_ch2": 5.462380619613324,
+        "std_median_ch1": 0.14780819416046143,
+        "std_median_ch2": 0.09377753734588623
+      },
+      {
+        "record": "70",
+        "bad_pct_ch1": 1.033101412608054,
+        "bad_pct_ch2": 3.289057558507274,
+        "std_median_ch1": 0.21208438277244568,
+        "std_median_ch2": 0.13173432648181915
+      }
+    ]
+  },
+  "afdb_1.0.0": {
+    "n_records": 25,
+    "n_with_signal": 23,
+    "n_with_rhythm_ann": 25,
+    "fs": "250",
+    "n_sig": "0, 2",
+    "sig_names": "ECG1;ECG2 (x23); sinyal yok (x2)",
+    "units": "mV;mV",
+    "total_hours": 254.27938222222224,
+    "dur_median_min": 613.7173333333334,
+    "dur_min_min": 555.0,
+    "dur_max_min": 613.7173333333334,
+    "annotated_hours": 254.27938222222224,
+    "n_records_with_af": 25,
+    "n_af_episodes": 299,
+    "af_hours": 95.12652666666668,
+    "af_burden_overall_pct": 37.410239806046405,
+    "n_afl_episodes": 14,
+    "afl_hours": 1.6325333333333336,
+    "n_beats": 1223170,
+    "beat_sources": "qrs (x23); qrsc (x2)",
+    "af_ep_median_s": 97.584,
+    "af_ep_q1_s": 39.744,
+    "af_ep_q3_s": 347.906,
+    "af_ep_min_s": 1.684,
+    "af_ep_max_s": 36822.868,
+    "n_af_ep_lt30s": 66,
+    "n_af_ep_lt5min": 220,
+    "n_af_ep_ge30min": 28,
+    "label_hours": {
+      "N": 152.32260444444447,
+      "AFIB": 95.12652666666666,
+      "J": 5.195427777777778,
+      "AFL": 1.6325333333333334,
+      "etiketsiz": 0.00229
+    },
+    "label_intervals": {
+      "N": 292,
+      "AFIB": 299,
+      "J": 18,
+      "AFL": 14,
+      "etiketsiz": 25
+    },
+    "quality": {
+      "q_nan_pct": {
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "q_flat_pct_ch1": {
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "q_highamp_pct_ch1": {
+        "median": 0.0,
+        "mean": 0.10037078147509623,
+        "max": 1.1678435632808257
+      },
+      "q_bad_pct_ch1": {
+        "median": 0.0,
+        "mean": 0.10037078147509623,
+        "max": 1.1678435632808257
+      },
+      "q_std_median_ch1": {
+        "median": 0.2481357455253601,
+        "mean": 0.2975571712721949,
+        "max": 0.7588982582092285
+      },
+      "q_flat_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "q_highamp_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.04132914531327492,
+        "max": 0.38022813688212925
+      },
+      "q_bad_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.04132914531327492,
+        "max": 0.38022813688212925
+      },
+      "q_std_median_ch2": {
+        "median": 0.2578590512275696,
+        "mean": 0.35338279831668606,
+        "max": 1.5991368293762207
+      }
+    },
+    "n_records_bad_gt20pct_ch1": 0,
+    "n_rec_no_af": 0,
+    "n_rec_af_partial": 22,
+    "n_rec_af_ge95": 3,
+    "unlabeled_head_median_s": 0.272,
+    "unlabeled_head_max_s": 0.704,
+    "unlabeled_head_max_record": "04048",
+    "bridging": {
+      "0": {
+        "n": 299,
+        "median_s": 97.584,
+        "lt30s": 66
+      },
+      "5": {
+        "n": 296,
+        "median_s": 98.874,
+        "lt30s": 63
+      },
+      "30": {
+        "n": 261,
+        "median_s": 103.484,
+        "lt30s": 51
+      }
+    },
+    "records_without_signal": [
+      "00735",
+      "03665"
+    ],
+    "quality_worst": [
+      {
+        "record": "04015",
+        "bad_pct_ch1": 1.1678435632808257,
+        "bad_pct_ch2": 0.027159152634437803,
+        "std_median_ch1": 0.43937796354293823,
+        "std_median_ch2": 0.40769869089126587
+      },
+      {
+        "record": "06426",
+        "bad_pct_ch1": 0.16295491580662683,
+        "bad_pct_ch2": 0.38022813688212925,
+        "std_median_ch1": 0.6131028532981873,
+        "std_median_ch2": 1.5991368293762207
+      },
+      {
+        "record": "08455",
+        "bad_pct_ch1": 0.35306898424769145,
+        "bad_pct_ch2": 0.29875067897881585,
+        "std_median_ch1": 0.37089860439300537,
+        "std_median_ch2": 0.5603733062744141
+      }
+    ]
+  },
+  "nsrdb_1.0.0": {
+    "n_records": 18,
+    "n_with_signal": 18,
+    "n_with_rhythm_ann": 18,
+    "fs": "128",
+    "n_sig": "2",
+    "sig_names": "ECG1;ECG2 (x18)",
+    "units": "mV;mV",
+    "total_hours": 437.49333333333334,
+    "dur_median_min": 1450.6666666666667,
+    "dur_min_min": 1388.0,
+    "dur_max_min": 1557.3333333333333,
+    "annotated_hours": 437.49333333333334,
+    "n_records_with_af": 0,
+    "n_af_episodes": 0,
+    "af_hours": 0.0,
+    "af_burden_overall_pct": 0.0,
+    "n_afl_episodes": 0,
+    "afl_hours": 0.0,
+    "n_beats": 1729629,
+    "beat_sources": "atr (x18)",
+    "label_hours": {
+      "etiketsiz": 437.49333333333334
+    },
+    "label_intervals": {
+      "etiketsiz": 18
+    },
+    "quality": {
+      "q_nan_pct": {
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "q_flat_pct_ch1": {
+        "median": 0.7734438788379213,
+        "mean": 3.6349886940983884,
+        "max": 20.195290063182078
+      },
+      "q_highamp_pct_ch1": {
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "q_bad_pct_ch1": {
+        "median": 0.7734438788379213,
+        "mean": 3.6349886940983884,
+        "max": 20.195290063182078
+      },
+      "q_std_median_ch1": {
+        "median": 0.268797904253006,
+        "mean": 0.32530869791905087,
+        "max": 0.5421017408370972
+      },
+      "q_flat_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.49095929370442193,
+        "max": 5.287114845938375
+      },
+      "q_highamp_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "q_bad_pct_ch2": {
+        "median": 0.0,
+        "mean": 0.49095929370442193,
+        "max": 5.287114845938375
+      },
+      "q_std_median_ch2": {
+        "median": 0.13839421421289444,
+        "mean": 0.1726869638595316,
+        "max": 0.40114423632621765
+      }
+    },
+    "n_records_bad_gt20pct_ch1": 1,
+    "n_rec_no_af": 18,
+    "n_rec_af_partial": 0,
+    "n_rec_af_ge95": 0,
+    "unlabeled_head_median_s": 87040.0,
+    "unlabeled_head_max_s": 93440.0,
+    "unlabeled_head_max_record": "16483",
+    "bridging": {
+      "0": {
+        "n": 0,
+        "median_s": null,
+        "lt30s": 0
+      },
+      "5": {
+        "n": 0,
+        "median_s": null,
+        "lt30s": 0
+      },
+      "30": {
+        "n": 0,
+        "median_s": null,
+        "lt30s": 0
+      }
+    },
+    "records_without_signal": [],
+    "quality_worst": [
+      {
+        "record": "19090",
+        "bad_pct_ch1": 20.195290063182078,
+        "bad_pct_ch2": 3.5381964388282596,
+        "std_median_ch1": 0.20357944071292877,
+        "std_median_ch2": 0.13283807039260864
+      },
+      {
+        "record": "19088",
+        "bad_pct_ch1": 14.869281045751634,
+        "bad_pct_ch2": 5.287114845938375,
+        "std_median_ch1": 0.16910919547080994,
+        "std_median_ch2": 0.07956962287425995
+      },
+      {
+        "record": "19093",
+        "bad_pct_ch1": 12.13534194165471,
+        "bad_pct_ch2": 0.011956001912960307,
+        "std_median_ch1": 0.43262428045272827,
+        "std_median_ch2": 0.29332005977630615
+      }
+    ]
+  },
+  "cpsc_detail": {
+    "n_patients": 105,
+    "records_per_patient_median": 11.0,
+    "records_per_patient_min": 2,
+    "records_per_patient_max": 29,
+    "class_by_record": {
+      "non-AF": 721,
+      "persistent AF": 475,
+      "paroxysmal AF": 229
+    },
+    "class_combo_by_patient": {
+      "non-AF": 51,
+      "persistent AF": 29,
+      "non-AF + paroxysmal AF": 17,
+      "non-AF + paroxysmal AF + persistent AF": 5,
+      "paroxysmal AF + persistent AF": 2,
+      "non-AF + persistent AF": 1
+    },
+    "n_patients_mixed_class": 25,
+    "subset_records": {
+      "Training_set_I": 719,
+      "Training_set_II": 706
+    },
+    "subset_patients": {
+      "Training_set_I": 54,
+      "Training_set_II": 51
+    },
+    "n_patients_in_both_subsets": 0,
+    "hours_by_class": {
+      "non-AF": 286.60961249999997,
+      "paroxysmal AF": 45.94107916666667,
+      "persistent AF": 147.63443194444443
+    },
+    "length_thresholds": {
+      "60": {
+        "n_records": 1380,
+        "pct_records": 96.84210526315789,
+        "pct_hours": 99.89100615648266,
+        "n_paroxysmal_records": 223,
+        "n_patients": 105
+      },
+      "300": {
+        "n_records": 972,
+        "pct_records": 68.21052631578948,
+        "pct_hours": 95.49545083001827,
+        "n_paroxysmal_records": 125,
+        "n_patients": 105
+      },
+      "1800": {
+        "n_records": 335,
+        "pct_records": 23.50877192982456,
+        "pct_hours": 66.73345128764848,
+        "n_paroxysmal_records": 15,
+        "n_patients": 65
+      },
+      "3600": {
+        "n_records": 69,
+        "pct_records": 4.842105263157895,
+        "pct_hours": 29.212490730101486,
+        "n_paroxysmal_records": 6,
+        "n_patients": 30
+      }
+    },
+    "paroxysmal": {
+      "n_records": 229,
+      "n_patients": 24,
+      "record_median_min": 5.1385,
+      "n_episodes_afib_or_afl": 677,
+      "episode_median_s": 9.65,
+      "episode_q1_s": 4.465,
+      "episode_q3_s": 33.805,
+      "n_episodes_lt30s": 495,
+      "n_records_afl_only": 22,
+      "n_records_with_afl": 22,
+      "patients_with_afl": [
+        25,
+        79
+      ]
+    },
+    "patient_hours_median": 3.8473166666666665,
+    "patient_hours_min": 0.24838333333333334,
+    "patient_hours_max": 18.143297222222223
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "python": "3.11.17",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "nvidia_smi": {
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "driver_version": "610.88",
+    "memory.total": "16311",
+    "memory.used": "5817",
+    "temperature.gpu": "35",
+    "gpu_count": 1
+  },
+  "torch": "2.7.1+cu128",
+  "torch_cuda_build": "12.8",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+  "vram_gb": 15.93,
+  "compute_capability": "12.0",
+  "arch_list": [
+    "sm_50",
+    "sm_60",
+    "sm_61",
+    "sm_70",
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "cudnn": 90701,
+  "arch_supported_by_build": true,
+  "matmul_max_abs_err": 9.918212890625e-05,
+  "matmul_ok": true,
+  "matmul_4096_ms": 7.76,
+  "bf16_autocast_ok": true,
+  "peak_mem_mb": 200.1,
+  "gpu_usable": true
+}

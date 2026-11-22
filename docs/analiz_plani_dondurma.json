@@ -1,0 +1,9 @@
+{
+ "frozen_at": "2026-11-23T00:07:47+03:00",
+ "sha256": {
+  "docs/analiz_plani.md": "93c1905ccb04d9beb2dbf85621e5c503b5903a33c380a2eab202766f6642b3ab",
+  "configs/splits/cpsc2021_splits.json": "5005b6023445e98139f50b513a11de33fa67dbbc32f7495ebd5ec90bae99f4c9",
+  "src/labels.py": "a93af7c8bd7182982bd66ab1b7e7041fc98a5e295facafde2d0eeca28f42081c",
+  "src/cpsc2021_score.py": "212e4520d2cf2fba38492b70cadc36e9580fad4577219d1d1ecd546a33fc049b"
+ }
+}
