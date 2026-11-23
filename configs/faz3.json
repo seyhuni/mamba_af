@@ -1,0 +1,167 @@
+{
+  "eval_fracs": [0.6, 0.8, 1.0],
+  "search_val_parts": [1, 2],
+  "final_seeds": [1, 2, 3],
+  "smoke_steps_scale": 0.01,
+  "_not": "Izgara iki turda dolduruldu: 0-3 birinci tur (mimari boyutu), 4-11 ikinci tur (birinci turun kat disi sonuclari goruldukten sonra tasarlandi: ornekleme, duzenlilestirme, egitim suresi). Plan siniri: aile basina 12.",
+  "families": {
+    "rr_xgb": {
+      "grid": [
+        {"max_depth": 4, "n_estimators": 300, "learning_rate": 0.1},
+        {"max_depth": 6, "n_estimators": 300, "learning_rate": 0.1},
+        {"max_depth": 6, "n_estimators": 600, "learning_rate": 0.05},
+        {"max_depth": 8, "n_estimators": 400, "learning_rate": 0.05},
+        {"max_depth": 6, "n_estimators": 600, "learning_rate": 0.05, "min_child_weight": 50},
+        {"max_depth": 4, "n_estimators": 1000, "learning_rate": 0.03, "subsample": 0.5},
+        {"max_depth": 6, "n_estimators": 600, "learning_rate": 0.05, "pat_weight": true},
+        {"max_depth": 6, "n_estimators": 600, "learning_rate": 0.05, "pat_weight": true, "min_child_weight": 50},
+        {"max_depth": 8, "n_estimators": 800, "learning_rate": 0.03, "min_child_weight": 100, "subsample": 0.5, "colsample_bytree": 0.5},
+        {"max_depth": 6, "n_estimators": 1200, "learning_rate": 0.03},
+        {"max_depth": 3, "n_estimators": 1500, "learning_rate": 0.05, "pat_weight": true},
+        {"max_depth": 6, "n_estimators": 600, "learning_rate": 0.05, "pat_weight": true, "gamma": 1.0, "reg_lambda": 10.0}
+      ]
+    },
+    "rr_logreg": {
+      "grid": [
+        {"C": 0.01},
+        {"C": 0.1},
+        {"C": 1.0},
+        {"C": 10.0},
+        {"C": 100.0},
+        {"C": 0.001},
+        {"C": 1.0, "class_weight": "balanced"},
+        {"C": 10.0, "class_weight": "balanced"},
+        {"C": 1.0, "pat_weight": true},
+        {"C": 10.0, "pat_weight": true},
+        {"C": 10.0, "pat_weight": true, "class_weight": "balanced"},
+        {"C": 100.0, "pat_weight": true}
+      ]
+    },
+    "rr_lstm": {
+      "steps": 3000,
+      "base": {"batch": 128, "seq_beats": 128, "lr": 0.002, "wd": 0.01, "model": {"hidden": 64, "layers": 2, "drop": 0.1}},
+      "grid": [
+        {},
+        {"model": {"hidden": 128}},
+        {"seq_beats": 256},
+        {"model": {"hidden": 128, "layers": 3}, "lr": 0.001},
+        {"model": {"hidden": 128}, "pat_balance": true},
+        {"model": {"hidden": 128, "drop": 0.3}},
+        {"model": {"hidden": 128}, "label_smooth": 0.05},
+        {"model": {"hidden": 128, "drop": 0.3}, "pat_balance": true},
+        {"model": {"hidden": 128}, "seq_beats": 64},
+        {"model": {"hidden": 128}, "steps_mult": 2.0},
+        {"model": {"hidden": 128, "drop": 0.3}, "pat_balance": true, "label_smooth": 0.05, "steps_mult": 2.0},
+        {"model": {"hidden": 128, "layers": 3, "drop": 0.3}, "pat_balance": true}
+      ]
+    },
+    "cnn_win": {
+      "steps": 4000,
+      "base": {"batch": 128, "win_s": 10, "hop_s": 0.5, "lr": 0.001, "wd": 0.01, "infer_batch": 512, "model": {"width": 32, "blocks": [1, 1, 1, 1], "drop": 0.1}},
+      "grid": [
+        {},
+        {"model": {"width": 48}},
+        {"model": {"width": 48, "blocks": [2, 2, 2, 2]}},
+        {"win_s": 5, "model": {"width": 48}},
+        {"win_s": 5, "model": {"width": 48}, "boundary_frac": 0.25},
+        {"win_s": 5, "model": {"width": 48}, "boundary_frac": 0.1},
+        {"win_s": 5, "model": {"width": 48}, "pat_balance": true},
+        {"win_s": 5, "model": {"width": 48}, "pat_balance": true, "boundary_frac": 0.25},
+        {"win_s": 5, "model": {"width": 48, "drop": 0.3}, "wd": 0.05},
+        {"win_s": 5, "model": {"width": 48}, "aug": 2.0, "label_smooth": 0.05},
+        {"win_s": 5, "model": {"width": 48, "drop": 0.3}, "pat_balance": true, "boundary_frac": 0.25, "aug": 2.0, "wd": 0.05},
+        {"win_s": 5, "model": {"width": 48, "drop": 0.3}, "pat_balance": true, "boundary_frac": 0.25, "aug": 2.0, "wd": 0.05, "steps_mult": 2.0}
+      ]
+    },
+    "resnet_deep": {
+      "steps": 4000,
+      "base": {"batch": 96, "win_s": 12, "hop_s": 0.5, "lr": 0.0005, "wd": 0.01, "infer_batch": 512, "model": {"width": 32, "blocks": [3, 4, 6, 3], "drop": 0.1}},
+      "grid": [
+        {},
+        {"model": {"width": 48}},
+        {"lr": 0.001},
+        {"model": {"drop": 0.2}},
+        {"boundary_frac": 0.25},
+        {"boundary_frac": 0.1},
+        {"pat_balance": true},
+        {"pat_balance": true, "boundary_frac": 0.25},
+        {"model": {"drop": 0.3}, "wd": 0.05},
+        {"aug": 2.0, "label_smooth": 0.05},
+        {"pat_balance": true, "boundary_frac": 0.25, "aug": 2.0, "wd": 0.05, "model": {"drop": 0.3}},
+        {"pat_balance": true, "boundary_frac": 0.25, "aug": 2.0, "wd": 0.05, "model": {"drop": 0.3}, "steps_mult": 2.0}
+      ]
+    },
+    "crnn": {
+      "steps": 4000,
+      "base": {"batch": 64, "crop_s": 30, "lr": 0.001, "wd": 0.01, "infer_batch": 256, "model": {"width": 64, "n_res": 3, "hidden": 64, "layers": 2, "drop": 0.1}},
+      "grid": [
+        {},
+        {"model": {"width": 96, "hidden": 96}},
+        {"crop_s": 60, "model": {"width": 96, "hidden": 96}},
+        {"model": {"width": 128, "hidden": 128, "n_res": 4}},
+        {"model": {"width": 128, "hidden": 128, "n_res": 4}, "boundary_frac": 0.25},
+        {"model": {"width": 128, "hidden": 128, "n_res": 4}, "boundary_frac": 0.1},
+        {"model": {"width": 128, "hidden": 128, "n_res": 4}, "pat_balance": true},
+        {"model": {"width": 128, "hidden": 128, "n_res": 4}, "pat_balance": true, "boundary_frac": 0.25},
+        {"model": {"width": 128, "hidden": 128, "n_res": 4, "drop": 0.3}, "wd": 0.05},
+        {"model": {"width": 128, "hidden": 128, "n_res": 4}, "aug": 2.0, "label_smooth": 0.05},
+        {"model": {"width": 128, "hidden": 128, "n_res": 4, "drop": 0.3}, "pat_balance": true, "boundary_frac": 0.25, "aug": 2.0, "wd": 0.05},
+        {"model": {"width": 128, "hidden": 128, "n_res": 4, "drop": 0.3}, "pat_balance": true, "boundary_frac": 0.25, "aug": 2.0, "wd": 0.05, "crop_s": 60, "steps_mult": 2.0}
+      ]
+    },
+    "transformer": {
+      "steps": 4000,
+      "base": {"batch": 64, "crop_s": 30, "lr": 0.0005, "wd": 0.05, "infer_batch": 256, "model": {"width": 96, "layers": 4, "heads": 4, "drop": 0.1, "n_res": 1}},
+      "grid": [
+        {},
+        {"model": {"width": 128}},
+        {"model": {"width": 128, "layers": 6}},
+        {"crop_s": 60, "model": {"width": 128}},
+        {"crop_s": 60, "model": {"width": 128}, "boundary_frac": 0.25},
+        {"crop_s": 60, "model": {"width": 128}, "boundary_frac": 0.1},
+        {"crop_s": 60, "model": {"width": 128}, "pat_balance": true},
+        {"crop_s": 60, "model": {"width": 128}, "pat_balance": true, "boundary_frac": 0.25},
+        {"crop_s": 60, "model": {"width": 128, "drop": 0.2}, "wd": 0.1},
+        {"crop_s": 60, "model": {"width": 128}, "aug": 2.0, "label_smooth": 0.05},
+        {"crop_s": 60, "model": {"width": 128, "drop": 0.2}, "pat_balance": true, "boundary_frac": 0.25, "aug": 2.0, "wd": 0.1},
+        {"crop_s": 60, "model": {"width": 128, "drop": 0.2}, "pat_balance": true, "boundary_frac": 0.25, "aug": 2.0, "wd": 0.1, "steps_mult": 2.0}
+      ]
+    },
+    "unet": {
+      "steps": 4000,
+      "base": {"batch": 48, "crop_s": 30, "lr": 0.001, "wd": 0.01, "boundary_w": 1.0, "infer_batch": 128, "model": {"width": 16, "depth": 4, "drop": 0.0}},
+      "grid": [
+        {},
+        {"model": {"width": 24}},
+        {"model": {"width": 24, "depth": 5}},
+        {"boundary_w": 0.0, "model": {"width": 24}},
+        {"model": {"width": 24, "depth": 5}, "boundary_frac": 0.25},
+        {"model": {"width": 24, "depth": 5}, "boundary_frac": 0.1},
+        {"model": {"width": 24, "depth": 5}, "pat_balance": true},
+        {"model": {"width": 24, "depth": 5}, "pat_balance": true, "boundary_frac": 0.25},
+        {"model": {"width": 24, "depth": 5, "drop": 0.2}, "wd": 0.05},
+        {"model": {"width": 24, "depth": 5}, "aug": 2.0, "label_smooth": 0.05},
+        {"model": {"width": 24, "depth": 5, "drop": 0.2}, "pat_balance": true, "boundary_frac": 0.25, "aug": 2.0, "wd": 0.05},
+        {"model": {"width": 24, "depth": 5, "drop": 0.2}, "pat_balance": true, "boundary_frac": 0.25, "aug": 2.0, "wd": 0.05, "crop_s": 60, "steps_mult": 2.0}
+      ]
+    },
+    "hu2023": {
+      "steps": 4000,
+      "base": {"batch": 256, "win_s": 3, "lr": 0.001, "wd": 0.01, "infer_batch": 512, "model": {"width": 48, "n_res": 8, "layers": 2, "heads": 4, "drop": 0.1}},
+      "grid": [
+        {},
+        {"model": {"width": 64}},
+        {"model": {"width": 64, "layers": 4}},
+        {"win_s": 4, "model": {"width": 64}},
+        {"model": {"width": 64}, "pat_balance": true},
+        {"model": {"width": 64}, "pos_frac": 0.3},
+        {"model": {"width": 64}, "pat_balance": true, "pos_frac": 0.3},
+        {"wd": 0.05, "model": {"width": 64, "drop": 0.3}},
+        {"model": {"width": 64}, "aug": 2.0, "label_smooth": 0.05},
+        {"model": {"width": 64}, "win_s": 5},
+        {"pat_balance": true, "aug": 2.0, "wd": 0.05, "label_smooth": 0.05, "model": {"width": 64, "drop": 0.3}},
+        {"pat_balance": true, "aug": 2.0, "wd": 0.05, "label_smooth": 0.05, "model": {"width": 64, "drop": 0.3}, "steps_mult": 2.0}
+      ]
+    }
+  }
+}

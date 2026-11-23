@@ -38,6 +38,8 @@ def git(*args) -> tuple[int, str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--amend", metavar="NOT", help="record a dated entry in section 14 of the plan (text above "
+                                                   "section 14 and the other frozen files must be unchanged)")
     args = ap.parse_args()
     missing = [str(p.relative_to(ROOT)) for p in FILES if not p.exists()]
     if missing:
@@ -47,9 +49,39 @@ def main() -> int:
 
     if STAMP.exists():
         old = json.loads(STAMP.read_text(encoding="utf-8"))
-        changed = [k for k, v in now.items() if old["sha256"].get(k) != v]
+        plan_key = "docs/analiz_plani.md"
+        current = dict(old["sha256"])
+        if old.get("amendments"):                        # the plan file is compared with its latest recorded version
+            current[plan_key] = old["amendments"][-1]["sha256_plan"]
+        changed = [k for k, v in now.items() if current.get(k) != v]
         if not changed:
-            print(f"Plan {old['frozen_at']} tarihinde donduruldu; dosyalar değişmemiş.")
+            extra = f" Bölüm 14'e {len(old['amendments'])} kayıt işlenmiş." if old.get("amendments") else ""
+            print(f"Plan {old['frozen_at']} tarihinde donduruldu; dosyalar değişmemiş.{extra}")
+            return 0
+        if args.amend and changed == [plan_key]:
+            plan = ROOT / plan_key
+            body = lambda t: t.replace("\r\n", "\n").split("\n## 14.")[0]
+            code, frozen = git("show", f"{old.get('git_commit', 'HEAD')}:{plan_key}") if shutil.which("git") else (1, "")
+            if code != 0:
+                code, frozen = git("show", f"HEAD:{plan_key}") if shutil.which("git") else (1, "")
+            if code == 0 and body(frozen) != body(plan.read_text(encoding="utf-8")):
+                print("DİKKAT: planın 14. bölümden önceki metni değişmiş. Kayıt yapılmadı.")
+                return 1
+            if code != 0:
+                print("Uyarı: git ile karşılaştırma yapılamadı; 14. bölümden önceki metnin değişmediği doğrulanamadı.")
+            entry = {"at": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "note": args.amend,
+                     "sha256_plan": now[plan_key], "body_verified": code == 0}
+            old.setdefault("amendments", []).append(entry)
+            STAMP.write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
+            commit = None
+            if shutil.which("git"):
+                tracked = [".gitignore", "requirements-base.txt", "KOMUTLAR.md", "PROMPT.md", "CLAUDE.md", "src", "docs",
+                           "configs", "results", "figures", "experiments"]
+                git("add", "--", *[t for t in tracked if (ROOT / t).exists()])
+                if git("commit", "-m", "Plan bolum 14: " + args.amend[:60])[0] == 0:
+                    commit = git("rev-parse", "HEAD")[1]
+            print(f"Bölüm 14 kaydı işlendi: {entry['at']}  ({now[plan_key][:16]}…)" + (f"  git commit: {commit}" if commit else ""))
+            log_experiment("plan", "freeze_plan.py", {"amend": args.amend}, 0.0, {"sha256_plan": now[plan_key], "git_commit": commit})
             return 0
         print("DİKKAT: dondurulmuş sürümden farklı dosyalar:", ", ".join(changed))
         print("Bu bir plan dışı değişikliktir; planın son bölümüne işlenmeli.")

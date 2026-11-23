@@ -1,0 +1,30 @@
+{
+  "family": "crnn",
+  "kind": "seq",
+  "n_params": 1489473,
+  "steps": 4000,
+  "seed": 20269041,
+  "val_part": null,
+  "checkpoints": {},
+  "peak_mem_mb": 3155,
+  "train_seconds": 74.4,
+  "it_per_s": 53.75,
+  "stopped_at": 4000,
+  "total_seconds": 74.4,
+  "cfg": {
+    "batch": 64,
+    "crop_s": 30,
+    "lr": 0.001,
+    "wd": 0.01,
+    "infer_batch": 256,
+    "model": {
+      "width": 128,
+      "n_res": 4,
+      "hidden": 128,
+      "layers": 2,
+      "drop": 0.1
+    },
+    "boundary_frac": 0.25
+  },
+  "run_id": "crnn__final__seed1"
+}

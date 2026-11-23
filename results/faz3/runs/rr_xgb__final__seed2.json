@@ -1,0 +1,21 @@
+{
+  "family": "rr_xgb",
+  "kind": "tab",
+  "n_params": null,
+  "steps": 1,
+  "seed": 20276960,
+  "val_part": null,
+  "cfg": {
+    "max_depth": 6,
+    "n_estimators": 600,
+    "learning_rate": 0.05,
+    "pat_weight": true,
+    "gamma": 1.0,
+    "reg_lambda": 10.0
+  },
+  "run_id": "rr_xgb__final__seed2",
+  "n_train_beats": 1778894,
+  "checkpoints": {},
+  "total_seconds": 4.6,
+  "train_seconds": 4.6
+}

@@ -1,0 +1,27 @@
+{
+  "family": "rr_lstm",
+  "kind": "rr",
+  "n_params": 1055489,
+  "steps": 3000,
+  "seed": 20269041,
+  "val_part": null,
+  "checkpoints": {},
+  "peak_mem_mb": 1412,
+  "train_seconds": 34.7,
+  "it_per_s": 51.93,
+  "stopped_at": 1800,
+  "total_seconds": 34.7,
+  "cfg": {
+    "batch": 128,
+    "seq_beats": 128,
+    "lr": 0.002,
+    "wd": 0.01,
+    "model": {
+      "hidden": 128,
+      "layers": 3,
+      "drop": 0.3
+    },
+    "pat_balance": true
+  },
+  "run_id": "rr_lstm__final__seed1"
+}

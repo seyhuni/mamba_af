@@ -1,0 +1,38 @@
+{
+  "_not": "Faz 4A. Izgara ve ablasyon listesi hicbir Mamba sonucu gorulmeden once yazildi (23.11.2026). Plan siniri: 12 yapilandirma.",
+  "eval_fracs": [0.6, 0.8, 1.0],
+  "search_val_parts": [1, 2],
+  "final_seeds": [1, 2, 3],
+  "variant_final_seeds": [1],
+  "smoke_steps_scale": 0.01,
+  "steps": 1200,
+  "base": {
+    "crop_s": 1800, "signal_s": 7200, "lr": 0.001, "wd": 0.05, "delay_s": 5,
+    "pat_balance": true, "boundary_frac": 0.25, "aug": 2.0, "label_smooth": 0.0, "infer_batch": 8,
+    "model": {"width": 128, "layers": 4, "d_state": 8, "expand": 2, "drop": 0.1, "down": 4, "n_res": 1, "inputs": "ecg", "bidir": false}
+  },
+  "grid": [
+    {},
+    {"delay_s": 0},
+    {"delay_s": 2},
+    {"delay_s": 10},
+    {"model": {"width": 64}},
+    {"model": {"layers": 2}},
+    {"model": {"layers": 6}},
+    {"model": {"down": 2}},
+    {"wd": 0.1, "model": {"drop": 0.3}},
+    {"pat_balance": false, "boundary_frac": 0.5, "aug": 1.0},
+    {"lr": 0.0005, "label_smooth": 0.05},
+    {"model": {"width": 192, "d_state": 16}}
+  ],
+  "variants": [
+    {"name": "mamba_ctx30s", "over": {"crop_s": 30, "infer_window_s": 30}},
+    {"name": "mamba_ctx5min", "over": {"crop_s": 300, "infer_window_s": 300}},
+    {"name": "mamba_ctx30min", "eval_only": true, "over": {"infer_window_s": 1800}},
+    {"name": "mamba_rr", "over": {"model": {"inputs": "rr"}}},
+    {"name": "mamba_ecgrr", "over": {"model": {"inputs": "ecg+rr"}}},
+    {"name": "mamba_bidir", "over": {"delay_s": 0, "model": {"bidir": true}}},
+    {"name": "mamba_layers_a", "layers_alt": 0},
+    {"name": "mamba_layers_b", "layers_alt": 1}
+  ]
+}

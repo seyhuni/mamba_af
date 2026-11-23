@@ -148,14 +148,95 @@ Bu komut planın ve bölmenin özet değerlerini `docs\analiz_plani_dondurma.jso
 
 ---
 
-## Sonraki fazlar
+Faz 2 tamamlandı; analiz planı 23.11.2026 tarihinde donduruldu (git: 8a8352b).
 
-Eğitim komutları Faz 3'te bu dosyaya eklenecek.
+---
+
+## Faz 3: temel modeller (GPU)
+
+Dokuz model ailesi CPSC2021'in geliştirme katlarında eğitilir. İç test seti ve dış veri tabanları bu fazda açılmaz.
+
+### Adım 1. Eksik paket varsa kurun
+
+```bat
+pip install xgboost scikit-learn
+```
+
+### Adım 2. Duman testi ve ardından tam çalıştırma (tek satır)
+
+```bat
+python src\faz3_run.py --smoke && python src\faz3_run.py
+```
+
+- İlk komut birkaç dakika sürer: her model ailesini küçük bir alt kümede uçtan uca çalıştırır, hız ölçer ve tam çalıştırma için tahmini süreyi yazar. `DUMAN TESTİ GEÇTİ` yazarsa ikinci komut kendiliğinden başlar.
+- İkinci komut saatler sürer (tahmin duman testinin sonunda yazar). Sırasıyla: yapılandırma araması (kat 1 ve 2), 5 katlı çapraz doğrulama, 88 hastayla üç tohumlu son eğitim, rapor.
+- **Kesilirse aynı komutu yeniden çalıştırın;** biten koşular atlanır.
+- Yalnızca bazı aileleri çalıştırmak için: `python src\faz3_run.py --families crnn transformer`
+
+Çıktılar: `docs\faz_3_rapor.md`, `results\faz3\ozet.json`, `results\faz3\runs\` (koşu başına ölçümler), `checkpoints\faz3\` (son model ağırlıkları; git'e girmez).
+
+### Adım 3. Claude'a haber verin
+
+Sohbete **"Faz 3 komutları bitti"** yazın. Duman testi hata verirse yalnızca o çıktıyı gönderin.
+
+### Adım 4. İkinci arama turu (birinci turun değerlendirmesinden sonra; 23.11.2026'da kararlaştırıldı)
+
+Aile başına 8 yapılandırma daha denenir (toplam 12; analiz planının izin verdiği üst sınır). Birinci turun koşuları yeniden kullanılır; yalnızca yeni yapılandırmalar eğitilir. Bir ailede en iyi yapılandırma değişirse o ailenin çapraz doğrulaması ve üç tohumlu son eğitimi kendiliğinden yenilenir.
+
+```bat
+conda activate mlst
+cd /d C:\Users\Workstation\Desktop\Makale\03_AF_Mamba_SNN
+python src\faz3_run.py --smoke && python src\faz3_run.py
+```
+
+- Tahmini süre 4-5 saat (birinci tur 2,5 saat sürmüştü). **Kesilirse aynı komutu yeniden çalıştırın.**
+- Konsol çıktısı `results\faz3\konsol.log` dosyasına da yazılır.
+- **Süreç çökerse kendiliğinden yeniden başlar** (23.11.2026 16:17'de ekran kartı kitaplığında erişim ihlaliyle durmuştu). Ekranda `!!! ... Süreç beklenmedik biçimde durdu ... yeniden başlatılıyor` satırını görürseniz bir şey yapmanız gerekmez. Aynı yerde art arda üç kez durursa bırakır; o zaman sohbete yazın.
+- Birinci turun raporu `docs\faz_3_rapor_tur1.md`, özeti `results\faz3\ozet_tur1.json` olarak saklandı.
+- Bitince sohbete **"ikinci tur bitti"** yazın.
+
+---
+
+## Faz 4A: önerilen Mamba modeli ve ablasyonları (GPU)
+
+Birincil model (ham EKG, tek yönlü Mamba) için 12 yapılandırmalık arama, 5 kat çapraz doğrulama, üç tohumlu son eğitim; ardından ablasyonlar (bağlam uzunluğu, girdi temsili, çift yönlü, blok sayısı). İç test seti ve dış veri tabanları açılmaz.
+
+### Adım 1. Plan netleştirmelerini tarihleyin (eğitimden ÖNCE, bir kez)
+
+Analiz planının 14. bölümüne Faz 4 öncesi netleştirmeler yazıldı (birincil girdi ham EKG, karar gecikmesi vb.). Bu komut kaydı tarihler ve git'e işler; hiçbir Mamba sonucu görülmeden çalıştırılmalıdır.
+
+```bat
+conda activate mlst
+cd /d C:\Users\Workstation\Desktop\Makale\03_AF_Mamba_SNN
+python src\freeze_plan.py --amend "Faz 4 oncesi netlestirmeler (bolum 14.1)"
+```
+
+`Bölüm 14 kaydı işlendi` yazmalı. `DİKKAT` ile başlayan bir satır çıkarsa durun ve çıktıyı gönderin.
+
+### Adım 2. Duman testi ve ardından tam çalıştırma (tek satır)
+
+```bat
+python src\faz4_run.py --smoke && python src\faz4_run.py
+```
+
+- Duman testi önce öz sınama yapar (tarama, akışlı çıkarım, nedensellik), sonra bütün akışı küçük bir alt kümede çalıştırır ve **tahmini toplam süreyi** yazar. Tahmin 30 saati geçiyorsa tam çalıştırmayı Ctrl+C ile durdurup sohbete yazın.
+- Tam çalıştırma uzun sürer (72 koşu). Kesilirse aynı komutu yeniden çalıştırın: biten koşular atlanır, yarım kalan koşu son ara kaydından devam eder. Süreç çökerse kendiliğinden yeniden başlar.
+- GPU belleği yetmezse yığın kendiliğinden parçalara bölünür (etkin yığın değişmez).
+- Yalnızca birincil modeli çalıştırmak için: `python src\faz4_run.py --stage main`
+
+Çıktılar: `docs\faz_4a_rapor.md`, `results\faz4\ozet.json`, `results\faz4\konsol.log`, `checkpoints\faz4\` (ağırlıklar; git'e girmez).
+
+### Adım 3. Claude'a haber verin
+
+Sohbete **"Faz 4A bitti"** yazın. Duman testi hata verirse yalnızca o çıktıyı gönderin.
+
+---
+
+## Sonraki fazlar
 
 | Faz | İş | Nerede çalışır |
 |---|---|---|
-| 3 | Temel modeller: RR+XGBoost, CNN, CNN-GRU, Transformer, yeniden uygulamalar | İş istasyonu, GPU |
-| 4 | Mamba ve Spiking NN eğitimleri, ablasyonlar | İş istasyonu, GPU (en uzun bölüm) |
+| 4B | Spiking NN eğitimleri, damıtma, enerji tahmini | İş istasyonu, GPU |
 | 5 | İç test, dış doğrulama, istatistik, verimlilik ölçümleri | İş istasyonu, GPU |
 | 6 | Makale taslağı ve tekrarlanabilirlik paketi | Claude + iş istasyonu |
 

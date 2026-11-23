@@ -1,0 +1,18 @@
+{
+  "family": "rr_logreg",
+  "kind": "tab",
+  "n_params": null,
+  "steps": 1,
+  "seed": 20276960,
+  "val_part": null,
+  "cfg": {
+    "C": 10.0,
+    "pat_weight": true,
+    "class_weight": "balanced"
+  },
+  "run_id": "rr_logreg__final__seed2",
+  "n_train_beats": 1778894,
+  "checkpoints": {},
+  "total_seconds": 1.0,
+  "train_seconds": 1.0
+}

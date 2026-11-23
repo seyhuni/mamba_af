@@ -1,0 +1,2704 @@
+{
+  "rr_xgb": {
+    "family": "rr_xgb",
+    "name": "RR öznitelikleri + XGBoost",
+    "grid_size": 12,
+    "search": [
+      {
+        "config_index": 0,
+        "cfg": {
+          "max_depth": 4,
+          "n_estimators": 300,
+          "learning_rate": 0.1
+        },
+        "pooled_U": 1.6161853075027466
+      },
+      {
+        "config_index": 1,
+        "cfg": {
+          "max_depth": 6,
+          "n_estimators": 300,
+          "learning_rate": 0.1
+        },
+        "pooled_U": 1.6845465898513794
+      },
+      {
+        "config_index": 2,
+        "cfg": {
+          "max_depth": 6,
+          "n_estimators": 600,
+          "learning_rate": 0.05
+        },
+        "pooled_U": 1.6846479177474976
+      },
+      {
+        "config_index": 3,
+        "cfg": {
+          "max_depth": 8,
+          "n_estimators": 400,
+          "learning_rate": 0.05
+        },
+        "pooled_U": 1.6752047538757324
+      },
+      {
+        "config_index": 4,
+        "cfg": {
+          "max_depth": 6,
+          "n_estimators": 600,
+          "learning_rate": 0.05,
+          "min_child_weight": 50
+        },
+        "pooled_U": 1.6737041473388672
+      },
+      {
+        "config_index": 5,
+        "cfg": {
+          "max_depth": 4,
+          "n_estimators": 1000,
+          "learning_rate": 0.03,
+          "subsample": 0.5
+        },
+        "pooled_U": 1.6497961282730103
+      },
+      {
+        "config_index": 6,
+        "cfg": {
+          "max_depth": 6,
+          "n_estimators": 600,
+          "learning_rate": 0.05,
+          "pat_weight": true
+        },
+        "pooled_U": 1.773030161857605
+      },
+      {
+        "config_index": 7,
+        "cfg": {
+          "max_depth": 6,
+          "n_estimators": 600,
+          "learning_rate": 0.05,
+          "pat_weight": true,
+          "min_child_weight": 50
+        },
+        "pooled_U": 1.7793694734573364
+      },
+      {
+        "config_index": 8,
+        "cfg": {
+          "max_depth": 8,
+          "n_estimators": 800,
+          "learning_rate": 0.03,
+          "min_child_weight": 100,
+          "subsample": 0.5,
+          "colsample_bytree": 0.5
+        },
+        "pooled_U": 1.670907735824585
+      },
+      {
+        "config_index": 9,
+        "cfg": {
+          "max_depth": 6,
+          "n_estimators": 1200,
+          "learning_rate": 0.03
+        },
+        "pooled_U": 1.6886391639709473
+      },
+      {
+        "config_index": 10,
+        "cfg": {
+          "max_depth": 3,
+          "n_estimators": 1500,
+          "learning_rate": 0.05,
+          "pat_weight": true
+        },
+        "pooled_U": 1.7815537452697754
+      },
+      {
+        "config_index": 11,
+        "cfg": {
+          "max_depth": 6,
+          "n_estimators": 600,
+          "learning_rate": 0.05,
+          "pat_weight": true,
+          "gamma": 1.0,
+          "reg_lambda": 10.0
+        },
+        "pooled_U": 1.7848613262176514
+      }
+    ],
+    "best_config_index": 11,
+    "best_cfg": {
+      "max_depth": 6,
+      "n_estimators": 600,
+      "learning_rate": 0.05,
+      "pat_weight": true,
+      "gamma": 1.0,
+      "reg_lambda": 10.0
+    },
+    "cv_run_ids": [
+      "rr_xgb__c11__val1",
+      "rr_xgb__c11__val2",
+      "rr_xgb__c11__val3",
+      "rr_xgb__c11__val4",
+      "rr_xgb__c11__val5"
+    ],
+    "threshold": 0.2,
+    "steps_total": 1,
+    "stop_at": 1,
+    "n_params": null,
+    "oof_U": 1.6591700315475464,
+    "oof_U_ceiling": 2.6228373702422147,
+    "oof_U_ratio": 0.6325859355108718,
+    "oof_U_rule_ceiling": 2.430795847750865,
+    "oof_U_by_fold": {
+      "1": 1.6844550371170044,
+      "2": 1.9085849523544312,
+      "3": 1.757722020149231,
+      "4": 1.3637624979019165,
+      "5": 1.5559022426605225
+    },
+    "oof_U_fold_sd": 0.18458613485902448,
+    "n_oof_records": 1156,
+    "detail": {
+      "episode": {
+        "se": 0.7302771855010661,
+        "ppv": 0.20626317374284853,
+        "f1": 0.3216717539328481,
+        "tp": 685,
+        "fn": 253,
+        "fp": 2636
+      },
+      "episode_se_by_length": {
+        "lt30": 0.45933014354066987,
+        "30to300": 0.9857142857142858,
+        "gt300": 0.9041666666666667
+      },
+      "episode_n_by_length": {
+        "lt30": 418,
+        "30to300": 280,
+        "gt300": 240
+      },
+      "duration": {
+        "se": 0.9901175311508731,
+        "ppv": 0.8997326034834594,
+        "f1": 0.9427636697016288,
+        "sp": 0.940780313335465
+      },
+      "record_class": {
+        "accuracy": 0.782871972318339,
+        "macro_f1": 0.7700128185485383,
+        "af_any_se": 0.9910071942446043,
+        "af_any_sp": 0.635
+      }
+    },
+    "it_per_s": null,
+    "peak_mem_mb": null,
+    "train_seconds_per_run": 4.8,
+    "final_weights": [
+      "checkpoints/faz3/rr_xgb__seed1.pkl",
+      "checkpoints/faz3/rr_xgb__seed2.pkl",
+      "checkpoints/faz3/rr_xgb__seed3.pkl"
+    ],
+    "wall_minutes": 0.0
+  },
+  "rr_logreg": {
+    "family": "rr_logreg",
+    "name": "RR öznitelikleri + lojistik regresyon",
+    "grid_size": 12,
+    "search": [
+      {
+        "config_index": 0,
+        "cfg": {
+          "C": 0.01
+        },
+        "pooled_U": 1.2060316801071167
+      },
+      {
+        "config_index": 1,
+        "cfg": {
+          "C": 0.1
+        },
+        "pooled_U": 1.232949137687683
+      },
+      {
+        "config_index": 2,
+        "cfg": {
+          "C": 1.0
+        },
+        "pooled_U": 1.234492540359497
+      },
+      {
+        "config_index": 3,
+        "cfg": {
+          "C": 10.0
+        },
+        "pooled_U": 1.2346577644348145
+      },
+      {
+        "config_index": 4,
+        "cfg": {
+          "C": 100.0
+        },
+        "pooled_U": 1.2357193231582642
+      },
+      {
+        "config_index": 5,
+        "cfg": {
+          "C": 0.001
+        },
+        "pooled_U": 1.1788570880889893
+      },
+      {
+        "config_index": 6,
+        "cfg": {
+          "C": 1.0,
+          "class_weight": "balanced"
+        },
+        "pooled_U": 1.2446037530899048
+      },
+      {
+        "config_index": 7,
+        "cfg": {
+          "C": 10.0,
+          "class_weight": "balanced"
+        },
+        "pooled_U": 1.2373301982879639
+      },
+      {
+        "config_index": 8,
+        "cfg": {
+          "C": 1.0,
+          "pat_weight": true
+        },
+        "pooled_U": 1.2394509315490723
+      },
+      {
+        "config_index": 9,
+        "cfg": {
+          "C": 10.0,
+          "pat_weight": true
+        },
+        "pooled_U": 1.231268286705017
+      },
+      {
+        "config_index": 10,
+        "cfg": {
+          "C": 10.0,
+          "pat_weight": true,
+          "class_weight": "balanced"
+        },
+        "pooled_U": 1.2452607154846191
+      },
+      {
+        "config_index": 11,
+        "cfg": {
+          "C": 100.0,
+          "pat_weight": true
+        },
+        "pooled_U": 1.2256191968917847
+      }
+    ],
+    "best_config_index": 10,
+    "best_cfg": {
+      "C": 10.0,
+      "pat_weight": true,
+      "class_weight": "balanced"
+    },
+    "cv_run_ids": [
+      "rr_logreg__c10__val1",
+      "rr_logreg__c10__val2",
+      "rr_logreg__c10__val3",
+      "rr_logreg__c10__val4",
+      "rr_logreg__c10__val5"
+    ],
+    "threshold": 0.25,
+    "steps_total": 1,
+    "stop_at": 1,
+    "n_params": null,
+    "oof_U": 1.2605499029159546,
+    "oof_U_ceiling": 2.6228373702422147,
+    "oof_U_ratio": 0.4806054379191436,
+    "oof_U_rule_ceiling": 2.430795847750865,
+    "oof_U_by_fold": {
+      "1": 1.3092032670974731,
+      "2": 1.1664692163467407,
+      "3": 1.3717825412750244,
+      "4": 1.17905592918396,
+      "5": 1.2403093576431274
+    },
+    "oof_U_fold_sd": 0.07795356460006483,
+    "n_oof_records": 1156,
+    "detail": {
+      "episode": {
+        "se": 0.6098081023454158,
+        "ppv": 0.13622291021671826,
+        "f1": 0.22269807280513917,
+        "tp": 572,
+        "fn": 366,
+        "fp": 3627
+      },
+      "episode_se_by_length": {
+        "lt30": 0.24401913875598086,
+        "30to300": 0.9035714285714286,
+        "gt300": 0.9041666666666667
+      },
+      "episode_n_by_length": {
+        "lt30": 418,
+        "30to300": 280,
+        "gt300": 240
+      },
+      "duration": {
+        "se": 0.9897617361371116,
+        "ppv": 0.8219402485181007,
+        "f1": 0.8980781765043631,
+        "sp": 0.8849228095309596
+      },
+      "record_class": {
+        "accuracy": 0.6782006920415224,
+        "macro_f1": 0.6798428910773383,
+        "af_any_se": 0.9946043165467626,
+        "af_any_sp": 0.44
+      }
+    },
+    "it_per_s": null,
+    "peak_mem_mb": null,
+    "train_seconds_per_run": 1.4,
+    "final_weights": [
+      "checkpoints/faz3/rr_logreg__seed1.pkl",
+      "checkpoints/faz3/rr_logreg__seed2.pkl",
+      "checkpoints/faz3/rr_logreg__seed3.pkl"
+    ],
+    "wall_minutes": 0.0
+  },
+  "rr_lstm": {
+    "family": "rr_lstm",
+    "name": "RR dizisi + çift yönlü LSTM (Wen ve Kang'dan)",
+    "grid_size": 12,
+    "search": [
+      {
+        "config_index": 0,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.002,
+          "wd": 0.01,
+          "model": {
+            "hidden": 64,
+            "layers": 2,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.7722046375274658
+      },
+      {
+        "config_index": 1,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.002,
+          "wd": 0.01,
+          "model": {
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.9363940954208374
+      },
+      {
+        "config_index": 2,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 256,
+          "lr": 0.002,
+          "wd": 0.01,
+          "model": {
+            "hidden": 64,
+            "layers": 2,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.7327494621276855
+      },
+      {
+        "config_index": 3,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.001,
+          "wd": 0.01,
+          "model": {
+            "hidden": 128,
+            "layers": 3,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.7922859191894531
+      },
+      {
+        "config_index": 4,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.002,
+          "wd": 0.01,
+          "model": {
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.1
+          },
+          "pat_balance": true
+        },
+        "pooled_U": 2.003065824508667
+      },
+      {
+        "config_index": 5,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.002,
+          "wd": 0.01,
+          "model": {
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.3
+          }
+        },
+        "pooled_U": 1.9250482320785522
+      },
+      {
+        "config_index": 6,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.002,
+          "wd": 0.01,
+          "model": {
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.1
+          },
+          "label_smooth": 0.05
+        },
+        "pooled_U": 1.9120842218399048
+      },
+      {
+        "config_index": 7,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.002,
+          "wd": 0.01,
+          "model": {
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.3
+          },
+          "pat_balance": true
+        },
+        "pooled_U": 1.9915074110031128
+      },
+      {
+        "config_index": 8,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 64,
+          "lr": 0.002,
+          "wd": 0.01,
+          "model": {
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.8346601724624634
+      },
+      {
+        "config_index": 9,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.002,
+          "wd": 0.01,
+          "model": {
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.1
+          },
+          "steps_mult": 2.0
+        },
+        "pooled_U": 1.8607573509216309
+      },
+      {
+        "config_index": 10,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.002,
+          "wd": 0.01,
+          "model": {
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.3
+          },
+          "pat_balance": true,
+          "label_smooth": 0.05,
+          "steps_mult": 2.0
+        },
+        "pooled_U": 1.9902688264846802
+      },
+      {
+        "config_index": 11,
+        "cfg": {
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.002,
+          "wd": 0.01,
+          "model": {
+            "hidden": 128,
+            "layers": 3,
+            "drop": 0.3
+          },
+          "pat_balance": true
+        },
+        "pooled_U": 2.160031795501709
+      }
+    ],
+    "best_config_index": 11,
+    "best_cfg": {
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "model": {
+        "hidden": 128,
+        "layers": 3,
+        "drop": 0.3
+      },
+      "pat_balance": true
+    },
+    "cv_run_ids": [
+      "rr_lstm__c11__val1",
+      "rr_lstm__c11__val2",
+      "rr_lstm__c11__val3",
+      "rr_lstm__c11__val4",
+      "rr_lstm__c11__val5"
+    ],
+    "threshold": 0.15,
+    "steps_total": 3000,
+    "stop_at": 1800,
+    "n_params": 1055489,
+    "oof_U": 2.0335206985473633,
+    "oof_U_ceiling": 2.6228373702422147,
+    "oof_U_ratio": 0.7753133006334934,
+    "oof_U_rule_ceiling": 2.430795847750865,
+    "oof_U_by_fold": {
+      "1": 1.8975961208343506,
+      "2": 2.483412265777588,
+      "3": 2.177766799926758,
+      "4": 1.5652514696121216,
+      "5": 2.0443925857543945
+    },
+    "oof_U_fold_sd": 0.3036705407062694,
+    "n_oof_records": 1156,
+    "detail": {
+      "episode": {
+        "se": 0.7974413646055437,
+        "ppv": 0.7428003972194638,
+        "f1": 0.7691516709511568,
+        "tp": 748,
+        "fn": 190,
+        "fp": 259
+      },
+      "episode_se_by_length": {
+        "lt30": 0.5885167464114832,
+        "30to300": 0.9392857142857143,
+        "gt300": 0.9958333333333333
+      },
+      "episode_n_by_length": {
+        "lt30": 418,
+        "30to300": 280,
+        "gt300": 240
+      },
+      "duration": {
+        "se": 0.9977199024048535,
+        "ppv": 0.9584686322157925,
+        "f1": 0.9777004754584161,
+        "sp": 0.9767972190369684
+      },
+      "record_class": {
+        "accuracy": 0.9282006920415224,
+        "macro_f1": 0.9064636017634649,
+        "af_any_se": 0.9766187050359713,
+        "af_any_sp": 0.905
+      }
+    },
+    "it_per_s": 52.37,
+    "peak_mem_mb": 1412,
+    "train_seconds_per_run": 57.3,
+    "final_weights": [
+      "checkpoints/faz3/rr_lstm__seed1.pt",
+      "checkpoints/faz3/rr_lstm__seed2.pt",
+      "checkpoints/faz3/rr_lstm__seed3.pt"
+    ],
+    "wall_minutes": 0.0
+  },
+  "cnn_win": {
+    "family": "cnn_win",
+    "name": "1B artık CNN, 10 sn pencere",
+    "grid_size": 12,
+    "search": [
+      {
+        "config_index": 0,
+        "cfg": {
+          "batch": 128,
+          "win_s": 10,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.6239309310913086
+      },
+      {
+        "config_index": 1,
+        "cfg": {
+          "batch": 128,
+          "win_s": 10,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.6908928155899048
+      },
+      {
+        "config_index": 2,
+        "cfg": {
+          "batch": 128,
+          "win_s": 10,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.776811122894287
+      },
+      {
+        "config_index": 3,
+        "cfg": {
+          "batch": 128,
+          "win_s": 5,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.8866490125656128
+      },
+      {
+        "config_index": 4,
+        "cfg": {
+          "batch": 128,
+          "win_s": 5,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "drop": 0.1
+          },
+          "boundary_frac": 0.25
+        },
+        "pooled_U": 1.8719500303268433
+      },
+      {
+        "config_index": 5,
+        "cfg": {
+          "batch": 128,
+          "win_s": 5,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "drop": 0.1
+          },
+          "boundary_frac": 0.1
+        },
+        "pooled_U": 1.7966727018356323
+      },
+      {
+        "config_index": 6,
+        "cfg": {
+          "batch": 128,
+          "win_s": 5,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "drop": 0.1
+          },
+          "pat_balance": true
+        },
+        "pooled_U": 1.895689845085144
+      },
+      {
+        "config_index": 7,
+        "cfg": {
+          "batch": 128,
+          "win_s": 5,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "drop": 0.1
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25
+        },
+        "pooled_U": 1.8682100772857666
+      },
+      {
+        "config_index": 8,
+        "cfg": {
+          "batch": 128,
+          "win_s": 5,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.05,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "drop": 0.3
+          }
+        },
+        "pooled_U": 1.8258618116378784
+      },
+      {
+        "config_index": 9,
+        "cfg": {
+          "batch": 128,
+          "win_s": 5,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "drop": 0.1
+          },
+          "aug": 2.0,
+          "label_smooth": 0.05
+        },
+        "pooled_U": 1.8823959827423096
+      },
+      {
+        "config_index": 10,
+        "cfg": {
+          "batch": 128,
+          "win_s": 5,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.05,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "drop": 0.3
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0
+        },
+        "pooled_U": 1.861535668373108
+      },
+      {
+        "config_index": 11,
+        "cfg": {
+          "batch": 128,
+          "win_s": 5,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.05,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "drop": 0.3
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0,
+          "steps_mult": 2.0
+        },
+        "pooled_U": 1.9041715860366821
+      }
+    ],
+    "best_config_index": 11,
+    "best_cfg": {
+      "batch": 128,
+      "win_s": 5,
+      "hop_s": 0.5,
+      "lr": 0.001,
+      "wd": 0.05,
+      "infer_batch": 512,
+      "model": {
+        "width": 48,
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "drop": 0.3
+      },
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "steps_mult": 2.0
+    },
+    "cv_run_ids": [
+      "cnn_win__c11__val1",
+      "cnn_win__c11__val2",
+      "cnn_win__c11__val3",
+      "cnn_win__c11__val4",
+      "cnn_win__c11__val5"
+    ],
+    "threshold": 0.3,
+    "steps_total": 8000,
+    "stop_at": 8000,
+    "n_params": 2166577,
+    "oof_U": 1.6429322957992554,
+    "oof_U_ceiling": 2.6228373702422147,
+    "oof_U_ratio": 0.6263950309841487,
+    "oof_U_rule_ceiling": 2.430795847750865,
+    "oof_U_by_fold": {
+      "1": 1.3809623718261719,
+      "2": 2.4979114532470703,
+      "3": 1.8087356090545654,
+      "4": 1.054648995399475,
+      "5": 1.5003386735916138
+    },
+    "oof_U_fold_sd": 0.48854118398096325,
+    "n_oof_records": 1156,
+    "detail": {
+      "episode": {
+        "se": 0.82409381663113,
+        "ppv": 0.08947794883667091,
+        "f1": 0.1614284222616686,
+        "tp": 773,
+        "fn": 165,
+        "fp": 7866
+      },
+      "episode_se_by_length": {
+        "lt30": 0.8086124401913876,
+        "30to300": 0.9214285714285714,
+        "gt300": 0.7375
+      },
+      "episode_n_by_length": {
+        "lt30": 418,
+        "30to300": 280,
+        "gt300": 240
+      },
+      "duration": {
+        "se": 0.9475474596295416,
+        "ppv": 0.8737271757002336,
+        "f1": 0.909141268081345,
+        "sp": 0.9265032565036295
+      },
+      "record_class": {
+        "accuracy": 0.5986159169550173,
+        "macro_f1": 0.6098615531402417,
+        "af_any_se": 0.9928057553956835,
+        "af_any_sp": 0.35833333333333334
+      }
+    },
+    "it_per_s": 147.99,
+    "peak_mem_mb": 1416,
+    "train_seconds_per_run": 54.1,
+    "final_weights": [
+      "checkpoints/faz3/cnn_win__seed1.pt",
+      "checkpoints/faz3/cnn_win__seed2.pt",
+      "checkpoints/faz3/cnn_win__seed3.pt"
+    ],
+    "wall_minutes": 0.0
+  },
+  "resnet_deep": {
+    "family": "resnet_deep",
+    "name": "Derin artık ağ, 12 sn pencere (yarışma birincisinden esinlenen)",
+    "grid_size": 12,
+    "search": [
+      {
+        "config_index": 0,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.0005,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.7259496450424194
+      },
+      {
+        "config_index": 1,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.0005,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.7032458782196045
+      },
+      {
+        "config_index": 2,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.6782197952270508
+      },
+      {
+        "config_index": 3,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.0005,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.2
+          }
+        },
+        "pooled_U": 1.7244995832443237
+      },
+      {
+        "config_index": 4,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.0005,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.1
+          },
+          "boundary_frac": 0.25
+        },
+        "pooled_U": 1.7168933153152466
+      },
+      {
+        "config_index": 5,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.0005,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.1
+          },
+          "boundary_frac": 0.1
+        },
+        "pooled_U": 1.7057193517684937
+      },
+      {
+        "config_index": 6,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.0005,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.1
+          },
+          "pat_balance": true
+        },
+        "pooled_U": 1.7485074996948242
+      },
+      {
+        "config_index": 7,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.0005,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.1
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25
+        },
+        "pooled_U": 1.7038707733154297
+      },
+      {
+        "config_index": 8,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.3
+          }
+        },
+        "pooled_U": 1.7312673330307007
+      },
+      {
+        "config_index": 9,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.0005,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.1
+          },
+          "aug": 2.0,
+          "label_smooth": 0.05
+        },
+        "pooled_U": 1.7904222011566162
+      },
+      {
+        "config_index": 10,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.3
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0
+        },
+        "pooled_U": 1.612942099571228
+      },
+      {
+        "config_index": 11,
+        "cfg": {
+          "batch": 96,
+          "win_s": 12,
+          "hop_s": 0.5,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 512,
+          "model": {
+            "width": 32,
+            "blocks": [
+              3,
+              4,
+              6,
+              3
+            ],
+            "drop": 0.3
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0,
+          "steps_mult": 2.0
+        },
+        "pooled_U": 1.7701330184936523
+      }
+    ],
+    "best_config_index": 9,
+    "best_cfg": {
+      "batch": 96,
+      "win_s": 12,
+      "hop_s": 0.5,
+      "lr": 0.0005,
+      "wd": 0.01,
+      "infer_batch": 512,
+      "model": {
+        "width": 32,
+        "blocks": [
+          3,
+          4,
+          6,
+          3
+        ],
+        "drop": 0.1
+      },
+      "aug": 2.0,
+      "label_smooth": 0.05
+    },
+    "cv_run_ids": [
+      "resnet_deep__c9__val1",
+      "resnet_deep__c9__val2",
+      "resnet_deep__c9__val3",
+      "resnet_deep__c9__val4",
+      "resnet_deep__c9__val5"
+    ],
+    "threshold": 0.45,
+    "steps_total": 4000,
+    "stop_at": 4000,
+    "n_params": 4152353,
+    "oof_U": 1.6541858911514282,
+    "oof_U_ceiling": 2.6228373702422147,
+    "oof_U_ratio": 0.6306856497925629,
+    "oof_U_rule_ceiling": 2.430795847750865,
+    "oof_U_by_fold": {
+      "1": 1.4966833591461182,
+      "2": 2.1038026809692383,
+      "3": 1.88352632522583,
+      "4": 1.2329925298690796,
+      "5": 1.5419211387634277
+    },
+    "oof_U_fold_sd": 0.3064433865384441,
+    "n_oof_records": 1156,
+    "detail": {
+      "episode": {
+        "se": 0.6993603411513859,
+        "ppv": 0.1695528560351512,
+        "f1": 0.27293530268358646,
+        "tp": 656,
+        "fn": 282,
+        "fp": 3213
+      },
+      "episode_se_by_length": {
+        "lt30": 0.5215311004784688,
+        "30to300": 0.8964285714285715,
+        "gt300": 0.7791666666666667
+      },
+      "episode_n_by_length": {
+        "lt30": 418,
+        "30to300": 280,
+        "gt300": 240
+      },
+      "duration": {
+        "se": 0.9715164015165539,
+        "ppv": 0.9099571206722422,
+        "f1": 0.9397296926947163,
+        "sp": 0.9484045199044094
+      },
+      "record_class": {
+        "accuracy": 0.7006920415224913,
+        "macro_f1": 0.695241166079681,
+        "af_any_se": 0.9766187050359713,
+        "af_any_sp": 0.5666666666666667
+      }
+    },
+    "it_per_s": 63.49,
+    "peak_mem_mb": 1416,
+    "train_seconds_per_run": 63.0,
+    "final_weights": [
+      "checkpoints/faz3/resnet_deep__seed1.pt",
+      "checkpoints/faz3/resnet_deep__seed2.pt",
+      "checkpoints/faz3/resnet_deep__seed3.pt"
+    ],
+    "wall_minutes": 0.0
+  },
+  "crnn": {
+    "family": "crnn",
+    "name": "CNN + çift yönlü GRU",
+    "grid_size": 12,
+    "search": [
+      {
+        "config_index": 0,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 256,
+          "model": {
+            "width": 64,
+            "n_res": 3,
+            "hidden": 64,
+            "layers": 2,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 2.22788405418396
+      },
+      {
+        "config_index": 1,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 256,
+          "model": {
+            "width": 96,
+            "n_res": 3,
+            "hidden": 96,
+            "layers": 2,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 2.3091320991516113
+      },
+      {
+        "config_index": 2,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 60,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 256,
+          "model": {
+            "width": 96,
+            "n_res": 3,
+            "hidden": 96,
+            "layers": 2,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 2.257484197616577
+      },
+      {
+        "config_index": 3,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "n_res": 4,
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 2.3190906047821045
+      },
+      {
+        "config_index": 4,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "n_res": 4,
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.1
+          },
+          "boundary_frac": 0.25
+        },
+        "pooled_U": 2.333510160446167
+      },
+      {
+        "config_index": 5,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "n_res": 4,
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.1
+          },
+          "boundary_frac": 0.1
+        },
+        "pooled_U": 2.200660467147827
+      },
+      {
+        "config_index": 6,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "n_res": 4,
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.1
+          },
+          "pat_balance": true
+        },
+        "pooled_U": 2.296647071838379
+      },
+      {
+        "config_index": 7,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "n_res": 4,
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.1
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25
+        },
+        "pooled_U": 2.2585456371307373
+      },
+      {
+        "config_index": 8,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "n_res": 4,
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.3
+          }
+        },
+        "pooled_U": 2.2788126468658447
+      },
+      {
+        "config_index": 9,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "n_res": 4,
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.1
+          },
+          "aug": 2.0,
+          "label_smooth": 0.05
+        },
+        "pooled_U": 2.253488779067993
+      },
+      {
+        "config_index": 10,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "n_res": 4,
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.3
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0
+        },
+        "pooled_U": 2.198324203491211
+      },
+      {
+        "config_index": 11,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 60,
+          "lr": 0.001,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "n_res": 4,
+            "hidden": 128,
+            "layers": 2,
+            "drop": 0.3
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0,
+          "steps_mult": 2.0
+        },
+        "pooled_U": 2.206210136413574
+      }
+    ],
+    "best_config_index": 4,
+    "best_cfg": {
+      "batch": 64,
+      "crop_s": 30,
+      "lr": 0.001,
+      "wd": 0.01,
+      "infer_batch": 256,
+      "model": {
+        "width": 128,
+        "n_res": 4,
+        "hidden": 128,
+        "layers": 2,
+        "drop": 0.1
+      },
+      "boundary_frac": 0.25
+    },
+    "cv_run_ids": [
+      "crnn__c4__val1",
+      "crnn__c4__val2",
+      "crnn__c4__val3",
+      "crnn__c4__val4",
+      "crnn__c4__val5"
+    ],
+    "threshold": 0.35,
+    "steps_total": 4000,
+    "stop_at": 4000,
+    "n_params": 1489473,
+    "oof_U": 2.0191280841827393,
+    "oof_U_ceiling": 2.6228373702422147,
+    "oof_U_ratio": 0.7698258790617567,
+    "oof_U_rule_ceiling": 2.430795847750865,
+    "oof_U_by_fold": {
+      "1": 1.8666667938232422,
+      "2": 2.8331356048583984,
+      "3": 2.040379762649536,
+      "4": 1.5008432865142822,
+      "5": 1.8894859552383423
+    },
+    "oof_U_fold_sd": 0.44079186440410634,
+    "n_oof_records": 1156,
+    "detail": {
+      "episode": {
+        "se": 0.8272921108742004,
+        "ppv": 0.4411597498578738,
+        "f1": 0.5754542083796811,
+        "tp": 776,
+        "fn": 162,
+        "fp": 983
+      },
+      "episode_se_by_length": {
+        "lt30": 0.6794258373205742,
+        "30to300": 0.9678571428571429,
+        "gt300": 0.9208333333333333
+      },
+      "episode_n_by_length": {
+        "lt30": 418,
+        "30to300": 280,
+        "gt300": 240
+      },
+      "duration": {
+        "se": 0.982803043007638,
+        "ppv": 0.9342618222924306,
+        "f1": 0.957917886384237,
+        "sp": 0.9628850716849477
+      },
+      "record_class": {
+        "accuracy": 0.8408304498269896,
+        "macro_f1": 0.8207496253862168,
+        "af_any_se": 0.9838129496402878,
+        "af_any_sp": 0.7583333333333333
+      }
+    },
+    "it_per_s": 56.03,
+    "peak_mem_mb": 2040,
+    "train_seconds_per_run": 71.4,
+    "final_weights": [
+      "checkpoints/faz3/crnn__seed1.pt",
+      "checkpoints/faz3/crnn__seed2.pt",
+      "checkpoints/faz3/crnn__seed3.pt"
+    ],
+    "wall_minutes": 0.1
+  },
+  "transformer": {
+    "family": "transformer",
+    "name": "Yamalı Transformer",
+    "grid_size": 12,
+    "search": [
+      {
+        "config_index": 0,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 96,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.1,
+            "n_res": 1
+          }
+        },
+        "pooled_U": 2.080315589904785
+      },
+      {
+        "config_index": 1,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.1,
+            "n_res": 1
+          }
+        },
+        "pooled_U": 2.155815839767456
+      },
+      {
+        "config_index": 2,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 30,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "layers": 6,
+            "heads": 4,
+            "drop": 0.1,
+            "n_res": 1
+          }
+        },
+        "pooled_U": 2.1118011474609375
+      },
+      {
+        "config_index": 3,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 60,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.1,
+            "n_res": 1
+          }
+        },
+        "pooled_U": 2.1961252689361572
+      },
+      {
+        "config_index": 4,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 60,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.1,
+            "n_res": 1
+          },
+          "boundary_frac": 0.25
+        },
+        "pooled_U": 2.0765039920806885
+      },
+      {
+        "config_index": 5,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 60,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.1,
+            "n_res": 1
+          },
+          "boundary_frac": 0.1
+        },
+        "pooled_U": 1.9518755674362183
+      },
+      {
+        "config_index": 6,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 60,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.1,
+            "n_res": 1
+          },
+          "pat_balance": true
+        },
+        "pooled_U": 2.1495044231414795
+      },
+      {
+        "config_index": 7,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 60,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.1,
+            "n_res": 1
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25
+        },
+        "pooled_U": 2.042715549468994
+      },
+      {
+        "config_index": 8,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 60,
+          "lr": 0.0005,
+          "wd": 0.1,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.2,
+            "n_res": 1
+          }
+        },
+        "pooled_U": 2.106387138366699
+      },
+      {
+        "config_index": 9,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 60,
+          "lr": 0.0005,
+          "wd": 0.05,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.1,
+            "n_res": 1
+          },
+          "aug": 2.0,
+          "label_smooth": 0.05
+        },
+        "pooled_U": 2.178128719329834
+      },
+      {
+        "config_index": 10,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 60,
+          "lr": 0.0005,
+          "wd": 0.1,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.2,
+            "n_res": 1
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0
+        },
+        "pooled_U": 2.085120439529419
+      },
+      {
+        "config_index": 11,
+        "cfg": {
+          "batch": 64,
+          "crop_s": 60,
+          "lr": 0.0005,
+          "wd": 0.1,
+          "infer_batch": 256,
+          "model": {
+            "width": 128,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.2,
+            "n_res": 1
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0,
+          "steps_mult": 2.0
+        },
+        "pooled_U": 2.0994162559509277
+      }
+    ],
+    "best_config_index": 3,
+    "best_cfg": {
+      "batch": 64,
+      "crop_s": 60,
+      "lr": 0.0005,
+      "wd": 0.05,
+      "infer_batch": 256,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "heads": 4,
+        "drop": 0.1,
+        "n_res": 1
+      }
+    },
+    "cv_run_ids": [
+      "transformer__c3__val1",
+      "transformer__c3__val2",
+      "transformer__c3__val3",
+      "transformer__c3__val4",
+      "transformer__c3__val5"
+    ],
+    "threshold": 0.45,
+    "steps_total": 4000,
+    "stop_at": 4000,
+    "n_params": 1098433,
+    "oof_U": 1.8646434545516968,
+    "oof_U_ceiling": 2.6228373702422147,
+    "oof_U_ratio": 0.710926066445172,
+    "oof_U_rule_ceiling": 2.430795847750865,
+    "oof_U_by_fold": {
+      "1": 1.89967942237854,
+      "2": 2.5087451934814453,
+      "3": 1.7854385375976562,
+      "4": 1.375435471534729,
+      "5": 1.7675011157989502
+    },
+    "oof_U_fold_sd": 0.3663583425942138,
+    "n_oof_records": 1156,
+    "detail": {
+      "episode": {
+        "se": 0.7707889125799574,
+        "ppv": 0.3996683250414594,
+        "f1": 0.5263924281033855,
+        "tp": 723,
+        "fn": 215,
+        "fp": 1086
+      },
+      "episode_se_by_length": {
+        "lt30": 0.5933014354066986,
+        "30to300": 0.9571428571428572,
+        "gt300": 0.8625
+      },
+      "episode_n_by_length": {
+        "lt30": 418,
+        "30to300": 280,
+        "gt300": 240
+      },
+      "duration": {
+        "se": 0.9591592070820038,
+        "ppv": 0.927332900587117,
+        "f1": 0.9429775889464782,
+        "sp": 0.9596609253462576
+      },
+      "record_class": {
+        "accuracy": 0.828719723183391,
+        "macro_f1": 0.8058212089836555,
+        "af_any_se": 0.9730215827338129,
+        "af_any_sp": 0.7766666666666666
+      }
+    },
+    "it_per_s": 19.0,
+    "peak_mem_mb": 2029,
+    "train_seconds_per_run": 210.5,
+    "final_weights": [
+      "checkpoints/faz3/transformer__seed1.pt",
+      "checkpoints/faz3/transformer__seed2.pt",
+      "checkpoints/faz3/transformer__seed3.pt"
+    ],
+    "wall_minutes": 0.1
+  },
+  "unet": {
+    "family": "unet",
+    "name": "1B U-Net (Wen ve Kang'dan)",
+    "grid_size": 12,
+    "search": [
+      {
+        "config_index": 0,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "boundary_w": 1.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 16,
+            "depth": 4,
+            "drop": 0.0
+          }
+        },
+        "pooled_U": 1.9527559280395508
+      },
+      {
+        "config_index": 1,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "boundary_w": 1.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 24,
+            "depth": 4,
+            "drop": 0.0
+          }
+        },
+        "pooled_U": 1.9525411128997803
+      },
+      {
+        "config_index": 2,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "boundary_w": 1.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 24,
+            "depth": 5,
+            "drop": 0.0
+          }
+        },
+        "pooled_U": 2.115966558456421
+      },
+      {
+        "config_index": 3,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "boundary_w": 0.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 24,
+            "depth": 4,
+            "drop": 0.0
+          }
+        },
+        "pooled_U": 2.01045298576355
+      },
+      {
+        "config_index": 4,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "boundary_w": 1.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 24,
+            "depth": 5,
+            "drop": 0.0
+          },
+          "boundary_frac": 0.25
+        },
+        "pooled_U": 2.078742504119873
+      },
+      {
+        "config_index": 5,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "boundary_w": 1.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 24,
+            "depth": 5,
+            "drop": 0.0
+          },
+          "boundary_frac": 0.1
+        },
+        "pooled_U": 2.1073155403137207
+      },
+      {
+        "config_index": 6,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "boundary_w": 1.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 24,
+            "depth": 5,
+            "drop": 0.0
+          },
+          "pat_balance": true
+        },
+        "pooled_U": 2.057227611541748
+      },
+      {
+        "config_index": 7,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "boundary_w": 1.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 24,
+            "depth": 5,
+            "drop": 0.0
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25
+        },
+        "pooled_U": 2.0556955337524414
+      },
+      {
+        "config_index": 8,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.05,
+          "boundary_w": 1.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 24,
+            "depth": 5,
+            "drop": 0.2
+          }
+        },
+        "pooled_U": 2.0844924449920654
+      },
+      {
+        "config_index": 9,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.01,
+          "boundary_w": 1.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 24,
+            "depth": 5,
+            "drop": 0.0
+          },
+          "aug": 2.0,
+          "label_smooth": 0.05
+        },
+        "pooled_U": 2.13997220993042
+      },
+      {
+        "config_index": 10,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 30,
+          "lr": 0.001,
+          "wd": 0.05,
+          "boundary_w": 1.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 24,
+            "depth": 5,
+            "drop": 0.2
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0
+        },
+        "pooled_U": 2.000384569168091
+      },
+      {
+        "config_index": 11,
+        "cfg": {
+          "batch": 48,
+          "crop_s": 60,
+          "lr": 0.001,
+          "wd": 0.05,
+          "boundary_w": 1.0,
+          "infer_batch": 128,
+          "model": {
+            "width": 24,
+            "depth": 5,
+            "drop": 0.2
+          },
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0,
+          "steps_mult": 2.0
+        },
+        "pooled_U": 2.0877647399902344
+      }
+    ],
+    "best_config_index": 9,
+    "best_cfg": {
+      "batch": 48,
+      "crop_s": 30,
+      "lr": 0.001,
+      "wd": 0.01,
+      "boundary_w": 1.0,
+      "infer_batch": 128,
+      "model": {
+        "width": 24,
+        "depth": 5,
+        "drop": 0.0
+      },
+      "aug": 2.0,
+      "label_smooth": 0.05
+    },
+    "cv_run_ids": [
+      "unet__c9__val1",
+      "unet__c9__val2",
+      "unet__c9__val3",
+      "unet__c9__val4",
+      "unet__c9__val5"
+    ],
+    "threshold": 0.5,
+    "steps_total": 4000,
+    "stop_at": 4000,
+    "n_params": 17691889,
+    "oof_U": 1.9179733991622925,
+    "oof_U_ceiling": 2.6228373702422147,
+    "oof_U_ratio": 0.7312589872795547,
+    "oof_U_rule_ceiling": 2.430795847750865,
+    "oof_U_by_fold": {
+      "1": 1.7972756624221802,
+      "2": 2.5303261280059814,
+      "3": 2.1106820106506348,
+      "4": 1.4333157539367676,
+      "5": 1.707743763923645
+    },
+    "oof_U_fold_sd": 0.37569876235393856,
+    "n_oof_records": 1156,
+    "detail": {
+      "episode": {
+        "se": 0.8113006396588486,
+        "ppv": 0.23574969021065675,
+        "f1": 0.3653384541526644,
+        "tp": 761,
+        "fn": 177,
+        "fp": 2467
+      },
+      "episode_se_by_length": {
+        "lt30": 0.69377990430622,
+        "30to300": 0.9678571428571429,
+        "gt300": 0.8333333333333334
+      },
+      "episode_n_by_length": {
+        "lt30": 418,
+        "30to300": 280,
+        "gt300": 240
+      },
+      "duration": {
+        "se": 0.9814026322495214,
+        "ppv": 0.9276460583484799,
+        "f1": 0.953767484237308,
+        "sp": 0.9589171858444451
+      },
+      "record_class": {
+        "accuracy": 0.7655709342560554,
+        "macro_f1": 0.7554055093431863,
+        "af_any_se": 0.9928057553956835,
+        "af_any_sp": 0.615
+      }
+    },
+    "it_per_s": 23.76,
+    "peak_mem_mb": 1656,
+    "train_seconds_per_run": 168.3,
+    "final_weights": [
+      "checkpoints/faz3/unet__seed1.pt",
+      "checkpoints/faz3/unet__seed2.pt",
+      "checkpoints/faz3/unet__seed3.pt"
+    ],
+    "wall_minutes": 82.7
+  },
+  "hu2023": {
+    "family": "hu2023",
+    "name": "Artık bloklar + Transformer, vuruş penceresi (Hu ve ark.'dan)",
+    "grid_size": 12,
+    "search": [
+      {
+        "config_index": 0,
+        "cfg": {
+          "batch": 256,
+          "win_s": 3,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 48,
+            "n_res": 8,
+            "layers": 2,
+            "heads": 4,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.701535940170288
+      },
+      {
+        "config_index": 1,
+        "cfg": {
+          "batch": 256,
+          "win_s": 3,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 64,
+            "n_res": 8,
+            "layers": 2,
+            "heads": 4,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.7938125133514404
+      },
+      {
+        "config_index": 2,
+        "cfg": {
+          "batch": 256,
+          "win_s": 3,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 64,
+            "n_res": 8,
+            "layers": 4,
+            "heads": 4,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.7411707639694214
+      },
+      {
+        "config_index": 3,
+        "cfg": {
+          "batch": 256,
+          "win_s": 4,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 64,
+            "n_res": 8,
+            "layers": 2,
+            "heads": 4,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.7218157052993774
+      },
+      {
+        "config_index": 4,
+        "cfg": {
+          "batch": 256,
+          "win_s": 3,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 64,
+            "n_res": 8,
+            "layers": 2,
+            "heads": 4,
+            "drop": 0.1
+          },
+          "pat_balance": true
+        },
+        "pooled_U": 1.8127977848052979
+      },
+      {
+        "config_index": 5,
+        "cfg": {
+          "batch": 256,
+          "win_s": 3,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 64,
+            "n_res": 8,
+            "layers": 2,
+            "heads": 4,
+            "drop": 0.1
+          },
+          "pos_frac": 0.3
+        },
+        "pooled_U": 1.6655316352844238
+      },
+      {
+        "config_index": 6,
+        "cfg": {
+          "batch": 256,
+          "win_s": 3,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 64,
+            "n_res": 8,
+            "layers": 2,
+            "heads": 4,
+            "drop": 0.1
+          },
+          "pat_balance": true,
+          "pos_frac": 0.3
+        },
+        "pooled_U": 1.7720739841461182
+      },
+      {
+        "config_index": 7,
+        "cfg": {
+          "batch": 256,
+          "win_s": 3,
+          "lr": 0.001,
+          "wd": 0.05,
+          "infer_batch": 512,
+          "model": {
+            "width": 64,
+            "n_res": 8,
+            "layers": 2,
+            "heads": 4,
+            "drop": 0.3
+          }
+        },
+        "pooled_U": 1.6546344757080078
+      },
+      {
+        "config_index": 8,
+        "cfg": {
+          "batch": 256,
+          "win_s": 3,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 64,
+            "n_res": 8,
+            "layers": 2,
+            "heads": 4,
+            "drop": 0.1
+          },
+          "aug": 2.0,
+          "label_smooth": 0.05
+        },
+        "pooled_U": 1.804636836051941
+      },
+      {
+        "config_index": 9,
+        "cfg": {
+          "batch": 256,
+          "win_s": 5,
+          "lr": 0.001,
+          "wd": 0.01,
+          "infer_batch": 512,
+          "model": {
+            "width": 64,
+            "n_res": 8,
+            "layers": 2,
+            "heads": 4,
+            "drop": 0.1
+          }
+        },
+        "pooled_U": 1.7451461553573608
+      },
+      {
+        "config_index": 10,
+        "cfg": {
+          "batch": 256,
+          "win_s": 3,
+          "lr": 0.001,
+          "wd": 0.05,
+          "infer_batch": 512,
+          "model": {
+            "width": 64,
+            "n_res": 8,
+            "layers": 2,
+            "heads": 4,
+            "drop": 0.3
+          },
+          "pat_balance": true,
+          "aug": 2.0,
+          "label_smooth": 0.05
+        },
+        "pooled_U": 1.9207074642181396
+      },
+      {
+        "config_index": 11,
+        "cfg": {
+          "batch": 256,
+          "win_s": 3,
+          "lr": 0.001,
+          "wd": 0.05,
+          "infer_batch": 512,
+          "model": {
+            "width": 64,
+            "n_res": 8,
+            "layers": 2,
+            "heads": 4,
+            "drop": 0.3
+          },
+          "pat_balance": true,
+          "aug": 2.0,
+          "label_smooth": 0.05,
+          "steps_mult": 2.0
+        },
+        "pooled_U": 1.7987611293792725
+      }
+    ],
+    "best_config_index": 10,
+    "best_cfg": {
+      "batch": 256,
+      "win_s": 3,
+      "lr": 0.001,
+      "wd": 0.05,
+      "infer_batch": 512,
+      "model": {
+        "width": 64,
+        "n_res": 8,
+        "layers": 2,
+        "heads": 4,
+        "drop": 0.3
+      },
+      "pat_balance": true,
+      "aug": 2.0,
+      "label_smooth": 0.05
+    },
+    "cv_run_ids": [
+      "hu2023__c10__val1",
+      "hu2023__c10__val2",
+      "hu2023__c10__val3",
+      "hu2023__c10__val4",
+      "hu2023__c10__val5"
+    ],
+    "threshold": 0.45,
+    "steps_total": 4000,
+    "stop_at": 2400,
+    "n_params": 603201,
+    "oof_U": 1.6469520330429077,
+    "oof_U_ceiling": 2.6228373702422147,
+    "oof_U_ratio": 0.6279276220968342,
+    "oof_U_rule_ceiling": 2.430795847750865,
+    "oof_U_by_fold": {
+      "1": 1.4915999174118042,
+      "2": 2.372370481491089,
+      "3": 1.7522523403167725,
+      "4": 1.0674117803573608,
+      "5": 1.5671286582946777
+    },
+    "oof_U_fold_sd": 0.42512158643103487,
+    "n_oof_records": 1156,
+    "detail": {
+      "episode": {
+        "se": 0.7963752665245203,
+        "ppv": 0.08678982223771349,
+        "f1": 0.1565217391304348,
+        "tp": 747,
+        "fn": 191,
+        "fp": 7860
+      },
+      "episode_se_by_length": {
+        "lt30": 0.7583732057416268,
+        "30to300": 0.9285714285714286,
+        "gt300": 0.7083333333333334
+      },
+      "episode_n_by_length": {
+        "lt30": 418,
+        "30to300": 280,
+        "gt300": 240
+      },
+      "duration": {
+        "se": 0.9040464208546168,
+        "ppv": 0.8636792326133282,
+        "f1": 0.8834019209697465,
+        "sp": 0.9234168278952364
+      },
+      "record_class": {
+        "accuracy": 0.6193771626297578,
+        "macro_f1": 0.6292368841134206,
+        "af_any_se": 0.9946043165467626,
+        "af_any_sp": 0.38
+      }
+    },
+    "it_per_s": 75.15,
+    "peak_mem_mb": 2275,
+    "train_seconds_per_run": 53.2,
+    "final_weights": [
+      "checkpoints/faz3/hu2023__seed1.pt",
+      "checkpoints/faz3/hu2023__seed2.pt",
+      "checkpoints/faz3/hu2023__seed3.pt"
+    ],
+    "wall_minutes": 25.3
+  },
+  "wenkang_union": {
+    "family": "wenkang_union",
+    "name": "Wen ve Kang birleşimi (RR-LSTM, CNN-GRU, U-Net birleşim kuralı)",
+    "members": [
+      "rr_lstm",
+      "crnn",
+      "unet"
+    ],
+    "threshold": null,
+    "oof_U": 1.8618151672433678,
+    "oof_U_ceiling": 2.6228373702422147,
+    "oof_U_ratio": 0.7098477352682496,
+    "oof_U_rule_ceiling": 2.430795847750865,
+    "oof_U_by_fold": {
+      "1": 1.7155448717948716,
+      "2": 2.482266982622433,
+      "3": 1.9761904761904763,
+      "4": 1.3850235849056605,
+      "5": 1.7616822429906542
+    },
+    "oof_U_fold_sd": 0.3624270738114497,
+    "n_oof_records": 1156,
+    "detail": {
+      "episode": {
+        "se": 0.847547974413646,
+        "ppv": 0.33194154488517746,
+        "f1": 0.47704770477047703,
+        "tp": 795,
+        "fn": 143,
+        "fp": 1600
+      },
+      "episode_se_by_length": {
+        "lt30": 0.6889952153110048,
+        "30to300": 0.9571428571428572,
+        "gt300": 0.9958333333333333
+      },
+      "episode_n_by_length": {
+        "lt30": 418,
+        "30to300": 280,
+        "gt300": 240
+      },
+      "duration": {
+        "se": 0.9994208678824416,
+        "ppv": 0.9018985707697753,
+        "f1": 0.948158667098695,
+        "sp": 0.941655607274089
+      },
+      "record_class": {
+        "accuracy": 0.7621107266435986,
+        "macro_f1": 0.7496185565838404,
+        "af_any_se": 0.9946043165467626,
+        "af_any_sp": 0.5666666666666667
+      }
+    }
+  }
+}

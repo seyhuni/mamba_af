@@ -1,0 +1,37 @@
+{
+  "family": "cnn_win",
+  "kind": "win",
+  "n_params": 2166577,
+  "steps": 8000,
+  "seed": 20269041,
+  "val_part": null,
+  "checkpoints": {},
+  "peak_mem_mb": 1416,
+  "train_seconds": 57.8,
+  "it_per_s": 138.31,
+  "stopped_at": 8000,
+  "total_seconds": 57.9,
+  "cfg": {
+    "batch": 128,
+    "win_s": 5,
+    "hop_s": 0.5,
+    "lr": 0.001,
+    "wd": 0.05,
+    "infer_batch": 512,
+    "model": {
+      "width": 48,
+      "blocks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "drop": 0.3
+    },
+    "pat_balance": true,
+    "boundary_frac": 0.25,
+    "aug": 2.0,
+    "steps_mult": 2.0
+  },
+  "run_id": "cnn_win__final__seed1"
+}

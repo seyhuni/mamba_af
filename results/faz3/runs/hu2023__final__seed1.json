@@ -1,0 +1,32 @@
+{
+  "family": "hu2023",
+  "kind": "beat",
+  "n_params": 603201,
+  "steps": 4000,
+  "seed": 20269041,
+  "val_part": null,
+  "checkpoints": {},
+  "peak_mem_mb": 2275,
+  "train_seconds": 32.0,
+  "it_per_s": 74.94,
+  "stopped_at": 2400,
+  "total_seconds": 32.0,
+  "cfg": {
+    "batch": 256,
+    "win_s": 3,
+    "lr": 0.001,
+    "wd": 0.05,
+    "infer_batch": 512,
+    "model": {
+      "width": 64,
+      "n_res": 8,
+      "layers": 2,
+      "heads": 4,
+      "drop": 0.3
+    },
+    "pat_balance": true,
+    "aug": 2.0,
+    "label_smooth": 0.05
+  },
+  "run_id": "hu2023__final__seed1"
+}
