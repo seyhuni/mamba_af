@@ -1,0 +1,942 @@
+{
+  "mamba": {
+    "family": "mamba",
+    "name": "Mamba, ham EKG, tam bağlam (birincil)",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 5,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      }
+    },
+    "cv_run_ids": [
+      "mamba__c0__val1",
+      "mamba__c0__val2",
+      "mamba__c0__val3",
+      "mamba__c0__val4",
+      "mamba__c0__val5"
+    ],
+    "threshold": 0.05,
+    "steps_total": 12,
+    "stop_at": 7,
+    "n_params": 829889,
+    "oof_U": 0.8166666626930237,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.28823529271518483,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.7083333134651184,
+      "3": 0.6666666865348816,
+      "4": 1.0416666269302368,
+      "5": 1.0
+    },
+    "oof_U_fold_sd": 0.1679119988116885,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.38181818181818183,
+        "ppv": 0.35,
+        "f1": 0.3652173913043478,
+        "tp": 21,
+        "fn": 34,
+        "fp": 39
+      },
+      "episode_se_by_length": {
+        "lt30": 0.16216216216216217,
+        "30to300": 0.8333333333333334,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 1.0,
+        "ppv": 0.35031906906906907,
+        "f1": 0.5188685801654042,
+        "sp": 0.0
+      },
+      "record_class": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.0
+      }
+    },
+    "it_per_s": 0.28,
+    "peak_mem_mb": 4928,
+    "train_seconds_per_run": 43.1,
+    "batch": 4,
+    "accum": 1,
+    "grid_size": 2,
+    "search": [
+      {
+        "config_index": 0,
+        "override": {},
+        "cfg": {
+          "crop_s": 1800,
+          "signal_s": 7200,
+          "lr": 0.001,
+          "wd": 0.05,
+          "delay_s": 5,
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0,
+          "label_smooth": 0.0,
+          "infer_batch": 8,
+          "model": {
+            "width": 128,
+            "layers": 4,
+            "d_state": 8,
+            "expand": 2,
+            "drop": 0.1,
+            "down": 4,
+            "n_res": 1,
+            "inputs": "ecg",
+            "bidir": false
+          }
+        },
+        "pooled_U": 0.6666666865348816
+      },
+      {
+        "config_index": 11,
+        "override": {
+          "model": {
+            "width": 192,
+            "d_state": 16
+          }
+        },
+        "cfg": {
+          "crop_s": 1800,
+          "signal_s": 7200,
+          "lr": 0.001,
+          "wd": 0.05,
+          "delay_s": 5,
+          "pat_balance": true,
+          "boundary_frac": 0.25,
+          "aug": 2.0,
+          "label_smooth": 0.0,
+          "infer_batch": 8,
+          "model": {
+            "width": 192,
+            "layers": 4,
+            "d_state": 16,
+            "expand": 2,
+            "drop": 0.1,
+            "down": 4,
+            "n_res": 1,
+            "inputs": "ecg",
+            "bidir": false
+          }
+        },
+        "pooled_U": 0.6666666865348816
+      }
+    ],
+    "best_config_index": 0,
+    "final_weights": [
+      "checkpoints/faz4_smoke/mamba__seed1.pt",
+      "checkpoints/faz4_smoke/mamba__seed2.pt",
+      "checkpoints/faz4_smoke/mamba__seed3.pt"
+    ],
+    "wall_minutes": 0.0
+  },
+  "mamba_ctx30s": {
+    "family": "mamba_ctx30s",
+    "name": "Mamba, 30 sn bağlam",
+    "cfg": {
+      "crop_s": 30,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 5,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      },
+      "infer_window_s": 30
+    },
+    "cv_run_ids": [
+      "mamba_ctx30s__val1",
+      "mamba_ctx30s__val2",
+      "mamba_ctx30s__val3",
+      "mamba_ctx30s__val4",
+      "mamba_ctx30s__val5"
+    ],
+    "threshold": 0.45,
+    "steps_total": 12,
+    "stop_at": 12,
+    "n_params": 829889,
+    "oof_U": 0.8500000238418579,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.30000000841477337,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.7083333134651184,
+      "3": 0.6666666865348816,
+      "4": 1.0416666269302368,
+      "5": 1.1666666269302368
+    },
+    "oof_U_fold_sd": 0.2118043938241881,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.38181818181818183,
+        "ppv": 0.3181818181818182,
+        "f1": 0.34710743801652894,
+        "tp": 21,
+        "fn": 34,
+        "fp": 45
+      },
+      "episode_se_by_length": {
+        "lt30": 0.16216216216216217,
+        "30to300": 0.8333333333333334,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.9998660594695955,
+        "ppv": 0.35304689162666414,
+        "f1": 0.5218363887384002,
+        "sp": 0.012025133612595695
+      },
+      "record_class": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.17543859649122806,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.0
+      }
+    },
+    "it_per_s": 1.55,
+    "peak_mem_mb": 5209,
+    "train_seconds_per_run": 7.7,
+    "batch": 240,
+    "accum": 1,
+    "changed": {
+      "crop_s": 30,
+      "infer_window_s": 30
+    },
+    "eval_only": false,
+    "final_weights": [
+      "checkpoints/faz4_smoke/mamba_ctx30s__seed1.pt"
+    ],
+    "wall_minutes": 0.0
+  },
+  "mamba_ctx5min": {
+    "family": "mamba_ctx5min",
+    "name": "Mamba, 5 dk bağlam",
+    "cfg": {
+      "crop_s": 300,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 5,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      },
+      "infer_window_s": 300
+    },
+    "cv_run_ids": [
+      "mamba_ctx5min__val1",
+      "mamba_ctx5min__val2",
+      "mamba_ctx5min__val3",
+      "mamba_ctx5min__val4",
+      "mamba_ctx5min__val5"
+    ],
+    "threshold": 0.05,
+    "steps_total": 12,
+    "stop_at": 7,
+    "n_params": 829889,
+    "oof_U": 0.8166666626930237,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.28823529271518483,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.7083333134651184,
+      "3": 0.6666666865348816,
+      "4": 1.0416666269302368,
+      "5": 1.0
+    },
+    "oof_U_fold_sd": 0.1679119988116885,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.38181818181818183,
+        "ppv": 0.35,
+        "f1": 0.3652173913043478,
+        "tp": 21,
+        "fn": 34,
+        "fp": 39
+      },
+      "episode_se_by_length": {
+        "lt30": 0.16216216216216217,
+        "30to300": 0.8333333333333334,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 1.0,
+        "ppv": 0.35031906906906907,
+        "f1": 0.5188685801654042,
+        "sp": 0.0
+      },
+      "record_class": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.0
+      }
+    },
+    "it_per_s": 0.66,
+    "peak_mem_mb": 4926,
+    "train_seconds_per_run": 18.3,
+    "batch": 24,
+    "accum": 1,
+    "changed": {
+      "crop_s": 300,
+      "infer_window_s": 300
+    },
+    "eval_only": false,
+    "final_weights": [
+      "checkpoints/faz4_smoke/mamba_ctx5min__seed1.pt"
+    ],
+    "wall_minutes": 0.0
+  },
+  "mamba_ctx30min": {
+    "family": "mamba_ctx30min",
+    "name": "Mamba, 30 dk bağlam (birincil modelin ağırlıkları, durum sıfırlanır)",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 5,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      },
+      "infer_window_s": 1800
+    },
+    "cv_run_ids": [
+      "mamba_ctx30min__c0__val1",
+      "mamba_ctx30min__c0__val2",
+      "mamba_ctx30min__c0__val3",
+      "mamba_ctx30min__c0__val4",
+      "mamba_ctx30min__c0__val5"
+    ],
+    "threshold": 0.05,
+    "steps_total": 12,
+    "stop_at": 7,
+    "n_params": 829889,
+    "oof_U": 0.8166666626930237,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.28823529271518483,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.7083333134651184,
+      "3": 0.6666666865348816,
+      "4": 1.0416666269302368,
+      "5": 1.0
+    },
+    "oof_U_fold_sd": 0.1679119988116885,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.38181818181818183,
+        "ppv": 0.35,
+        "f1": 0.3652173913043478,
+        "tp": 21,
+        "fn": 34,
+        "fp": 39
+      },
+      "episode_se_by_length": {
+        "lt30": 0.16216216216216217,
+        "30to300": 0.8333333333333334,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 1.0,
+        "ppv": 0.35031906906906907,
+        "f1": 0.5188685801654042,
+        "sp": 0.0
+      },
+      "record_class": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.0
+      }
+    },
+    "it_per_s": null,
+    "peak_mem_mb": null,
+    "train_seconds_per_run": null,
+    "batch": null,
+    "accum": null,
+    "changed": {
+      "infer_window_s": 1800
+    },
+    "eval_only": true,
+    "wall_minutes": 0.0
+  },
+  "mamba_rr": {
+    "family": "mamba_rr",
+    "name": "Mamba, RR girdisi",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 5,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "rr",
+        "bidir": false
+      }
+    },
+    "cv_run_ids": [
+      "mamba_rr__val1",
+      "mamba_rr__val2",
+      "mamba_rr__val3",
+      "mamba_rr__val4",
+      "mamba_rr__val5"
+    ],
+    "threshold": 0.3,
+    "steps_total": 12,
+    "stop_at": 12,
+    "n_params": 541953,
+    "oof_U": 0.9088889360427856,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.320784330368042,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.25,
+      "2": 1.1805555820465088,
+      "3": 0.6666666865348816,
+      "4": 1.197222113609314,
+      "5": 1.25
+    },
+    "oof_U_fold_sd": 0.3914337221003811,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.4727272727272727,
+        "ppv": 0.29545454545454547,
+        "f1": 0.36363636363636365,
+        "tp": 26,
+        "fn": 29,
+        "fp": 62
+      },
+      "episode_se_by_length": {
+        "lt30": 0.40540540540540543,
+        "30to300": 0.6111111111111112,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.839405304045004,
+        "ppv": 0.4027505542881013,
+        "f1": 0.5443293596508371,
+        "sp": 0.32879531994799943
+      },
+      "record_class": {
+        "accuracy": 0.48333333333333334,
+        "macro_f1": 0.42903484427998767,
+        "af_any_se": 0.975,
+        "af_any_sp": 0.1
+      }
+    },
+    "it_per_s": 0.28,
+    "peak_mem_mb": 4759,
+    "train_seconds_per_run": 42.7,
+    "batch": 4,
+    "accum": 1,
+    "changed": {
+      "model": {
+        "inputs": "rr"
+      }
+    },
+    "eval_only": false,
+    "final_weights": [
+      "checkpoints/faz4_smoke/mamba_rr__seed1.pt"
+    ],
+    "wall_minutes": 0.0
+  },
+  "mamba_ecgrr": {
+    "family": "mamba_ecgrr",
+    "name": "Mamba, EKG + RR girdisi",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 5,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg+rr",
+        "bidir": false
+      }
+    },
+    "cv_run_ids": [
+      "mamba_ecgrr__val1",
+      "mamba_ecgrr__val2",
+      "mamba_ecgrr__val3",
+      "mamba_ecgrr__val4",
+      "mamba_ecgrr__val5"
+    ],
+    "threshold": 0.05,
+    "steps_total": 12,
+    "stop_at": 7,
+    "n_params": 846913,
+    "oof_U": 0.8166666626930237,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.28823529271518483,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.7083333134651184,
+      "3": 0.6666666865348816,
+      "4": 1.0416666269302368,
+      "5": 1.0
+    },
+    "oof_U_fold_sd": 0.1679119988116885,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.38181818181818183,
+        "ppv": 0.35,
+        "f1": 0.3652173913043478,
+        "tp": 21,
+        "fn": 34,
+        "fp": 39
+      },
+      "episode_se_by_length": {
+        "lt30": 0.16216216216216217,
+        "30to300": 0.8333333333333334,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 1.0,
+        "ppv": 0.35031906906906907,
+        "f1": 0.5188685801654042,
+        "sp": 0.0
+      },
+      "record_class": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.0
+      }
+    },
+    "it_per_s": 0.28,
+    "peak_mem_mb": 4961,
+    "train_seconds_per_run": 42.8,
+    "batch": 4,
+    "accum": 1,
+    "changed": {
+      "model": {
+        "inputs": "ecg+rr"
+      }
+    },
+    "eval_only": false,
+    "final_weights": [
+      "checkpoints/faz4_smoke/mamba_ecgrr__seed1.pt"
+    ],
+    "wall_minutes": 0.0
+  },
+  "mamba_bidir": {
+    "family": "mamba_bidir",
+    "name": "Mamba, çift yönlü",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 0,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": true
+      }
+    },
+    "cv_run_ids": [
+      "mamba_bidir__val1",
+      "mamba_bidir__val2",
+      "mamba_bidir__val3",
+      "mamba_bidir__val4",
+      "mamba_bidir__val5"
+    ],
+    "threshold": 0.25,
+    "steps_total": 12,
+    "stop_at": 7,
+    "n_params": 1271233,
+    "oof_U": 0.8416666388511658,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.29705881371217613,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.7083333134651184,
+      "3": 0.6666666865348816,
+      "4": 1.0416666269302368,
+      "5": 1.125
+    },
+    "oof_U_fold_sd": 0.19965246357179092,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.43636363636363634,
+        "ppv": 0.36923076923076925,
+        "f1": 0.4,
+        "tp": 24,
+        "fn": 31,
+        "fp": 41
+      },
+      "episode_se_by_length": {
+        "lt30": 0.24324324324324326,
+        "30to300": 0.8333333333333334,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.9886820251808197,
+        "ppv": 0.3497843908449036,
+        "f1": 0.516748923658511,
+        "sp": 0.00899176657518417
+      },
+      "record_class": {
+        "accuracy": 0.36666666666666664,
+        "macro_f1": 0.2488888888888889,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.0
+      }
+    },
+    "it_per_s": 0.14,
+    "peak_mem_mb": 9006,
+    "train_seconds_per_run": 85.3,
+    "batch": 4,
+    "accum": 1,
+    "changed": {
+      "delay_s": 0,
+      "model": {
+        "bidir": true
+      }
+    },
+    "eval_only": false,
+    "final_weights": [
+      "checkpoints/faz4_smoke/mamba_bidir__seed1.pt"
+    ],
+    "wall_minutes": 0.0
+  },
+  "mamba_layers_a": {
+    "family": "mamba_layers_a",
+    "name": "Mamba, 2 blok",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 5,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 2,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      }
+    },
+    "cv_run_ids": [
+      "mamba_layers_a__val1",
+      "mamba_layers_a__val2",
+      "mamba_layers_a__val3",
+      "mamba_layers_a__val4",
+      "mamba_layers_a__val5"
+    ],
+    "threshold": 0.05,
+    "steps_total": 12,
+    "stop_at": 7,
+    "n_params": 608705,
+    "oof_U": 0.8166666626930237,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.28823529271518483,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.7083333134651184,
+      "3": 0.6666666865348816,
+      "4": 1.0416666269302368,
+      "5": 1.0
+    },
+    "oof_U_fold_sd": 0.1679119988116885,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.38181818181818183,
+        "ppv": 0.35,
+        "f1": 0.3652173913043478,
+        "tp": 21,
+        "fn": 34,
+        "fp": 39
+      },
+      "episode_se_by_length": {
+        "lt30": 0.16216216216216217,
+        "30to300": 0.8333333333333334,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 1.0,
+        "ppv": 0.35031906906906907,
+        "f1": 0.5188685801654042,
+        "sp": 0.0
+      },
+      "record_class": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.0
+      }
+    },
+    "it_per_s": 0.56,
+    "peak_mem_mb": 2924,
+    "train_seconds_per_run": 21.5,
+    "batch": 4,
+    "accum": 1,
+    "changed": {
+      "model": {
+        "layers": 2
+      }
+    },
+    "eval_only": false,
+    "final_weights": [
+      "checkpoints/faz4_smoke/mamba_layers_a__seed1.pt"
+    ],
+    "wall_minutes": 0.0
+  },
+  "mamba_layers_b": {
+    "family": "mamba_layers_b",
+    "name": "Mamba, 6 blok",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 5,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 6,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      }
+    },
+    "cv_run_ids": [
+      "mamba_layers_b__val1",
+      "mamba_layers_b__val2",
+      "mamba_layers_b__val3",
+      "mamba_layers_b__val4",
+      "mamba_layers_b__val5"
+    ],
+    "threshold": 0.05,
+    "steps_total": 12,
+    "stop_at": 7,
+    "n_params": 1051073,
+    "oof_U": 0.8166666626930237,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.28823529271518483,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.7083333134651184,
+      "3": 0.6666666865348816,
+      "4": 1.0416666269302368,
+      "5": 1.0
+    },
+    "oof_U_fold_sd": 0.1679119988116885,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.38181818181818183,
+        "ppv": 0.35,
+        "f1": 0.3652173913043478,
+        "tp": 21,
+        "fn": 34,
+        "fp": 39
+      },
+      "episode_se_by_length": {
+        "lt30": 0.16216216216216217,
+        "30to300": 0.8333333333333334,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 1.0,
+        "ppv": 0.35031906906906907,
+        "f1": 0.5188685801654042,
+        "sp": 0.0
+      },
+      "record_class": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.0
+      }
+    },
+    "it_per_s": 0.14,
+    "peak_mem_mb": 7027,
+    "train_seconds_per_run": 85.6,
+    "batch": 4,
+    "accum": 1,
+    "changed": {
+      "model": {
+        "layers": 6
+      }
+    },
+    "eval_only": false,
+    "final_weights": [
+      "checkpoints/faz4_smoke/mamba_layers_b__seed1.pt"
+    ],
+    "wall_minutes": 0.0
+  }
+}

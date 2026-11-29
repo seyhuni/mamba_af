@@ -8,7 +8,11 @@ Differences from the Phase 3 trainer (af_train.py):
     probabilities averaged);
   * a run saves its progress every few minutes and continues from there after a crash;
   * if the GPU runs out of memory in the first steps, the batch is split into smaller parts whose gradients are
-    accumulated (the effective batch stays the same).
+    accumulated (the effective batch stays the same);
+  * two-stage training (second run of Phase 4A, plan section 14.2): with warm_s and warm_frac set, the first
+    warm_frac of the steps use crops of warm_s seconds and the rest use crops of crop_s seconds, on one continuous
+    learning-rate schedule. The first run trained 30-minute crops from the start (4 records per step) and the
+    raw-ECG models did not converge.
 """
 from __future__ import annotations
 
@@ -180,6 +184,13 @@ def train_run(family: str, cfg: dict, data: DevData, train_parts, val_part, seed
     last = min(stop_at or steps, steps)
     B = batch_size(cfg)
     accum = int(cfg.get("accum", 1))
+    warm_steps = 0
+    cfg_warm = cfg
+    if cfg.get("warm_s") and float(cfg["warm_s"]) < float(cfg["crop_s"]) and float(cfg.get("warm_frac", 0)) > 0:
+        warm_steps = int(round(float(cfg["warm_frac"]) * steps))
+        cfg_warm = {k: v for k, v in cfg.items() if k != "batch"}
+        cfg_warm["crop_s"] = cfg["warm_s"]
+    log_every = max(1, steps // 12)
 
     def fresh():
         torch.manual_seed(seed)
@@ -195,8 +206,9 @@ def train_run(family: str, cfg: dict, data: DevData, train_parts, val_part, seed
 
     gen, model, opt, sched = fresh()
     res = {"family": family, "kind": "mamba", "n_params": n_params(model), "steps": steps, "seed": seed,
-           "val_part": val_part, "checkpoints": {}, "probs": {}, "eval_U": {}}
+           "val_part": val_part, "checkpoints": {}, "probs": {}, "eval_U": {}, "loss_log": [], "warm_steps": warm_steps}
     step0, t_train, run_loss, n_loss, resumed = 0, 0.0, 0.0, 0, 0
+    seg_loss, seg_n, seg_t = 0.0, 0, 0.0
     if progress is not None and progress.exists():
         try:
             st = torch.load(progress, map_location=dev, weights_only=False)
@@ -209,7 +221,8 @@ def train_run(family: str, cfg: dict, data: DevData, train_parts, val_part, seed
                     gen.set_state(st["gen"].to(gen.device) if hasattr(st["gen"], "to") else st["gen"])
                 except Exception:
                     gen.manual_seed(seed + 100003 * st["step"])
-                res.update(checkpoints=st["checkpoints"], probs=st["probs"], eval_U=st["eval_U"])
+                res.update(checkpoints=st["checkpoints"], probs=st["probs"], eval_U=st["eval_U"],
+                           loss_log=st.get("loss_log", []))
                 step0, t_train, run_loss, n_loss = st["step"], st["t_train"], st["run_loss"], st["n_loss"]
                 resumed = st.get("resumed", 0) + 1
                 log(f"      kaldığı yerden devam: adım {step0}/{last}")
@@ -229,7 +242,7 @@ def train_run(family: str, cfg: dict, data: DevData, train_parts, val_part, seed
         torch.save({"cfg": cfg, "steps": steps, "seed": seed, "step": step, "accum": accum, "model": model.state_dict(),
                     "opt": opt.state_dict(), "sched": sched.state_dict(), "gen": gen_state,
                     "checkpoints": res["checkpoints"], "probs": res["probs"], "eval_U": res["eval_U"],
-                    "t_train": t_train, "run_loss": run_loss, "n_loss": n_loss, "resumed": resumed}, tmp)
+                    "loss_log": res["loss_log"], "t_train": t_train, "run_loss": run_loss, "n_loss": n_loss, "resumed": resumed}, tmp)
         tmp.replace(progress)
 
     if dev.type == "cuda":
@@ -243,18 +256,21 @@ def train_run(family: str, cfg: dict, data: DevData, train_parts, val_part, seed
         try:
             opt.zero_grad(set_to_none=True)
             loss_val = 0.0
+            cur = cfg_warm if step < warm_steps else cfg
+            Bc = batch_size(cur)
             for _ in range(accum):
-                x, rr, y = make_batch(data, pool, cfg, gen, max(1, B // accum))
+                x, rr, y = make_batch(data, pool, cur, gen, max(1, Bc // accum))
                 with autocast(dev):
                     logits = model(x, rr)
                 loss = loss_fn(logits, y, cfg) / accum
                 loss.backward()
                 loss_val += float(loss.detach())
         except Exception as e:
-            if not (_is_oom(e) and step < step0 + 20 and B // (accum * 2) >= 1):
+            early = step < step0 + 20 or warm_steps <= step < warm_steps + 20
+            if not (_is_oom(e) and early and B // (accum * 2) >= 1):
                 raise
             accum *= 2                                           # same effective batch, smaller pieces
-            log(f"      GPU belleği yetmedi; yığın {accum} parçaya bölünüyor ({B // accum} x {accum})")
+            log(f"      GPU belleği yetmedi; yığın {accum} parçaya bölünüyor")
             del e
             x = rr = y = logits = loss = None                    # release the failed step before trying again
             opt.zero_grad(set_to_none=True)
@@ -269,6 +285,14 @@ def train_run(family: str, cfg: dict, data: DevData, train_parts, val_part, seed
         if dev.type == "cuda" and step % 20 == 0:
             torch.cuda.synchronize()
         t_train += time.time() - ts
+        seg_loss += loss_val
+        seg_n += 1
+        seg_t += time.time() - ts
+        if step % log_every == 0 or step == warm_steps or step == last:
+            res["loss_log"].append([step, round(seg_loss / seg_n, 4), round(seg_n / max(seg_t, 1e-9), 2)])
+            log(f"      adım {step}/{steps}  kayıp {seg_loss / seg_n:.4f}  {seg_n / max(seg_t, 1e-9):.2f} adım/sn"
+                + ("  (kısa kırpıntı aşaması bitti)" if step == warm_steps else ""))
+            seg_loss, seg_n, seg_t = 0.0, 0, 0.0
         if not math.isfinite(run_loss):
             raise RuntimeError(f"{family}: loss is not finite at step {step}")
         if step in eval_at:
@@ -302,6 +326,9 @@ def train_run(family: str, cfg: dict, data: DevData, train_parts, val_part, seed
     res["accum"] = accum
     res["batch"] = B
     res["resumed"] = resumed
+    last_ck = res["checkpoints"].get(str(eval_at[-1])) if eval_at else None
+    res["train_loss_last"] = None if last_ck is None else last_ck["train_loss"]
+    res["not_learned"] = bool(last_ck is not None and last_ck["train_loss"] > 0.5)    # criterion of plan section 14.2
     res["total_seconds"] = round(time.time() - t0, 1)
     if save_weights is not None:
         save_weights.parent.mkdir(parents=True, exist_ok=True)

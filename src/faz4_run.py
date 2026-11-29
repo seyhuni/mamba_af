@@ -31,7 +31,8 @@ from af_eval import THRESHOLDS  # noqa: E402
 from common import DOCS, RESULTS, ROOT, SEED, ensure_dirs, log_experiment, write_json  # noqa: E402
 
 CONFIG = ROOT / "configs" / "faz4.json"
-TAG = "faz4"
+TAG = "faz4"                  # results/<TAG>, checkpoints/<TAG>; set from the configuration file
+REPORT = "faz_4a"             # docs/<REPORT>_rapor.md and docs/<REPORT>_degerlendirme.md
 DEV_PARTS = (1, 2, 3, 4, 5)
 BASELINES = ("rr_lstm", "crnn", "unet", "transformer")           # shown next to the Mamba models in the report
 NAMES = {"mamba": "Mamba, ham EKG, tam bağlam (birincil)",
@@ -88,7 +89,9 @@ def summarise(family, name, cfg, ids, data, store) -> dict:
                 oof_U_ratio=pl["best_U"] / ceil, oof_U_rule_ceiling=f3.rule_ceiling(data, pl["keys"]),
                 oof_U_by_fold=per_fold, oof_U_fold_sd=float(np.std(list(per_fold.values()))),
                 n_oof_records=len(pl["keys"]), detail=det, it_per_s=r0.get("it_per_s"), peak_mem_mb=r0.get("peak_mem_mb"),
-                train_seconds_per_run=r0.get("train_seconds"), batch=r0.get("batch"), accum=r0.get("accum"))
+                train_seconds_per_run=r0.get("train_seconds"), batch=r0.get("batch"), accum=r0.get("accum"),
+                train_loss_last=[store.load(i).get("train_loss_last") for i in ids],
+                not_learned=[i for i in ids if store.load(i).get("not_learned")])
 
 
 def stage_main(conf, data, store, args, parts, log=print) -> dict:
@@ -253,7 +256,7 @@ def write_report(summ: dict, base: dict, conf: dict, args, env: dict, ex: dict |
     main = summ.get("mamba")
     rows = [s for s in summ.values() if "oof_U_ratio" in s]
     rows.sort(key=lambda s: -s["oof_U"])
-    L = ["# Faz 4A raporu: önerilen Mamba modeli ve ablasyonları", "",
+    L = [f"# Faz 4A raporu: önerilen Mamba modeli ve ablasyonları{conf.get('title_suffix', '')}", "",
          f"Üretim: `src/faz4_run.py`, {time.strftime('%Y-%m-%d %H:%M')}. Bütün sayılar CPSC2021 geliştirme katlarının (88 hasta) "
          "**kat dışı** tahminlerinden hesaplanmıştır. İç test seti ve dış veri tabanları bu fazda açılmamıştır.", "",
          f"Donanım: {env.get('gpu', '-')}; PyTorch {env.get('torch', '-')}; bf16 karma hassasiyet (durum-uzay taraması float32). "
@@ -261,6 +264,8 @@ def write_report(summ: dict, base: dict, conf: dict, args, env: dict, ex: dict |
          "Model: yerel CNN kodlayıcı (10 Hz öznitelik) + seçici durum-uzay (Mamba) blokları + adım başına AF olasılığı. "
          "Saf PyTorch uygulaması (`src/af_mamba.py`); tarama yaklaşıksız değil, kesin hesaplanır. Birincil model tek yönlüdür ve "
          "çıkarımda durumunu kayıt boyunca taşır. Ablasyonlar, seçilen yapılandırmada tek bir şeyi değiştirir ve ayrıca ayarlanmaz.", ""]
+    if conf.get("report_note"):
+        L += [conf["report_note"], ""]
     if main:
         L += ["## 1. Kat dışı sonuçlar", "",
               "| Model | Parametre | Eşik | Adım | Resmî skor U | Katlar arası std | U / tavan | Atak F1 | Atak duyarlılığı | Atak PÖD | Süre F1 | Kayıt sınıfı doğruluğu |",
@@ -298,18 +303,24 @@ def write_report(summ: dict, base: dict, conf: dict, args, env: dict, ex: dict |
         L += ["", "Farkların güven aralıkları bölüm 7.1'dedir (orada farklar en iyi modele göre verilir). CPSC2021 kayıtlarının çoğu "
                   "30 dakikadan kısa olduğu için \"30 dk bağlam\" ile \"tam bağlam\" bu veride neredeyse aynıdır; bağlam ablasyonunun "
                   "asıl okunacağı yer Faz 5'teki dış veri tabanlarıdır.", "",
-              "## 6. Hız ve bellek", "", "| Model | Yığın x parça | Adım/sn | Koşu başına eğitim süresi (sn) | Tepe GPU belleği (MB) |", "|---|---|---|---|---|"]
+              "## 6. Eğitim sağlığı, hız ve bellek", "",
+              "Eğitim kaybı: son değerlendirme diliminin ortalaması, beş katın en düşük ve en yüksek değeri (şans düzeyi 0,693). "
+              "Son dilimde eğitim kaybı 0,5'in üzerinde olan koşular \"öğrenmedi\" sayılır (plan 14.2).", "",
+              "| Model | Yığın / parça | Eğitim kaybı (katlar) | Öğrenmeyen koşu | Adım/sn | Koşu başına eğitim süresi (sn) | Tepe GPU belleği (MB) |",
+              "|---|---|---|---|---|---|---|"]
         for s in rows:
-            if s.get("it_per_s"):
-                L.append(f"| {s['name']} | {s.get('batch')} / {s.get('accum')} | {fmt(s['it_per_s'], 1)} | "
-                         f"{fmt(s.get('train_seconds_per_run'), 0)} | {fmt(s.get('peak_mem_mb'))} |")
+            tl = [x for x in (s.get("train_loss_last") or []) if x is not None]
+            if s.get("it_per_s") or tl:
+                L.append(f"| {s['name']} | {s.get('batch')} / {s.get('accum')} | "
+                         + (f"{fmt(min(tl))} - {fmt(max(tl))}" if tl else "-") + f" | {len(s.get('not_learned') or [])} | "
+                         f"{fmt(s.get('it_per_s'), 1)} | {fmt(s.get('train_seconds_per_run'), 0)} | {fmt(s.get('peak_mem_mb'))} |")
     if ex:
         L += f3.explore_lines(ex, sec=7, csv=f"results/{TAG}/oof_U_kayit.csv")
-    evalp = DOCS / "faz_4a_degerlendirme.md"
+    evalp = DOCS / f"{REPORT}_degerlendirme.md"
     L += ["", "## 8. Değerlendirme", ""]
-    L += [evalp.read_text(encoding="utf-8").strip()] if evalp.exists() else ["_Sonuçlar incelendikten sonra `docs/faz_4a_degerlendirme.md` dosyasına yazılacak._"]
+    L += [evalp.read_text(encoding="utf-8").strip()] if evalp.exists() else [f"_Sonuçlar incelendikten sonra `docs/{REPORT}_degerlendirme.md` dosyasına yazılacak._"]
     L.append("")
-    (DOCS / "faz_4a_rapor.md").write_text("\n".join(L), encoding="utf-8")
+    (DOCS / f"{REPORT}_rapor.md").write_text("\n".join(L), encoding="utf-8")
 
 
 # ------------------------------------------------------------------ main
@@ -320,7 +331,10 @@ def n_runs() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", default=str(CONFIG), help="configuration file (default: configs/faz4.json)")
     ap.add_argument("--smoke", action="store_true", help="self-test and a short end-to-end run on a small subset")
+    ap.add_argument("--pilot", action="store_true", help="one full-length run (configuration 0, validation fold 1) with "
+                                                         "its training loss, speed and a time estimate; then stop")
     ap.add_argument("--stage", choices=["main", "all", "report"], default="all", help="main: primary model only")
     ap.add_argument("--variants", nargs="+", help="only these ablations")
     ap.add_argument("--max-configs", type=int, default=12)
@@ -332,6 +346,10 @@ def main() -> int:
     if args.max_configs > 12:
         print("Plan, aile başına en çok 12 yapılandırmaya izin veriyor.")
         return 1
+    global TAG, REPORT
+    cpath = Path(args.config)
+    conf = json.loads((cpath if cpath.is_absolute() else ROOT / cpath).read_text(encoding="utf-8"))
+    TAG, REPORT = conf.get("tag", TAG), conf.get("report", REPORT)
     tag = TAG + ("_smoke" if args.smoke else "")
     if not args.no_restart and not os.environ.get("FAZ3_CHILD"):
         return f3.supervise([sys.executable, str(Path(__file__).resolve())] + sys.argv[1:], RESULTS / tag / "konsol.log",
@@ -340,7 +358,6 @@ def main() -> int:
     import torch
     from af_data import DevData
     ensure_dirs()
-    conf = json.loads(CONFIG.read_text(encoding="utf-8"))
     device = "cuda" if torch.cuda.is_available() and not args.cpu else "cpu"
     if device == "cpu" and not args.cpu:
         print("CUDA kullanılamıyor. GPU olmadan çalıştırma çok uzun sürer; --cpu yalnızca sınama içindir.")
@@ -377,6 +394,29 @@ def main() -> int:
     summ = json.loads(summ_path.read_text(encoding="utf-8")) if summ_path.exists() else {}
     base = {} if args.smoke else load_baselines()
     errors = []
+    if args.pilot:
+        cfg = f3.merge(conf["base"], conf["grid"][0])
+        steps = run_steps(conf, cfg, args.steps_scale)
+        print(f"\n=== ön deneme: yapılandırma 0, doğrulama katı 1, {steps} adım ===")
+        r = run_one("mamba", cfg, data, 1, SEED + 1, steps, store, "mamba__c0__val1", conf["eval_fracs"])
+        n_var = sum(1 for v in conf["variants"] if not v.get("eval_only"))
+        runs = min(args.max_configs, len(conf["grid"])) * len(conf["search_val_parts"]) + 3 + len(conf["final_seeds"]) \
+            + n_var * (5 + len(conf["variant_final_seeds"]))
+        tl = [c["train_loss"] for _, c in sorted(r["checkpoints"].items(), key=lambda kv: int(kv[0]))]
+        print("\n" + "=" * 70 + "\n ÖN DENEME (Faz 4A, düzeltilmiş eğitim)\n" + "=" * 70)
+        print(" kayıp günlüğü (adım: ortalama kayıp, adım/sn):")
+        for st, lo, sp in r.get("loss_log", []):
+            print(f"   {st:>5}: {lo:.4f}   {sp:.2f}" + ("   <- kısa kırpıntı aşamasının sonu" if st == r.get("warm_steps") else ""))
+        for st, c in sorted(r["checkpoints"].items(), key=lambda kv: int(kv[0])):
+            print(f" değerlendirme adım {st}: eğitim kaybı {c['train_loss']:.4f}, doğrulama U {c['best_U']:.4f} "
+                  f"(eşik {c['best_thr']:.2f}), çıkarım {c['eval_seconds']} sn")
+        print(f" koşu süresi {r['total_seconds'] / 60:.1f} dk (eğitim {r['train_seconds'] / 60:.1f} dk), ortalama {r['it_per_s']} adım/sn, "
+              f"tepe bellek {r.get('peak_mem_mb', '-')} MB, yığın bölme {r.get('accum')}")
+        print(f" tahmini tam süre: {runs} koşu x {r['total_seconds'] / 60:.1f} dk = {runs * r['total_seconds'] / 3600:.1f} saat (kaba tahmin; "
+              "çift yönlü ve 6 bloklu koşular daha uzun sürer)")
+        print(f" son dilimde eğitim kaybı: {tl[-1]:.4f}  ->  " + ("ÖĞRENMEDİ (0,5'in üzerinde)" if r.get("not_learned") else "öğrenme var"))
+        print(" Bu çıktıyı sohbete gönderin; tam çalıştırmayı değerlendirmeden sonra başlatın.")
+        return 0
     if args.stage != "report":
         print(f"\n=== mamba: {NAMES['mamba']} ===")
         tf = time.time()
@@ -442,7 +482,7 @@ def main() -> int:
     if errors:
         print(" Hata veren ablasyonlar:", ", ".join(errors))
     print(f" Toplam süre: {(time.time() - t0) / 3600:.2f} saat")
-    print(" Rapor: docs\\faz_4a_rapor.md    Özet: results\\faz4\\ozet.json")
+    print(f" Rapor: docs\\{REPORT}_rapor.md    Özet: results\\{TAG}\\ozet.json")
     return 0 if not errors else 1
 
 

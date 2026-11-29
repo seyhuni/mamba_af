@@ -12,6 +12,12 @@
    "note": "Faz 4 oncesi netlestirmeler (bolum 14.1)",
    "sha256_plan": "5e375aa07806bb35404b703bc582d9a9a371fd92ab99463a06817b8882c30a6d",
    "body_verified": true
+  },
+  {
+   "at": "2026-11-29T19:34:22+03:00",
+   "note": "Faz 4A ikinci calistirma (bolum 14.2)",
+   "sha256_plan": "7282ccb22819bd1d55e1bd54e6fc82c7d174556d113e3821bb8b08e44378f556",
+   "body_verified": true
   }
  ]
 }

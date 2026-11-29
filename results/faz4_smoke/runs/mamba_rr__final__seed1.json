@@ -1,0 +1,41 @@
+{
+  "family": "mamba_rr",
+  "kind": "mamba",
+  "n_params": 541953,
+  "steps": 12,
+  "seed": 20269041,
+  "val_part": null,
+  "checkpoints": {},
+  "peak_mem_mb": 4759,
+  "train_seconds": 42.7,
+  "it_per_s": 0.28,
+  "stopped_at": 12,
+  "accum": 1,
+  "batch": 4,
+  "resumed": 0,
+  "total_seconds": 42.7,
+  "cfg": {
+    "crop_s": 1800,
+    "signal_s": 7200,
+    "lr": 0.001,
+    "wd": 0.05,
+    "delay_s": 5,
+    "pat_balance": true,
+    "boundary_frac": 0.25,
+    "aug": 2.0,
+    "label_smooth": 0.0,
+    "infer_batch": 8,
+    "model": {
+      "width": 128,
+      "layers": 4,
+      "d_state": 8,
+      "expand": 2,
+      "drop": 0.1,
+      "down": 4,
+      "n_res": 1,
+      "inputs": "rr",
+      "bidir": false
+    }
+  },
+  "run_id": "mamba_rr__final__seed1"
+}

@@ -232,6 +232,31 @@ Sohbete **"Faz 4A bitti"** yazın. Duman testi hata verirse yalnızca o çıktı
 
 ---
 
+## Faz 4A, ikinci çalıştırma (düzeltilmiş eğitim; plan 14.2)
+
+İlk çalıştırmada birincil model yakınsamadı (`docs\faz_4a_rapor.md`, bölüm 8). Bu çalıştırmada eğitim iki aşamalıdır; ızgara ve ablasyonlar aynıdır. İlk çalıştırmanın dosyalarına dokunulmaz; yeni çıktılar `results\faz4v2\` ve `docs\faz_4a_v2_rapor.md` altına yazılır.
+
+### Adım 1. Plan kaydını tarihleyin, duman testini ve ön denemeyi çalıştırın
+
+```bat
+conda activate mlst
+cd /d C:\Users\Workstation\Desktop\Makale\03_AF_Mamba_SNN
+python src\freeze_plan.py --amend "Faz 4A ikinci calistirma (bolum 14.2)"
+python src\faz4_run.py --config configs\faz4_v2.json --smoke && python src\faz4_run.py --config configs\faz4_v2.json --pilot
+```
+
+Ön deneme tek bir tam koşudur (yapılandırma 0, kat 1). Sonunda `ÖN DENEME` başlıklı bir özet yazar: eğitim kaybının seyri, hız ve tahmini toplam süre. **Bu özeti sohbete yapıştırın; tam çalıştırmayı Claude'un değerlendirmesinden sonra başlatın.**
+
+### Adım 2. Tam çalıştırma (ön deneme değerlendirildikten sonra)
+
+```bat
+python src\faz4_run.py --config configs\faz4_v2.json
+```
+
+Ön denemenin koşusu yeniden kullanılır. Kesilirse aynı komutu yeniden çalıştırın. Bitince sohbete **"Faz 4A ikinci çalıştırma bitti"** yazın.
+
+---
+
 ## Sonraki fazlar
 
 | Faz | İş | Nerede çalışır |

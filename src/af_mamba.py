@@ -45,18 +45,20 @@ def selective_scan(x, dt, A, Bm, Cm, h0=None, chunk: int | None = None):
     h = x.new_zeros(B, C, D, N)
     P = x.new_ones(B, C, D, N)
     hs, Ps = [], []
-    for k in range(K):                                          # every chunk from a zero state, side by side
-        ak = a[:, :, k]
-        h = ak * h + b[:, :, k]
+    # unbind instead of indexing inside the loops: the gradient of an indexed slice allocates a full-size tensor
+    # for every iteration, which made the first version of this function several times slower than necessary
+    for ak, bk in zip(a.unbind(2), b.unbind(2)):                # every chunk from a zero state, side by side
+        h = ak * h + bk
         P = ak * P
         hs.append(h)
         Ps.append(P)
+    h_end, P_end = h.unbind(1), P.unbind(1)                     # state and decay at the end of every chunk
     hs, Ps = torch.stack(hs, 2), torch.stack(Ps, 2)             # [B, C, K, D, N]
     H = x.new_zeros(B, D, N) if h0 is None else h0
     Hin = []
     for c in range(C):                                          # true state at the start of every chunk
         Hin.append(H)
-        H = Ps[:, c, -1] * H + hs[:, c, -1]
+        H = P_end[c] * H + h_end[c]
     full = hs + Ps * torch.stack(Hin, 1).unsqueeze(2)
     y = torch.einsum("bldn,bln->bld", full.view(B, L + pad, D, N)[:, :L], Cm)
     return y, H
