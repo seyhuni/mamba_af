@@ -257,11 +257,33 @@ python src\faz4_run.py --config configs\faz4_v2.json
 
 ---
 
+## Faz 4B: spiking sinir ağı, damıtma ve enerji tahmini (GPU)
+
+Tasarım ve ön kayıt: `docs\analiz_plani.md`, bölüm 14.4. Birincil spiking ağ RR aralıklarıyla çalışır (vuruş başına bir adım); 12 yapılandırmalık arama, 5 kat, 3 son model, ardından 9 ablasyon (zaman adımı, eşik, tek yön, ateşleme cezası, Mamba'dan damıtma, delta kodlu EKG) ve işlem sayısına dayalı enerji tahmini. Çıktılar: `results\faz4b\`, `checkpoints\faz4b\`, `docs\faz_4b_rapor.md`. Önceki fazların dosyalarına dokunulmaz.
+
+### Adım 1. Plan kaydını tarihleyin, duman testini ve tam çalıştırmayı başlatın (tek satır)
+
+```bat
+conda activate mlst
+cd /d C:\Users\Workstation\Desktop\Makale\03_AF_Mamba_SNN
+python src\freeze_plan.py --amend "Faz 4B on kaydi (bolum 14.4)" && python src\faz4b_run.py --smoke && python src\faz4b_run.py
+```
+
+- Duman testi birkaç dakika sürer ve sonunda kaba bir toplam süre tahmini yazar; `DUMAN TESTİ GEÇTİ` görülürse tam çalıştırma kendiliğinden başlar.
+- Tam çalıştırmanın ilk koşusu bir kapıdır: ağ öğrenmezse (`KAPI:` ile başlayan satır) çalıştırma kendiliğinden durur. O durumda çıktıyı sohbete yapıştırın.
+- Kesilirse yalnızca `python src\faz4b_run.py` komutunu yeniden çalıştırın; biten koşular atlanır.
+- Ekran kartı belleği bekçisi ve `izleme.csv` günlüğü Faz 4A'daki gibi etkindir. Uzaktan durdurmak için proje klasörüne `DUR.txt` adlı bir dosya koymak yeterlidir.
+
+### Adım 2. Claude'a haber verin
+
+Bitince sohbete **"Faz 4B bitti"** yazın.
+
+---
+
 ## Sonraki fazlar
 
 | Faz | İş | Nerede çalışır |
 |---|---|---|
-| 4B | Spiking NN eğitimleri, damıtma, enerji tahmini | İş istasyonu, GPU |
 | 5 | İç test, dış doğrulama, istatistik, verimlilik ölçümleri | İş istasyonu, GPU |
 | 6 | Makale taslağı ve tekrarlanabilirlik paketi | Claude + iş istasyonu |
 

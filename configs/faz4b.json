@@ -1,0 +1,188 @@
+{
+ "_not": "Faz 4B (spiking ağ). Izgara ve ablasyon listesi hiçbir spiking ağ sonucu görülmeden önce yazıldı (plan 14.4). Izgara: aile başına 12 yapılandırma sınırı. Zaman adımı sayısı, eşik ve ateşleme oranı cezası ızgarada sabittir; ablasyonda değişir.",
+ "tag": "faz4b",
+ "report": "faz_4b",
+ "eval_fracs": [
+  0.6,
+  0.8,
+  1.0
+ ],
+ "search_val_parts": [
+  1,
+  2
+ ],
+ "final_seeds": [
+  1,
+  2,
+  3
+ ],
+ "variant_final_seeds": [
+  1
+ ],
+ "smoke_steps_scale": 0.01,
+ "steps": 3000,
+ "energy": {
+  "e_mac_pj": 4.6,
+  "e_ac_pj": 0.9,
+  "e_mul_pj": 3.7,
+  "source": "Horowitz M. Computing's energy problem (and what we can do about it). IEEE ISSCC 2014, s. 10-14, Şekil 1.1.9 (45 nm, 0,9 V). doi:10.1109/ISSCC.2014.6757323"
+ },
+ "comparator": "rr_lstm",
+ "teacher": {
+  "tag": "faz4v2",
+  "final_seed": 1
+ },
+ "base": {
+  "input": "rr",
+  "batch": 128,
+  "seq_beats": 128,
+  "lr": 0.002,
+  "wd": 0.01,
+  "pat_balance": true,
+  "infer_batch": 64,
+  "rate_reg": 0.1,
+  "model": {
+   "hidden": 128,
+   "layers": 2,
+   "beta": 0.9,
+   "v_th": 1.0,
+   "bidir": true,
+   "rec": true,
+   "drop": 0.1,
+   "sim_steps": 1
+  }
+ },
+ "grid": [
+  {},
+  {
+   "model": {
+    "hidden": 256
+   }
+  },
+  {
+   "model": {
+    "layers": 3
+   }
+  },
+  {
+   "model": {
+    "layers": 1
+   }
+  },
+  {
+   "model": {
+    "beta": 0.8
+   }
+  },
+  {
+   "model": {
+    "beta": 0.95
+   }
+  },
+  {
+   "model": {
+    "rec": false
+   }
+  },
+  {
+   "lr": 0.001
+  },
+  {
+   "model": {
+    "drop": 0.3
+   }
+  },
+  {
+   "seq_beats": 256
+  },
+  {
+   "pat_balance": false
+  },
+  {
+   "model": {
+    "hidden": 256,
+    "layers": 3,
+    "drop": 0.3
+   }
+  }
+ ],
+ "variants": [
+  {
+   "name": "snn_T2",
+   "over": {
+    "model": {
+     "sim_steps": 2
+    }
+   }
+  },
+  {
+   "name": "snn_T4",
+   "over": {
+    "model": {
+     "sim_steps": 4
+    }
+   }
+  },
+  {
+   "name": "snn_th05",
+   "over": {
+    "model": {
+     "v_th": 0.5
+    }
+   }
+  },
+  {
+   "name": "snn_th2",
+   "over": {
+    "model": {
+     "v_th": 2.0
+    }
+   }
+  },
+  {
+   "name": "snn_uni",
+   "over": {
+    "model": {
+     "bidir": false
+    }
+   }
+  },
+  {
+   "name": "snn_reg0",
+   "over": {
+    "rate_reg": 0.0
+   }
+  },
+  {
+   "name": "snn_reg05",
+   "over": {
+    "rate_reg": 0.5
+   }
+  },
+  {
+   "name": "snn_distill",
+   "over": {
+    "distill": {
+     "alpha": 0.5
+    }
+   }
+  },
+  {
+   "name": "snn_ecg",
+   "drop_keys": [
+    "seq_beats"
+   ],
+   "over": {
+    "input": "ecg_delta",
+    "crop_s": 60,
+    "batch": 64,
+    "boundary_frac": 0.25,
+    "aug": 1.0,
+    "model": {
+     "delta": 0.25,
+     "kernel": 20
+    }
+   }
+  }
+ ]
+}

@@ -24,6 +24,12 @@
    "note": "Faz 4A bellek degisiklikleri (bolum 14.3)",
    "sha256_plan": "8e4884de1773e30ee24bea66acdb42b0296b73458cb9dcba0cef6c1764d02ccd",
    "body_verified": true
+  },
+  {
+   "at": "2026-12-01T19:28:54+03:00",
+   "note": "Faz 4B on kaydi (bolum 14.4)",
+   "sha256_plan": "22e3861cb4014ce98d0ce18a756c895338a8cb328053b7a57c94b25900d895f3",
+   "body_verified": true
   }
  ]
 }
