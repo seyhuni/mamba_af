@@ -1,0 +1,51 @@
+{
+  "family": "snn_ecg",
+  "kind": "snn",
+  "input": "ecg_delta",
+  "n_params": 108801,
+  "steps": 30,
+  "seed": 20269041,
+  "val_part": null,
+  "checkpoints": {},
+  "loss_log": [
+    [
+      18,
+      0.6929,
+      1.76
+    ]
+  ],
+  "batch": 64,
+  "group_size": 1,
+  "train_loss_last": 0.6928614675998688,
+  "peak_mem_mb": 263,
+  "not_learned": true,
+  "train_seconds": 10.2,
+  "it_per_s": 1.76,
+  "stopped_at": 18,
+  "total_seconds": 10.2,
+  "cfg": {
+    "input": "ecg_delta",
+    "batch": 64,
+    "lr": 0.002,
+    "wd": 0.01,
+    "pat_balance": true,
+    "infer_batch": 64,
+    "rate_reg": 0.1,
+    "model": {
+      "hidden": 128,
+      "layers": 2,
+      "beta": 0.9,
+      "v_th": 1.0,
+      "bidir": true,
+      "rec": true,
+      "drop": 0.1,
+      "sim_steps": 1,
+      "delta": 0.25,
+      "kernel": 20
+    },
+    "crop_s": 60,
+    "boundary_frac": 0.25,
+    "aug": 1.0
+  },
+  "run_id": "snn_ecg__final__seed1"
+}

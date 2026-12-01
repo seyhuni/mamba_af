@@ -1,0 +1,1487 @@
+{
+  "snn": {
+    "family": "snn",
+    "name": "Spiking ağ, RR girdisi, vuruş başına 1 adım (birincil)",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.9,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "cv_run_ids": [
+      "snn__c0__val1",
+      "snn__c0__val2",
+      "snn__c0__val3",
+      "snn__c0__val4",
+      "snn__c0__val5"
+    ],
+    "threshold": 0.35,
+    "steps_total": 30,
+    "stop_at": 24,
+    "n_params": 99585,
+    "oof_U": 0.9669444561004639,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.3412745139178108,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.2083333283662796,
+      "2": 1.1805555820465088,
+      "3": 1.5847221612930298,
+      "4": 0.8194444179534912,
+      "5": 1.0416666269302368
+    },
+    "oof_U_fold_sd": 0.453896356748967,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.45454545454545453,
+        "ppv": 0.2808988764044944,
+        "f1": 0.3472222222222222,
+        "tp": 25,
+        "fn": 30,
+        "fp": 64
+      },
+      "episode_se_by_length": {
+        "lt30": 0.5405405405405406,
+        "30to300": 0.2777777777777778,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.5683096705062952,
+        "ppv": 0.49535929017570485,
+        "f1": 0.5293328759005708,
+        "sp": 0.6878159757330637
+      },
+      "record_class": {
+        "accuracy": 0.6166666666666667,
+        "macro_f1": 0.6011904761904762,
+        "af_any_se": 0.9,
+        "af_any_sp": 0.4
+      }
+    },
+    "it_per_s": 6.49,
+    "peak_mem_mb": 123,
+    "train_seconds_per_run": 4.6,
+    "batch": 128,
+    "accum": null,
+    "train_loss_last": [
+      0.4991476535797119,
+      0.4928215990463893,
+      0.5334708988666534,
+      0.43002763390541077,
+      0.48197198410828906
+    ],
+    "not_learned": [
+      "snn__c0__val3"
+    ],
+    "ops": {
+      "unit": "beat",
+      "beats": 5785.0,
+      "seconds": 4259.304999999999,
+      "events": 0.0,
+      "spikes": [
+        209321.0,
+        270511.0
+      ],
+      "neuron_steps": 1480960.0,
+      "mac": 4442880.0,
+      "ac": 88482095.0
+    },
+    "energy": {
+      "firing_rate": 0.3240006482281763,
+      "firing_rate_by_layer": [
+        0.2826828543647364,
+        0.36531844209161624
+      ],
+      "mac_per_beat": 768.0,
+      "ac_per_beat": 15295.08988764045,
+      "nj_per_beat": 17.298380898876403,
+      "nj_per_beat_with_leak": 18.245580898876405,
+      "uj_per_hour": 84.58095407584102,
+      "uj_per_hour_with_leak": 89.21231698598717,
+      "input_events_per_second": null,
+      "beats": 5785.0,
+      "hours": 1.1831402777777775
+    },
+    "group_size": [
+      1,
+      4,
+      4,
+      4,
+      4
+    ],
+    "grid_size": 2,
+    "search": [
+      {
+        "config_index": 0,
+        "override": {},
+        "cfg": {
+          "input": "rr",
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.002,
+          "wd": 0.01,
+          "pat_balance": true,
+          "infer_batch": 64,
+          "rate_reg": 0.1,
+          "model": {
+            "hidden": 128,
+            "layers": 2,
+            "beta": 0.9,
+            "v_th": 1.0,
+            "bidir": true,
+            "rec": true,
+            "drop": 0.1,
+            "sim_steps": 1
+          }
+        },
+        "pooled_U": 0.6666666865348816,
+        "n_params": 99585,
+        "firing_rate": 0.2687872023809524,
+        "nj_per_beat": 15.22742922077922,
+        "not_learned": []
+      },
+      {
+        "config_index": 11,
+        "override": {
+          "model": {
+            "hidden": 256,
+            "layers": 3,
+            "drop": 0.3
+          }
+        },
+        "cfg": {
+          "input": "rr",
+          "batch": 128,
+          "seq_beats": 128,
+          "lr": 0.002,
+          "wd": 0.01,
+          "pat_balance": true,
+          "infer_batch": 64,
+          "rate_reg": 0.1,
+          "model": {
+            "hidden": 256,
+            "layers": 3,
+            "beta": 0.9,
+            "v_th": 1.0,
+            "bidir": true,
+            "rec": true,
+            "drop": 0.3,
+            "sim_steps": 1
+          }
+        },
+        "pooled_U": 0.6666666865348816,
+        "n_params": 657921,
+        "firing_rate": 0.3411627435064935,
+        "nj_per_beat": 73.61932889610391,
+        "not_learned": []
+      }
+    ],
+    "best_config_index": 0,
+    "final_weights": [
+      "checkpoints/faz4b_smoke/snn__seed1.pt",
+      "checkpoints/faz4b_smoke/snn__seed2.pt",
+      "checkpoints/faz4b_smoke/snn__seed3.pt"
+    ],
+    "wall_minutes": 0.4
+  },
+  "snn_T2": {
+    "family": "snn_T2",
+    "name": "Spiking ağ, vuruş başına 2 adım",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.9,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 2
+      }
+    },
+    "cv_run_ids": [
+      "snn_T2__val1",
+      "snn_T2__val2",
+      "snn_T2__val3",
+      "snn_T2__val4",
+      "snn_T2__val5"
+    ],
+    "threshold": 0.35,
+    "steps_total": 30,
+    "stop_at": 18,
+    "n_params": 99585,
+    "oof_U": 0.9466666579246521,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.3341176439734066,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.3194444477558136,
+      "2": 1.3472223281860352,
+      "3": 1.4375,
+      "4": 0.8958333134651184,
+      "5": 0.7333333492279053
+    },
+    "oof_U_fold_sd": 0.410576435054162,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.5454545454545454,
+        "ppv": 0.3225806451612903,
+        "f1": 0.40540540540540543,
+        "tp": 30,
+        "fn": 25,
+        "fp": 63
+      },
+      "episode_se_by_length": {
+        "lt30": 0.6216216216216216,
+        "30to300": 0.3888888888888889,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.6181355478167694,
+        "ppv": 0.5213511070944419,
+        "f1": 0.565633043265106,
+        "sp": 0.6939910443449372
+      },
+      "record_class": {
+        "accuracy": 0.5833333333333334,
+        "macro_f1": 0.5623015873015873,
+        "af_any_se": 0.95,
+        "af_any_sp": 0.3
+      }
+    },
+    "it_per_s": 3.58,
+    "peak_mem_mb": 959,
+    "train_seconds_per_run": 8.4,
+    "batch": 128,
+    "accum": null,
+    "train_loss_last": [
+      0.4790393610795339,
+      0.5141381124655405,
+      0.42630889018376666,
+      0.456329678495725,
+      0.40548765659332275
+    ],
+    "not_learned": [
+      "snn_T2__val2"
+    ],
+    "ops": {
+      "unit": "beat",
+      "beats": 5785.0,
+      "seconds": 4259.304999999999,
+      "events": 0.0,
+      "spikes": [
+        452113.0,
+        571968.0
+      ],
+      "neuron_steps": 2961920.0,
+      "mac": 8885760.0,
+      "ac": 189524800.0
+    },
+    "energy": {
+      "firing_rate": 0.3457490411624892,
+      "firing_rate_by_layer": [
+        0.30528373487467586,
+        0.38621434745030253
+      ],
+      "mac_per_beat": 1536.0,
+      "ac_per_beat": 32761.41745894555,
+      "nj_per_beat": 36.55087571305099,
+      "nj_per_beat_with_leak": 38.44527571305099,
+      "uj_per_hour": 178.71660695817747,
+      "uj_per_hour_with_leak": 187.97933277846977,
+      "input_events_per_second": null,
+      "beats": 5785.0,
+      "hours": 1.1831402777777775
+    },
+    "group_size": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "changed": {
+      "model": {
+        "sim_steps": 2
+      }
+    },
+    "final_weights": [
+      "checkpoints/faz4b_smoke/snn_T2__seed1.pt"
+    ],
+    "wall_minutes": 0.3
+  },
+  "snn_T4": {
+    "family": "snn_T4",
+    "name": "Spiking ağ, vuruş başına 4 adım",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.9,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 4
+      }
+    },
+    "cv_run_ids": [
+      "snn_T4__val1",
+      "snn_T4__val2",
+      "snn_T4__val3",
+      "snn_T4__val4",
+      "snn_T4__val5"
+    ],
+    "threshold": 0.15,
+    "steps_total": 30,
+    "stop_at": 30,
+    "n_params": 99585,
+    "oof_U": 1.177777886390686,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.4156863128437715,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 1.0833333730697632,
+      "2": 0.7916666865348816,
+      "3": 1.2916666269302368,
+      "4": 1.3055555820465088,
+      "5": 1.4166666269302368
+    },
+    "oof_U_fold_sd": 0.22107339950153543,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.6181818181818182,
+        "ppv": 0.40476190476190477,
+        "f1": 0.4892086330935252,
+        "tp": 34,
+        "fn": 21,
+        "fp": 50
+      },
+      "episode_se_by_length": {
+        "lt30": 0.4864864864864865,
+        "30to300": 0.8888888888888888,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.9857353335119207,
+        "ppv": 0.48082451326277276,
+        "f1": 0.6463639557351133,
+        "sp": 0.4260797342192691
+      },
+      "record_class": {
+        "accuracy": 0.6,
+        "macro_f1": 0.5674074074074075,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.25
+      }
+    },
+    "it_per_s": 1.88,
+    "peak_mem_mb": 1799,
+    "train_seconds_per_run": 15.9,
+    "batch": 128,
+    "accum": null,
+    "train_loss_last": [
+      0.4458279659350713,
+      0.4807342141866684,
+      0.3347218632698059,
+      0.40085314710934955,
+      0.38046591480573017
+    ],
+    "not_learned": [],
+    "ops": {
+      "unit": "beat",
+      "beats": 5785.0,
+      "seconds": 4259.304999999999,
+      "events": 0.0,
+      "spikes": [
+        963952.0,
+        1265686.0
+      ],
+      "neuron_steps": 5923840.0,
+      "mac": 17771520.0,
+      "ac": 410045206.0
+    },
+    "energy": {
+      "firing_rate": 0.3763838996326707,
+      "firing_rate_by_layer": [
+        0.3254483578219533,
+        0.42731944144338807
+      ],
+      "mac_per_beat": 3072.0,
+      "ac_per_beat": 70880.76162489197,
+      "nj_per_beat": 77.92388546240278,
+      "nj_per_beat_with_leak": 81.71268546240277,
+      "uj_per_hour": 381.01118343016066,
+      "uj_per_hour_with_leak": 399.5366350707452,
+      "input_events_per_second": null,
+      "beats": 5785.0,
+      "hours": 1.1831402777777775
+    },
+    "group_size": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "changed": {
+      "model": {
+        "sim_steps": 4
+      }
+    },
+    "final_weights": [
+      "checkpoints/faz4b_smoke/snn_T4__seed1.pt"
+    ],
+    "wall_minutes": 0.6
+  },
+  "snn_th05": {
+    "family": "snn_th05",
+    "name": "Spiking ağ, eşik 0,5",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.9,
+        "v_th": 0.5,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "cv_run_ids": [
+      "snn_th05__val1",
+      "snn_th05__val2",
+      "snn_th05__val3",
+      "snn_th05__val4",
+      "snn_th05__val5"
+    ],
+    "threshold": 0.4,
+    "steps_total": 30,
+    "stop_at": 18,
+    "n_params": 99585,
+    "oof_U": 1.068750023841858,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.37720589076771455,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.375,
+      "2": 1.3645833730697632,
+      "3": 1.5625,
+      "4": 1.0416666269302368,
+      "5": 1.0
+    },
+    "oof_U_fold_sd": 0.40448870966163436,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.4,
+        "ppv": 0.2558139534883721,
+        "f1": 0.3120567375886525,
+        "tp": 22,
+        "fn": 33,
+        "fp": 64
+      },
+      "episode_se_by_length": {
+        "lt30": 0.43243243243243246,
+        "30to300": 0.3333333333333333,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.5629520492901152,
+        "ppv": 0.5317560728744939,
+        "f1": 0.5469095640858815,
+        "sp": 0.7327025855842842
+      },
+      "record_class": {
+        "accuracy": 0.6333333333333333,
+        "macro_f1": 0.6241039426523297,
+        "af_any_se": 0.95,
+        "af_any_sp": 0.5
+      }
+    },
+    "it_per_s": 7.66,
+    "peak_mem_mb": 538,
+    "train_seconds_per_run": 3.9,
+    "batch": 128,
+    "accum": null,
+    "train_loss_last": [
+      0.43008921047051746,
+      0.44908452530701953,
+      0.40316206713517505,
+      0.3673919787009557,
+      0.36209579308827716
+    ],
+    "not_learned": [],
+    "ops": {
+      "unit": "beat",
+      "beats": 5785.0,
+      "seconds": 4259.304999999999,
+      "events": 0.0,
+      "spikes": [
+        380850.0,
+        523154.0
+      ],
+      "neuron_steps": 1480960.0,
+      "mac": 4442880.0,
+      "ac": 164984466.0
+    },
+    "energy": {
+      "firing_rate": 0.6104175669835782,
+      "firing_rate_by_layer": [
+        0.5143285436473639,
+        0.7065065903197926
+      ],
+      "mac_per_beat": 768.0,
+      "ac_per_beat": 28519.354537597235,
+      "nj_per_beat": 29.200219083837514,
+      "nj_per_beat_with_leak": 30.147419083837512,
+      "uj_per_hour": 142.77535011932702,
+      "uj_per_hour_with_leak": 147.40671302947317,
+      "input_events_per_second": null,
+      "beats": 5785.0,
+      "hours": 1.1831402777777775
+    },
+    "group_size": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "changed": {
+      "model": {
+        "v_th": 0.5
+      }
+    },
+    "final_weights": [
+      "checkpoints/faz4b_smoke/snn_th05__seed1.pt"
+    ],
+    "wall_minutes": 0.1
+  },
+  "snn_th2": {
+    "family": "snn_th2",
+    "name": "Spiking ağ, eşik 2,0",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.9,
+        "v_th": 2.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "cv_run_ids": [
+      "snn_th2__val1",
+      "snn_th2__val2",
+      "snn_th2__val3",
+      "snn_th2__val4",
+      "snn_th2__val5"
+    ],
+    "threshold": 0.55,
+    "steps_total": 30,
+    "stop_at": 18,
+    "n_params": 99585,
+    "oof_U": 0.9833333492279053,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.34705882913926067,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": -0.2916666567325592,
+      "2": 2.125,
+      "3": 1.6666666269302368,
+      "4": 0.7916666865348816,
+      "5": 0.625
+    },
+    "oof_U_fold_sd": 0.8439325830724319,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.5454545454545454,
+        "ppv": 0.6666666666666666,
+        "f1": 0.6,
+        "tp": 30,
+        "fn": 25,
+        "fp": 15
+      },
+      "episode_se_by_length": {
+        "lt30": 0.6216216216216216,
+        "30to300": 0.3888888888888889,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.503214572729708,
+        "ppv": 0.7424901185770751,
+        "f1": 0.5998722656873703,
+        "sp": 0.9058933988155424
+      },
+      "record_class": {
+        "accuracy": 0.65,
+        "macro_f1": 0.640079365079365,
+        "af_any_se": 0.675,
+        "af_any_sp": 0.75
+      }
+    },
+    "it_per_s": 7.7,
+    "peak_mem_mb": 538,
+    "train_seconds_per_run": 3.9,
+    "batch": 128,
+    "accum": null,
+    "train_loss_last": [
+      0.5301432808240255,
+      0.5795172452926636,
+      0.5671834647655487,
+      0.5378624200820923,
+      0.5162156770626704
+    ],
+    "not_learned": [
+      "snn_th2__val1",
+      "snn_th2__val2",
+      "snn_th2__val3",
+      "snn_th2__val4",
+      "snn_th2__val5"
+    ],
+    "ops": {
+      "unit": "beat",
+      "beats": 5785.0,
+      "seconds": 4259.304999999999,
+      "events": 0.0,
+      "spikes": [
+        116312.0,
+        106212.0
+      ],
+      "neuron_steps": 1480960.0,
+      "mac": 4442880.0,
+      "ac": 43477220.0
+    },
+    "energy": {
+      "firing_rate": 0.15025659031979258,
+      "firing_rate_by_layer": [
+        0.15707649092480552,
+        0.1434366897147796
+      ],
+      "mac_per_beat": 768.0,
+      "ac_per_beat": 7515.509075194468,
+      "nj_per_beat": 10.296758167675021,
+      "nj_per_beat_with_leak": 11.243958167675022,
+      "uj_per_hour": 50.34630898702958,
+      "uj_per_hour_with_leak": 54.977671897175725,
+      "input_events_per_second": null,
+      "beats": 5785.0,
+      "hours": 1.1831402777777775
+    },
+    "group_size": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "changed": {
+      "model": {
+        "v_th": 2.0
+      }
+    },
+    "final_weights": [
+      "checkpoints/faz4b_smoke/snn_th2__seed1.pt"
+    ],
+    "wall_minutes": 0.1
+  },
+  "snn_uni": {
+    "family": "snn_uni",
+    "name": "Spiking ağ, tek yönlü",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.9,
+        "v_th": 1.0,
+        "bidir": false,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "cv_run_ids": [
+      "snn_uni__val1",
+      "snn_uni__val2",
+      "snn_uni__val3",
+      "snn_uni__val4",
+      "snn_uni__val5"
+    ],
+    "threshold": 0.35,
+    "steps_total": 30,
+    "stop_at": 30,
+    "n_params": 49793,
+    "oof_U": 0.933472216129303,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.3294607821632834,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.375,
+      "2": 1.4444445371627808,
+      "3": 1.0104166269302368,
+      "4": 0.8333333134651184,
+      "5": 1.0041667222976685
+    },
+    "oof_U_fold_sd": 0.3446534156028025,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.4727272727272727,
+        "ppv": 0.26,
+        "f1": 0.33548387096774196,
+        "tp": 26,
+        "fn": 29,
+        "fp": 74
+      },
+      "episode_se_by_length": {
+        "lt30": 0.5135135135135135,
+        "30to300": 0.3888888888888889,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.5705866595231717,
+        "ppv": 0.3878191997815103,
+        "f1": 0.461776103628628,
+        "sp": 0.5143362704030044
+      },
+      "record_class": {
+        "accuracy": 0.5,
+        "macro_f1": 0.44041006523765147,
+        "af_any_se": 0.925,
+        "af_any_sp": 0.1
+      }
+    },
+    "it_per_s": 7.98,
+    "peak_mem_mb": 280,
+    "train_seconds_per_run": 3.8,
+    "batch": 128,
+    "accum": null,
+    "train_loss_last": [
+      0.5385284821192423,
+      0.5701930522918701,
+      0.563604881366094,
+      0.5224283536275228,
+      0.4925352732340495
+    ],
+    "not_learned": [
+      "snn_uni__val1",
+      "snn_uni__val2",
+      "snn_uni__val3",
+      "snn_uni__val4"
+    ],
+    "ops": {
+      "unit": "beat",
+      "beats": 5785.0,
+      "seconds": 4259.304999999999,
+      "events": 0.0,
+      "spikes": [
+        104819.0,
+        139252.0
+      ],
+      "neuron_steps": 740480.0,
+      "mac": 2221440.0,
+      "ac": 44797172.0
+    },
+    "energy": {
+      "firing_rate": 0.32961187337942954,
+      "firing_rate_by_layer": [
+        0.2831109550561798,
+        0.37611279170267936
+      ],
+      "mac_per_beat": 384.0,
+      "ac_per_beat": 7743.67709593777,
+      "nj_per_beat": 8.735709386343993,
+      "nj_per_beat_with_leak": 9.209309386343994,
+      "uj_per_hour": 42.71351398408896,
+      "uj_per_hour_with_leak": 45.02919543916204,
+      "input_events_per_second": null,
+      "beats": 5785.0,
+      "hours": 1.1831402777777775
+    },
+    "group_size": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "changed": {
+      "model": {
+        "bidir": false
+      }
+    },
+    "final_weights": [
+      "checkpoints/faz4b_smoke/snn_uni__seed1.pt"
+    ],
+    "wall_minutes": 0.1
+  },
+  "snn_reg0": {
+    "family": "snn_reg0",
+    "name": "Spiking ağ, ateşleme cezası yok",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.0,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.9,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "cv_run_ids": [
+      "snn_reg0__val1",
+      "snn_reg0__val2",
+      "snn_reg0__val3",
+      "snn_reg0__val4",
+      "snn_reg0__val5"
+    ],
+    "threshold": 0.3,
+    "steps_total": 30,
+    "stop_at": 18,
+    "n_params": 99585,
+    "oof_U": 0.9458333253860474,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.3338235266068402,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.5,
+      "2": 1.21875,
+      "3": 1.2465277910232544,
+      "4": 1.0,
+      "5": 0.7638888955116272
+    },
+    "oof_U_fold_sd": 0.2827386889596207,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.4909090909090909,
+        "ppv": 0.226890756302521,
+        "f1": 0.3103448275862069,
+        "tp": 27,
+        "fn": 28,
+        "fp": 92
+      },
+      "episode_se_by_length": {
+        "lt30": 0.5675675675675675,
+        "30to300": 0.3333333333333333,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.6526922046611304,
+        "ppv": 0.4454906979933263,
+        "f1": 0.5295444049009753,
+        "sp": 0.5619312436804853
+      },
+      "record_class": {
+        "accuracy": 0.5333333333333333,
+        "macro_f1": 0.4864117364117364,
+        "af_any_se": 0.975,
+        "af_any_sp": 0.15
+      }
+    },
+    "it_per_s": 8.8,
+    "peak_mem_mb": 538,
+    "train_seconds_per_run": 3.4,
+    "batch": 128,
+    "accum": null,
+    "train_loss_last": [
+      0.47486433883508045,
+      0.4846440553665161,
+      0.4359715183575948,
+      0.4387669215599696,
+      0.3865770349899928
+    ],
+    "not_learned": [],
+    "ops": {
+      "unit": "beat",
+      "beats": 5785.0,
+      "seconds": 4259.304999999999,
+      "events": 0.0,
+      "spikes": [
+        250671.0,
+        352221.0
+      ],
+      "neuron_steps": 1480960.0,
+      "mac": 4442880.0,
+      "ac": 109608285.0
+    },
+    "energy": {
+      "firing_rate": 0.4070953975799481,
+      "firing_rate_by_layer": [
+        0.33852501080380293,
+        0.47566578435609336
+      ],
+      "mac_per_beat": 768.0,
+      "ac_per_beat": 18946.98098530683,
+      "nj_per_beat": 20.585082886776146,
+      "nj_per_beat_with_leak": 21.532282886776144,
+      "uj_per_hour": 100.6513823734154,
+      "uj_per_hour_with_leak": 105.28274528356152,
+      "input_events_per_second": null,
+      "beats": 5785.0,
+      "hours": 1.1831402777777775
+    },
+    "group_size": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "changed": {
+      "rate_reg": 0.0
+    },
+    "final_weights": [
+      "checkpoints/faz4b_smoke/snn_reg0__seed1.pt"
+    ],
+    "wall_minutes": 0.1
+  },
+  "snn_reg05": {
+    "family": "snn_reg05",
+    "name": "Spiking ağ, ateşleme cezası 0,5",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.5,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.9,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "cv_run_ids": [
+      "snn_reg05__val1",
+      "snn_reg05__val2",
+      "snn_reg05__val3",
+      "snn_reg05__val4",
+      "snn_reg05__val5"
+    ],
+    "threshold": 0.35,
+    "steps_total": 30,
+    "stop_at": 30,
+    "n_params": 99585,
+    "oof_U": 0.8891666531562805,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.3138235246433931,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.2638888955116272,
+      "2": 1.1958333253860474,
+      "3": 1.3402777910232544,
+      "4": 0.5416666865348816,
+      "5": 1.1041666269302368
+    },
+    "oof_U_fold_sd": 0.4136421632991288,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.4909090909090909,
+        "ppv": 0.24324324324324326,
+        "f1": 0.3253012048192771,
+        "tp": 27,
+        "fn": 28,
+        "fp": 84
+      },
+      "episode_se_by_length": {
+        "lt30": 0.5675675675675675,
+        "30to300": 0.3333333333333333,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.6024645057594428,
+        "ppv": 0.4566729275597746,
+        "f1": 0.5195345210938177,
+        "sp": 0.6134984833164813
+      },
+      "record_class": {
+        "accuracy": 0.55,
+        "macro_f1": 0.5147490386561425,
+        "af_any_se": 0.925,
+        "af_any_sp": 0.2
+      }
+    },
+    "it_per_s": 7.83,
+    "peak_mem_mb": 538,
+    "train_seconds_per_run": 3.8,
+    "batch": 128,
+    "accum": null,
+    "train_loss_last": [
+      0.4898643245299657,
+      0.5317742278178533,
+      0.4866414765516917,
+      0.4658726950486501,
+      0.4390186568101247
+    ],
+    "not_learned": [
+      "snn_reg05__val2"
+    ],
+    "ops": {
+      "unit": "beat",
+      "beats": 5785.0,
+      "seconds": 4259.304999999999,
+      "events": 0.0,
+      "spikes": [
+        146755.0,
+        169260.0
+      ],
+      "neuron_steps": 1480960.0,
+      "mac": 4442880.0,
+      "ac": 59403820.0
+    },
+    "energy": {
+      "firing_rate": 0.21338523660328435,
+      "firing_rate_by_layer": [
+        0.19818901253241142,
+        0.2285814606741573
+      ],
+      "mac_per_beat": 768.0,
+      "ac_per_beat": 10268.594641313743,
+      "nj_per_beat": 12.774535177182369,
+      "nj_per_beat_with_leak": 13.721735177182369,
+      "uj_per_hour": 62.46147425460258,
+      "uj_per_hour_with_leak": 67.09283716474872,
+      "input_events_per_second": null,
+      "beats": 5785.0,
+      "hours": 1.1831402777777775
+    },
+    "group_size": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "changed": {
+      "rate_reg": 0.5
+    },
+    "final_weights": [
+      "checkpoints/faz4b_smoke/snn_reg05__seed1.pt"
+    ],
+    "wall_minutes": 0.1
+  },
+  "snn_distill": {
+    "family": "snn_distill",
+    "name": "Spiking ağ, Mamba'dan damıtma",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.9,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      },
+      "distill": {
+        "tag": "faz4v2",
+        "final_seed": 1,
+        "alpha": 0.5
+      }
+    },
+    "cv_run_ids": [
+      "snn_distill__val1",
+      "snn_distill__val2",
+      "snn_distill__val3",
+      "snn_distill__val4",
+      "snn_distill__val5"
+    ],
+    "threshold": 0.3,
+    "steps_total": 30,
+    "stop_at": 18,
+    "n_params": 99585,
+    "oof_U": 0.9509722590446472,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.33563726789811077,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.4930555820465088,
+      "2": 1.2430555820465088,
+      "3": 1.1979166269302368,
+      "4": 0.9791666865348816,
+      "5": 0.8416666984558105
+    },
+    "oof_U_fold_sd": 0.27156012328631013,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.4727272727272727,
+        "ppv": 0.21487603305785125,
+        "f1": 0.29545454545454547,
+        "tp": 26,
+        "fn": 29,
+        "fp": 95
+      },
+      "episode_se_by_length": {
+        "lt30": 0.5135135135135135,
+        "30to300": 0.3888888888888889,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.6795472810072328,
+        "ppv": 0.43485900402845634,
+        "f1": 0.5303402498301364,
+        "sp": 0.5237974866387405
+      },
+      "record_class": {
+        "accuracy": 0.5333333333333333,
+        "macro_f1": 0.4868933904259991,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.15
+      }
+    },
+    "it_per_s": 7.73,
+    "peak_mem_mb": 538,
+    "train_seconds_per_run": 3.9,
+    "batch": 128,
+    "accum": null,
+    "train_loss_last": [
+      0.47471822301546734,
+      0.4939473122358322,
+      0.43159911036491394,
+      0.4508146991332372,
+      0.39770368734995526
+    ],
+    "not_learned": [],
+    "ops": {
+      "unit": "beat",
+      "beats": 5785.0,
+      "seconds": 4259.304999999999,
+      "events": 0.0,
+      "spikes": [
+        214277.0,
+        277289.0
+      ],
+      "neuron_steps": 1480960.0,
+      "mac": 4442880.0,
+      "ac": 90625193.0
+    },
+    "energy": {
+      "firing_rate": 0.3319238872082973,
+      "firing_rate_by_layer": [
+        0.2893758102852204,
+        0.37447196413137424
+      ],
+      "mac_per_beat": 768.0,
+      "ac_per_beat": 15665.547623163353,
+      "nj_per_beat": 17.631792860847018,
+      "nj_per_beat_with_leak": 18.57899286084702,
+      "uj_per_hour": 86.21118189939439,
+      "uj_per_hour_with_leak": 90.84254480954054,
+      "input_events_per_second": null,
+      "beats": 5785.0,
+      "hours": 1.1831402777777775
+    },
+    "group_size": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "changed": {
+      "distill": {
+        "alpha": 0.5
+      }
+    },
+    "teacher": {
+      "tag": "faz4v2",
+      "ci": 2,
+      "stop_at": 1200,
+      "oof_U": 1.8353043794631958
+    },
+    "final_weights": [
+      "checkpoints/faz4b_smoke/snn_distill__seed1.pt"
+    ],
+    "wall_minutes": 0.1
+  },
+  "snn_ecg": {
+    "family": "snn_ecg",
+    "name": "Spiking ağ, delta kodlu EKG girdisi (10 Hz)",
+    "cfg": {
+      "input": "ecg_delta",
+      "batch": 64,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.9,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1,
+        "delta": 0.25,
+        "kernel": 20
+      },
+      "crop_s": 60,
+      "boundary_frac": 0.25,
+      "aug": 1.0
+    },
+    "cv_run_ids": [
+      "snn_ecg__val1",
+      "snn_ecg__val2",
+      "snn_ecg__val3",
+      "snn_ecg__val4",
+      "snn_ecg__val5"
+    ],
+    "threshold": 0.4,
+    "steps_total": 30,
+    "stop_at": 18,
+    "n_params": 108801,
+    "oof_U": 0.9083333611488342,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.32058824511135325,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.7083333134651184,
+      "3": 0.6666666865348816,
+      "4": 1.375,
+      "5": 1.125
+    },
+    "oof_U_fold_sd": 0.2903541859588471,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.41818181818181815,
+        "ppv": 0.3150684931506849,
+        "f1": 0.359375,
+        "tp": 23,
+        "fn": 32,
+        "fp": 50
+      },
+      "episode_se_by_length": {
+        "lt30": 0.21621621621621623,
+        "30to300": 0.8333333333333334,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.9799758907045272,
+        "ppv": 0.3503567495091701,
+        "f1": 0.5161734099968253,
+        "sp": 0.020186335403726708
+      },
+      "record_class": {
+        "accuracy": 0.4166666666666667,
+        "macro_f1": 0.3061051919499408,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.0
+      }
+    },
+    "it_per_s": 1.62,
+    "peak_mem_mb": 1252,
+    "train_seconds_per_run": 18.5,
+    "batch": 64,
+    "accum": null,
+    "train_loss_last": [
+      0.6580230593681335,
+      0.6858802835146586,
+      0.6810096601645151,
+      0.6482639610767365,
+      0.6587325930595398
+    ],
+    "not_learned": [
+      "snn_ecg__val1",
+      "snn_ecg__val2",
+      "snn_ecg__val3",
+      "snn_ecg__val4",
+      "snn_ecg__val5"
+    ],
+    "ops": {
+      "unit": "second",
+      "beats": 9693.533912724992,
+      "seconds": 7140.0,
+      "events": 584256.0,
+      "spikes": [
+        1608056.0,
+        1395483.0
+      ],
+      "neuron_steps": 18278400.0,
+      "mac": 0.0,
+      "ac": 890818715.0
+    },
+    "energy": {
+      "firing_rate": 0.16432176776960783,
+      "firing_rate_by_layer": [
+        0.1759515056022409,
+        0.15269202993697478
+      ],
+      "mac_per_beat": 0.0,
+      "ac_per_beat": 91898.24093260721,
+      "nj_per_beat": 82.7084168393465,
+      "nj_per_beat_with_leak": 89.68524083448618,
+      "uj_per_hour": 404.23706394957986,
+      "uj_per_hour_with_leak": 438.33626394957986,
+      "input_events_per_second": 81.82857142857142,
+      "beats": 9693.533912724992,
+      "hours": 1.9833333333333334
+    },
+    "group_size": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "changed": {
+      "input": "ecg_delta",
+      "crop_s": 60,
+      "batch": 64,
+      "boundary_frac": 0.25,
+      "aug": 1.0,
+      "model": {
+        "delta": 0.25,
+        "kernel": 20
+      }
+    },
+    "final_weights": [
+      "checkpoints/faz4b_smoke/snn_ecg__seed1.pt"
+    ],
+    "wall_minutes": 0.5
+  }
+}

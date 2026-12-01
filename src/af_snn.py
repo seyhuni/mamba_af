@@ -73,11 +73,17 @@ class SpikingStack(nn.Module):
         """Outgoing synapses of one neuron in each layer (next layer or readout, plus recurrent)."""
         return [(self.hidden if i < self.layers - 1 else 1) + (self.hidden if self.rec else 0) for i in range(self.layers)]
 
-    def forward(self, cur, sim_steps: int = 1, valid=None, count: list | None = None):
+    def forward(self, cur, sim_steps: int = 1, valid=None, count: list | None = None, state=None,
+                return_state: bool = False):
+        """state / return_state: membrane potentials and last spikes carried from one piece of a long sequence
+        to the next (inference on long recordings; the result equals a single pass)."""
         G, B, T, H = cur.shape
         nl = self.layers
-        v = [cur.new_zeros(G, B, H) for _ in range(nl)]
-        s = [cur.new_zeros(G, B, H) for _ in range(nl)]
+        if state is None:
+            v = [cur.new_zeros(G, B, H) for _ in range(nl)]
+            s = [cur.new_zeros(G, B, H) for _ in range(nl)]
+        else:
+            v, s = list(state[0]), list(state[1])
         cur_t = cur.unbind(2)                                   # unbind: no index bookkeeping in the backward pass
         m_t = None if valid is None else valid.to(cur.dtype).unbind(1)
         use_drop = self.training and self.p_drop > 0
@@ -106,7 +112,8 @@ class SpikingStack(nn.Module):
                 acc = z if acc is None else acc + z
             out.append(acc)
         z = torch.stack(out, dim=2)
-        return z / sim_steps if sim_steps > 1 else z
+        z = z / sim_steps if sim_steps > 1 else z
+        return (z, (v, s)) if return_state else z
 
 
 class _Counting:
@@ -205,6 +212,38 @@ class SpikingRR(nn.Module, _Counting):
                 c["beats"] += n
             out = out + self.bias
             return out[0] if single else out
+
+    @torch.no_grad()
+    def forward_long(self, f, lengths, piece: int = 2048):
+        """Inference on long padded sequences [B, T, 3] (single network): the same result as forward(f, lengths),
+        but the input currents are built piece by piece, so memory does not grow with the recording length."""
+        if self.models != 1:
+            raise RuntimeError("forward_long is for a single network")
+        f = f.float() * self.in_scale
+        B, T, C = f.shape
+        ar = torch.arange(T, device=f.device)[None, :]
+        valid = ar < lengths[:, None]
+        idx = (lengths[:, None] - 1 - ar).clamp(min=0)
+        x = [f]
+        if self.bidir:
+            x.append(torch.gather(f, 1, idx[:, :, None].expand(-1, -1, C)))
+        x = torch.stack(x)                                           # [D, B, T, 3]
+        c = self._counters(f.device)
+        acc = self._accumulators(c)
+        state, zs = None, []
+        for a in range(0, T, piece):
+            cur = torch.einsum("gbti,gih->gbth", x[:, :, a:a + piece], self.w_in) + self.b_in
+            z, state = self.stack(cur, self.sim_steps, valid[:, a:a + piece], acc, state, True)
+            zs.append(z)
+        z = torch.cat(zs, dim=2)
+        out = z[0]
+        if self.bidir:
+            out = out + torch.gather(z[1], 1, idx)
+        if c is not None:
+            n = valid.sum()
+            c["steps"] += n
+            c["beats"] += n
+        return out + self.bias.view(1, 1)
 
 
 def delta_events(x: torch.Tensor, delta: float) -> torch.Tensor:

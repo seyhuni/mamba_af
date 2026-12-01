@@ -280,11 +280,33 @@ Bitince sohbete **"Faz 4B bitti"** yazın.
 
 ---
 
+## Faz 5: iç test, dış doğrulama, istatistik (GPU)
+
+Ön kayıt: `docs\analiz_plani.md`, bölüm 14.5. Bu fazda hiçbir ayar yapılmaz; iç test seti ve dış veri tabanları ilk kez açılır. Çıkarım betiği etiket okumaz; puanlama ayrı betiktir.
+
+### Adım 1. Plan kaydını tarihleyin, duman testlerini ve tam çalıştırmayı başlatın (tek satır)
+
+```bat
+conda activate mlst
+cd /d C:\Users\Workstation\Desktop\Makale\03_AF_Mamba_SNN
+python src\freeze_plan.py --amend "Faz 5 on kaydi (bolum 14.5)" && python src\faz5_run.py --smoke && python src\faz5_analiz.py --smoke && python src\faz5_run.py && python src\faz5_analiz.py
+```
+
+- Duman testi her veri tabanından üç kısa kayıtla bütün modelleri dener ve tam çıkarım için kaba bir süre tahmini yazar.
+- Tam çalıştırma önce üç küçük RR-LSTM'i eğitir (plan 14.5, madde 6), sonra bütün modellerin tahminlerini üretir (`data\preds\faz5\`), en sonda puanlama ve raporu yazar (`docs\faz_5_rapor.md`, `results\faz5\ozet.json`).
+- Kesilirse `python src\faz5_run.py && python src\faz5_analiz.py` komutunu yeniden çalıştırın; biten gruplar atlanır.
+- Ekran kartı belleği bekçisi, `izleme.csv` ve `DUR.txt` ile durdurma etkindir.
+
+### Adım 2. Claude'a haber verin
+
+Bitince sohbete **"Faz 5 bitti"** yazın.
+
+---
+
 ## Sonraki fazlar
 
 | Faz | İş | Nerede çalışır |
 |---|---|---|
-| 5 | İç test, dış doğrulama, istatistik, verimlilik ölçümleri | İş istasyonu, GPU |
 | 6 | Makale taslağı ve tekrarlanabilirlik paketi | Claude + iş istasyonu |
 
 ## Uzun işler için

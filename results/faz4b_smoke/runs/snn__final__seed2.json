@@ -1,0 +1,47 @@
+{
+  "family": "snn",
+  "kind": "snn",
+  "input": "rr",
+  "n_params": 99585,
+  "steps": 30,
+  "seed": 20276960,
+  "val_part": null,
+  "checkpoints": {},
+  "loss_log": [
+    [
+      24,
+      0.5505,
+      28.08
+    ]
+  ],
+  "batch": 128,
+  "group_size": 3,
+  "train_loss_last": 0.4861546407143275,
+  "peak_mem_mb": 331,
+  "not_learned": false,
+  "train_seconds": 3.5,
+  "it_per_s": 6.89,
+  "stopped_at": 24,
+  "total_seconds": 3.5,
+  "cfg": {
+    "input": "rr",
+    "batch": 128,
+    "seq_beats": 128,
+    "lr": 0.002,
+    "wd": 0.01,
+    "pat_balance": true,
+    "infer_batch": 64,
+    "rate_reg": 0.1,
+    "model": {
+      "hidden": 128,
+      "layers": 2,
+      "beta": 0.9,
+      "v_th": 1.0,
+      "bidir": true,
+      "rec": true,
+      "drop": 0.1,
+      "sim_steps": 1
+    }
+  },
+  "run_id": "snn__final__seed2"
+}

@@ -30,6 +30,12 @@
    "note": "Faz 4B on kaydi (bolum 14.4)",
    "sha256_plan": "22e3861cb4014ce98d0ce18a756c895338a8cb328053b7a57c94b25900d895f3",
    "body_verified": true
+  },
+  {
+   "at": "2026-12-02T02:21:33+03:00",
+   "note": "Faz 5 on kaydi (bolum 14.5)",
+   "sha256_plan": "411e0db7591f224335c72a0b5ef04b1c7498c6c39ff9dfbd928f2b7700986a06",
+   "body_verified": true
   }
  ]
 }
