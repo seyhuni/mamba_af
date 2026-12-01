@@ -18,6 +18,12 @@
    "note": "Faz 4A ikinci calistirma (bolum 14.2)",
    "sha256_plan": "7282ccb22819bd1d55e1bd54e6fc82c7d174556d113e3821bb8b08e44378f556",
    "body_verified": true
+  },
+  {
+   "at": "2026-12-01T12:09:17+03:00",
+   "note": "Faz 4A bellek degisiklikleri (bolum 14.3)",
+   "sha256_plan": "8e4884de1773e30ee24bea66acdb42b0296b73458cb9dcba0cef6c1764d02ccd",
+   "body_verified": true
   }
  ]
 }

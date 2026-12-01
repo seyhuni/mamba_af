@@ -1,5 +1,5 @@
 {
- "_not": "Faz 4A ikinci calistirma (plan 14.2). Izgara ve ablasyon listesi ilk calistirmayla (configs/faz4.json) aynidir; tek fark iki asamali egitimdir (warm_s, warm_frac).",
+ "_not": "Faz 4A ikinci calistirma (plan 14.2). Izgara ve ablasyon listesi ilk calistirmayla (configs/faz4.json) aynidir; tek fark iki asamali egitimdir (warm_s, warm_frac). 01.12.2026: cift yonlu ablasyonun cikarimi 30 dakikalik, yari yariya ortusen pencerelere cevrildi (kaydin tamami tek gecişte islenince en uzun kayitlarda ekran karti bellegi tasiyordu).",
  "eval_fracs": [
   0.6,
   0.8,
@@ -139,6 +139,7 @@
    "name": "mamba_bidir",
    "over": {
     "delay_s": 0,
+    "infer_window_s": 1800,
     "model": {
      "bidir": true
     }

@@ -552,6 +552,98 @@ def start_console_log(path):
     return fh
 
 
+def start_monitor(path: Path, every: int = 15, guard: bool = True, stop_file: Path | None = None):
+    """Background log of GPU temperature, fan, power, memory and of free system memory, flushed to disk at every
+    line, so that the last minutes before an unexpected shutdown can be read afterwards.
+
+    guard: the same thread is a watchdog. When the GPU memory in use stays at 95.5 % of the card or more for two
+    samples in a row (the state that preceded every freeze of this workstation: the driver spills into system
+    memory), or when the file stop_file appears (default: DUR.txt in the project folder; it can be written from
+    outside, for example by Claude), the process is ended at once with exit code 1, which the supervisor does not
+    restart. Finished runs and the last progress file stay on disk."""
+    import os
+    import subprocess
+    import threading
+    stop_file = stop_file or (ROOT / "DUR.txt")
+    if stop_file.exists():                               # a left-over request must not block a deliberate start
+        try:
+            stop_file.rename(stop_file.with_name(f"DUR_eski_{time.strftime('%Y%m%d_%H%M%S')}.txt"))
+        except OSError:
+            pass
+
+    def smi(fields: str) -> str:
+        return subprocess.run(["nvidia-smi", f"--query-gpu={fields}", "--format=csv,noheader,nounits"],
+                              capture_output=True, text=True, timeout=10).stdout.strip().splitlines()[0].replace(" ", "")
+
+    def ram() -> str:
+        try:
+            import ctypes
+
+            class MS(ctypes.Structure):
+                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                            ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                            ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                            ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                            ("sullAvailExtendedVirtual", ctypes.c_ulonglong)]
+            m = MS()
+            m.dwLength = ctypes.sizeof(MS)
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+            g = 2.0**30
+            return f"{m.ullAvailPhys / g:.1f},{m.ullTotalPhys / g:.1f},{m.ullAvailPageFile / g:.1f},{m.ullTotalPageFile / g:.1f}"
+        except Exception:
+            return ",,,"
+
+    def stop(reason: str):
+        msg = f"\n!!! {time.strftime('%Y-%m-%d %H:%M:%S')}  KORUMA: {reason} Süreç durduruldu; biten koşular ve son ara kayıt duruyor."
+        try:
+            print(msg, flush=True)
+            with open(path.parent / "DURDURULDU.txt", "a", encoding="utf-8") as fh:
+                fh.write(msg.strip() + "\n")
+        except Exception:
+            pass
+        os._exit(1)
+
+    def loop():
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            new = not path.exists()
+            try:
+                total = float(smi("memory.total"))
+            except Exception:
+                total = 0.0
+            hot = 0
+            with open(path, "a", encoding="utf-8") as fh:
+                if new:
+                    fh.write("zaman,gpu_sicaklik_C,fan_yuzde,guc_W,gpu_bellek_MB,gpu_kullanim_yuzde,ram_bos_GB,ram_toplam_GB,"
+                             "sanal_bos_GB,sanal_toplam_GB\n")
+                while True:
+                    try:
+                        g = smi("temperature.gpu,fan.speed,power.draw,memory.used,utilization.gpu")
+                    except Exception:
+                        g = ",,,,"
+                    fh.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')},{g},{ram()}\n")
+                    fh.flush()
+                    try:
+                        os.fsync(fh.fileno())
+                    except OSError:
+                        pass
+                    if guard:
+                        try:
+                            used = float(g.split(",")[3])
+                            hot = hot + 1 if total > 0 and used >= 0.955 * total else 0
+                        except (ValueError, IndexError):
+                            hot = 0
+                        if hot >= 2:
+                            stop(f"ekran kartı belleği iki ölçümdür sınırda ({used:.0f} / {total:.0f} MB).")
+                        if stop_file.exists():
+                            stop(f"durdurma dosyası bulundu ({stop_file.name}).")
+                    time.sleep(every)
+        except Exception:                                        # monitoring must never disturb the run
+            return
+
+    threading.Thread(target=loop, daemon=True).start()
+
+
 def n_finished_runs() -> int:
     return sum(len(list((RESULTS / tag / "runs").glob("*.json"))) for tag in ("faz3", "faz3_smoke"))
 

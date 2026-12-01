@@ -367,6 +367,7 @@ def main() -> int:
     env = {"torch": torch.__version__, "device": device, "gpu": torch.cuda.get_device_name(0) if device == "cuda" else "CPU"}
     store = f3.Store(args.smoke, TAG)
     f3.start_console_log(store.out / "konsol.log")
+    f3.start_monitor(store.out / "izleme.csv")
     if args.smoke:
         args.steps_scale = min(args.steps_scale, conf.get("smoke_steps_scale", 0.01))
     if args.test_crop_s:

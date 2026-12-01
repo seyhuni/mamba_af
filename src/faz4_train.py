@@ -50,6 +50,15 @@ def batch_size(cfg: dict) -> int:
     return max(1, int(round(float(cfg["signal_s"]) / float(cfg["crop_s"]))))
 
 
+def scan_bytes(cfg: dict, b: int) -> float:
+    """Rough size of the tensors the state-space scans keep for the gradient, for b crops of cfg["crop_s"] seconds."""
+    m = cfg.get("model", {})
+    steps = float(cfg["crop_s"]) * OUT_HZ / int(m.get("down", 4))
+    layers = 1 if steps >= 8000 else int(m.get("layers", 4))         # gradient checkpointing keeps one block
+    return (b * steps * int(m.get("expand", 2)) * int(m.get("width", 64)) * int(m.get("d_state", 8)) * 4.0 * 6
+            * layers * (2 if m.get("bidir") else 1))
+
+
 def make_batch(data: DevData, pool, cfg: dict, gen, B: int):
     L = int(cfg["crop_s"] * FS)
     x, y = data.sample_crops(pool, B, L, gen, float(cfg.get("boundary_frac", 0.5)), bool(cfg.get("pat_balance", False)),
@@ -163,6 +172,10 @@ def infer_window(model: MambaNet, data: DevData, rec_ids, cfg: dict, win_s: floa
 
 def infer(model, data, rec_ids, cfg) -> dict[str, np.ndarray]:
     win = cfg.get("infer_window_s")
+    if not win and model.bidir:
+        # A bidirectional model cannot carry a state; a whole recording in one pass needs memory in proportion to
+        # its length (a 6.9-hour recording overflowed the GPU on 30.11.2026). Use windows of the training length.
+        win = cfg["crop_s"]
     return infer_window(model, data, rec_ids, cfg, float(win)) if win else infer_full(model, data, rec_ids, cfg)
 
 
@@ -245,12 +258,44 @@ def train_run(family: str, cfg: dict, data: DevData, train_parts, val_part, seed
                     "loss_log": res["loss_log"], "t_train": t_train, "run_loss": run_loss, "n_loss": n_loss, "resumed": resumed}, tmp)
         tmp.replace(progress)
 
+    mem_budget = mem_avail = None
     if dev.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
+        try:
+            free, _ = torch.cuda.mem_get_info()
+            mem_avail = free + torch.cuda.memory_reserved()      # dedicated memory this process can use
+            mem_budget = 0.75 * mem_avail                        # peak of allocated tensors tolerated after a step
+        except Exception:
+            mem_budget = mem_avail = None
+    base_alloc = torch.cuda.memory_allocated() if dev.type == "cuda" else 0
+
+    def fit(cur, acc):
+        """Split the batch BEFORE a step when the predicted peak does not fit: on Windows an overflow is not an
+        error, it spills into system memory, slows the step hundreds of times and can take the machine down."""
+        if mem_budget is None:
+            return acc
+        b = batch_size(cur)
+        a0 = acc
+        # 0.55: the allocator reserves clearly more than the tensors need (the bidirectional model, predicted at
+        # 11.3 GB with 9.9 GB of tensors measured, did not fit into 13.9 GB of free memory on 30.11.2026)
+        limit = 0.55 * mem_avail
+        while b // (acc * 2) >= 1 and base_alloc + 1.5 * scan_bytes(cur, max(1, b // acc)) + 0.5 * 1024**3 > limit:
+            acc *= 2
+        if acc != a0:
+            log(f"      bellek öngörüsü sınırı aşıyor ({limit / 1024**3:.1f} GB); yığın baştan {acc} parçaya bölündü "
+                f"({max(1, b // acc)} x {acc}; etkin yığın aynı)")
+        return acc
+
     t0 = time.time()
     t_saved = time.time()
     step = step0
+    accum = fit(cfg_warm if step < warm_steps else cfg, accum)
     while step < last:
+        if step == warm_steps and warm_steps:
+            accum = fit(cfg, accum)
+            if dev.type == "cuda":                               # drop the cached blocks of the short-crop stage
+                x = rr = y = logits = loss = None
+                torch.cuda.empty_cache()
         ts = time.time()
         model.train()
         try:
@@ -280,6 +325,23 @@ def train_run(family: str, cfg: dict, data: DevData, train_parts, val_part, seed
         opt.step()
         sched.step()
         step += 1
+        # On Windows the driver does not raise an out-of-memory error: it moves the overflow to system memory and
+        # the step becomes hundreds of times slower. Split the batch as soon as the peak exceeds the budget.
+        if mem_avail is not None and torch.cuda.memory_reserved() > 0.85 * mem_avail:
+            x = rr = y = logits = loss = None
+            torch.cuda.empty_cache()                             # give cached blocks back before the next step
+        if mem_avail is not None and Bc // (accum * 2) < 1 and torch.cuda.max_memory_allocated() > 0.92 * mem_avail:
+            # cannot be split further: stop this run instead of letting the driver spill into system memory
+            raise RuntimeError(f"{family}: GPU belleği bütçesi aşıldı ve yığın daha fazla bölünemiyor "
+                               f"(tepe {torch.cuda.max_memory_allocated() / 1024**3:.1f} GB, bütçe {mem_budget / 1024**3:.1f} GB)")
+        if mem_budget is not None and Bc // (accum * 2) >= 1 and torch.cuda.max_memory_allocated() > mem_budget:
+            peak = torch.cuda.max_memory_allocated() / 1024**3
+            accum *= 2
+            x = rr = y = logits = loss = None
+            torch.cuda.empty_cache()
+            torch.cuda.reset_peak_memory_stats()
+            log(f"      GPU belleği sınırda (tepe {peak:.1f} GB, bütçe {mem_budget / 1024**3:.1f} GB); "
+                f"yığın {accum} parçaya bölünüyor (etkin yığın aynı)")
         run_loss += loss_val
         n_loss += 1
         if dev.type == "cuda" and step % 20 == 0:
@@ -297,7 +359,13 @@ def train_run(family: str, cfg: dict, data: DevData, train_parts, val_part, seed
             raise RuntimeError(f"{family}: loss is not finite at step {step}")
         if step in eval_at:
             te = time.time()
+            if dev.type == "cuda":                               # give the training cache back before inference
+                x = rr = y = logits = loss = None
+                opt.zero_grad(set_to_none=True)
+                torch.cuda.empty_cache()
             probs = infer(model, data, val_ids, cfg)
+            if dev.type == "cuda":
+                torch.cuda.empty_cache()
             ev = evaluate(data, probs)
             mean_u = ev["U"].mean(0)
             j = int(mean_u.argmax())

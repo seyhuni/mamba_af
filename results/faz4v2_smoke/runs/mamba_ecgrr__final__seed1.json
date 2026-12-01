@@ -1,0 +1,108 @@
+{
+  "family": "mamba_ecgrr",
+  "kind": "mamba",
+  "n_params": 846913,
+  "steps": 12,
+  "seed": 20269041,
+  "val_part": null,
+  "checkpoints": {},
+  "loss_log": [
+    [
+      1,
+      0.7018,
+      5.55
+    ],
+    [
+      2,
+      0.6683,
+      5.24
+    ],
+    [
+      3,
+      0.6622,
+      5.63
+    ],
+    [
+      4,
+      0.6725,
+      5.34
+    ],
+    [
+      5,
+      0.6224,
+      5.78
+    ],
+    [
+      6,
+      0.6311,
+      5.22
+    ],
+    [
+      7,
+      0.7227,
+      5.94
+    ],
+    [
+      8,
+      0.7309,
+      6.03
+    ],
+    [
+      9,
+      0.8084,
+      6.34
+    ],
+    [
+      10,
+      0.7327,
+      5.72
+    ],
+    [
+      11,
+      0.5904,
+      5.75
+    ],
+    [
+      12,
+      0.6671,
+      5.88
+    ]
+  ],
+  "warm_steps": 6,
+  "peak_mem_mb": 5280,
+  "train_seconds": 2.1,
+  "it_per_s": 5.68,
+  "stopped_at": 12,
+  "accum": 1,
+  "batch": 4,
+  "resumed": 0,
+  "train_loss_last": null,
+  "not_learned": false,
+  "total_seconds": 2.1,
+  "cfg": {
+    "crop_s": 1800,
+    "signal_s": 7200,
+    "lr": 0.001,
+    "wd": 0.05,
+    "delay_s": 5,
+    "pat_balance": true,
+    "boundary_frac": 0.25,
+    "aug": 2.0,
+    "label_smooth": 0.0,
+    "infer_batch": 8,
+    "model": {
+      "width": 128,
+      "layers": 4,
+      "d_state": 8,
+      "expand": 2,
+      "drop": 0.1,
+      "down": 4,
+      "n_res": 1,
+      "inputs": "ecg+rr",
+      "bidir": false
+    },
+    "warm_s": 30,
+    "warm_frac": 0.5
+  },
+  "run_id": "mamba_ecgrr__final__seed1"
+}

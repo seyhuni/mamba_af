@@ -1,0 +1,876 @@
+====================================================================================================
+ZAMAN VE SİSTEM
+====================================================================================================
+2026-11-30T18:14:41+03:00
+Windows-10-10.0.26200-SP0
+Python 3.11.17
+
+====================================================================================================
+SİSTEM OLAY GÜNLÜĞÜ, SON 12 GÜN (kapanma, çökme, güç, donanım hatası, düşük bellek, ekran kartı sürücüsü)
+41 = beklenmedik yeniden başlama (props: ilk değer hata kodu, 0 ise güç kesilmesi/donma); 6008 = beklenmedik kapanma; 1074 = istenmiş kapanma; 1001 = mavi ekran kaydı; 2004 = düşük sanal bellek; 4101/153/14 = ekran kartı sürücüsü; 17-20, 46, 47 = donanım hatası (WHEA); 42/107 = uyku/uyanma; 12/13 = açılış/kapanış
+====================================================================================================
+2026-11-19 12:10:10 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.367.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-19 17:59:45 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->20.101.57.9:123).
+2026-11-19 20:57:53 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.373.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-19 22:32:49 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->20.101.57.9:123).
+2026-11-20 09:37:53 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.380.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-20 10:58:26 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NKNC0LD5NN6-Microsoft.Xbox.TCUI
+2026-11-20 10:58:34 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRFJBMP-MICROSOFT.WINDOWSSTORE
+2026-11-20 10:58:41 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRD1HKW-Microsoft.XboxIdentityProvider
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:00:53 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-20 12:10:08 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.382.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-20 17:12:58 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-20 17:14:12 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy14\WINDOWS\System32\config\SYSTEM kovanı için (TM: {b495f3b9-e2bd-11f1-9b04-ccf0f85c1a8f}, RM: {b495f3b8-e2bd-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-20 17:14:12 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy14\WINDOWS\System32\config\DRIVERS kovanı için (TM: {b495f3bc-e2bd-11f1-9b04-ccf0f85c1a8f}, RM: {b495f3bb-e2bd-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-20 17:14:12 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy14\WINDOWS\System32\config\SOFTWARE kovanı için (TM: {b495f3bf-e2bd-11f1-9b04-ccf0f85c1a8f}, RM: {b495f3be-e2bd-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-20 17:14:20 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy13\WINDOWS\System32\config\SYSTEM kovanı için (TM: {b495f3e2-e2bd-11f1-9b04-ccf0f85c1a8f}, RM: {b495f3e1-e2bd-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-20 17:14:20 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy13\WINDOWS\System32\config\DRIVERS kovanı için (TM: {b495f3e5-e2bd-11f1-9b04-ccf0f85c1a8f}, RM: {b495f3e4-e2bd-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-20 17:14:21 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy13\WINDOWS\System32\config\SOFTWARE kovanı için (TM: {b495f3e8-e2bd-11f1-9b04-ccf0f85c1a8f}, RM: {b495f3e7-e2bd-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-20 17:14:26 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy12\WINDOWS\System32\config\SYSTEM kovanı için (TM: {b495f40b-e2bd-11f1-9b04-ccf0f85c1a8f}, RM: {b495f40a-e2bd-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-20 17:14:27 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy12\WINDOWS\System32\config\DRIVERS kovanı için (TM: {b495f40e-e2bd-11f1-9b04-ccf0f85c1a8f}, RM: {b495f40d-e2bd-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-20 17:14:27 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy12\WINDOWS\System32\config\SOFTWARE kovanı için (TM: {b495f411-e2bd-11f1-9b04-ccf0f85c1a8f}, RM: {b495f410-e2bd-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-20 21:46:02 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->20.101.57.9:123).
+2026-11-20 21:58:02 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.389.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-21 10:58:14 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.397.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-21 11:58:08 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRD1HKW-Microsoft.XboxIdentityProvider
+2026-11-21 11:58:08 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NKNC0LD5NN6-Microsoft.Xbox.TCUI
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:00:54 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-21 12:10:01 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.398.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-21 17:15:23 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->20.101.57.9:123).
+2026-11-21 21:48:27 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->20.101.57.9:123).
+2026-11-21 23:09:27 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.404.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-22 11:26:17 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.412.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:00:55 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-22 12:15:01 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRD1HKW-Microsoft.XboxIdentityProvider
+2026-11-22 12:15:02 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NKNC0LD5NN6-Microsoft.Xbox.TCUI
+2026-11-22 17:59:55 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-22 22:32:59 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-22 23:31:29 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.421.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:00:56 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-23 12:10:35 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.428.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-23 12:24:26 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRD1HKW-Microsoft.XboxIdentityProvider
+2026-11-23 12:24:27 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NKNC0LD5NN6-Microsoft.Xbox.TCUI
+2026-11-23 12:24:46 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.429.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-23 17:19:45 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->20.101.57.9:123).
+2026-11-23 17:19:57 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy16\WINDOWS\System32\config\SYSTEM kovanı için (TM: {f387511f-e6d2-11f1-9b04-ccf0f85c1a8f}, RM: {f387511e-e6d2-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-23 17:19:57 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy16\WINDOWS\System32\config\DRIVERS kovanı için (TM: {f3875122-e6d2-11f1-9b04-ccf0f85c1a8f}, RM: {f3875121-e6d2-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-23 17:19:58 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy16\WINDOWS\System32\config\SOFTWARE kovanı için (TM: {f3875125-e6d2-11f1-9b04-ccf0f85c1a8f}, RM: {f3875124-e6d2-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-23 17:20:08 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy15\WINDOWS\System32\config\SYSTEM kovanı için (TM: {f3875148-e6d2-11f1-9b04-ccf0f85c1a8f}, RM: {f3875147-e6d2-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-23 17:20:08 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy15\WINDOWS\System32\config\DRIVERS kovanı için (TM: {f387514b-e6d2-11f1-9b04-ccf0f85c1a8f}, RM: {f387514a-e6d2-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-23 17:20:10 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy15\WINDOWS\System32\config\SOFTWARE kovanı için (TM: {f387514e-e6d2-11f1-9b04-ccf0f85c1a8f}, RM: {f387514d-e6d2-11f1-9b04-ccf0f85c1a8f}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-23 21:52:49 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-24 00:40:25 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.439.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:00:58 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-24 12:10:07 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.447.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-24 12:27:18 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRD1HKW-Microsoft.XboxIdentityProvider
+2026-11-24 12:27:18 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NKNC0LD5NN6-Microsoft.Xbox.TCUI
+2026-11-24 17:59:59 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-24 22:33:03 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->20.101.57.9:123).
+2026-11-25 01:53:06 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.453.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-25 06:01:48 |    12 | Microsoft-Windows-Kernel-General | İşletim sistemi ‎2026‎-‎11‎-‎25T03:01:47.500000000Z sistem saatinde başlatıldı.
+2026-11-25 06:01:48 |   153 | Microsoft-Windows-Kernel-Boot | Sanallaştırma tabanlı güvenlik (ilkeler: VBS Enabled,VSM Required,Hvci,Boot Chain Signer Soft Enforced): enabled due to VBS registry configuration.
+2026-11-25 06:01:48 |    18 | Microsoft-Windows-Kernel-Boot | Bu sistemde 0x1 önyükleme seçeneği var.
+2026-11-25 06:01:48 |    20 | Microsoft-Windows-Kernel-Boot | Son kapatma işleminin başarı durumu false biçimindeydi. Son önyükleme işleminin başarı durumu true biçimindeydi.
+2026-11-25 06:01:48 |   129 | Microsoft-Windows-Hyper-V-Hypervisor | Hiper yönetici G/Ç yeniden eşlemeyi başlatmış. Donanım mevcut: true Donanım etkin: true İlkesi: 0x0 Etkin özellikler: 0x63 İç bilgiler: 0x0 Sorunlar: 0x0 Ek bilgi: 0x0
+2026-11-25 06:01:48 |    20 | Microsoft-Windows-Kernel-General | Artık saniye yapılandırması güncelleştirildi. Neden: Leap second data initialized from registry during boot Etkinleştirilen artık saniye: true Yeni artık saniye sayısı: 0 Eski artık saniye sayısı: 0
+2026-11-25 06:01:50 |   161 | volmgr | Döküm dosyası oluşturma, döküm oluşturma sırasındaki hata nedeniyle başarısız oldu. BugCheckProgress: 0x00000053
+2026-11-25 06:01:50 |   125 | Microsoft-Windows-Kernel-Power | ACPI ısı dilimi \_TZ.TZ00 numaralandırıldı. _PSV = 0K _TC1 = 0 _TC2 = 0 _TSP = 0ms _AC0 = 358K _AC1 = 328K _AC2 = 323K _AC3 = 318K _AC4 = 313K _AC5 = 0K _AC6 = 0K _AC7 = 0K _AC8 = 0K _AC9 = 0K _CRT = 383K _HOT = 0K en az kısıtlama = 0 _CR3 = 0K
+2026-11-25 06:01:50 |    41 | Microsoft-Windows-Kernel-Power | Sistem düzgün kapatılmadan yeniden başlatılmış. Bu hatanın nedeni sistemin yanıt vermeyi durdurması, kilitlenmesi veya beklenmeyen bir şekilde güç kaybına uğramış olması olabilir. | props=131073,40,1,700000001,4236247040,0,0,0,0,False,0,0,False,0,0,False,False,0,0,3,0
+2026-11-25 06:01:55 |    17 | Microsoft-Windows-Subsys-SMSS | Platform ikilisi başarılı bir şekilde yürütüldü.
+2026-11-25 06:01:57 |    19 | Microsoft-Windows-Wininit | Sanallaştırma Tabanlı Güvenlik yeni zamanlayıcı oluşturma durumu HRESULT: İşlem başarıyla tamamlandı. Gereken yeni mandal zamanlayıcısı: false Sistem güncelleştirmesinin tamamlanmasını bekleyen yeni mandal zamanlayıcısı: false Önceki mandal zamanlayıcısı mevcu
+2026-11-25 06:01:57 |    14 | Microsoft-Windows-Wininit | Credential Guard yapılandırması: Kayıt Defteri Yapılandırması: 0x0 Sınama Yapılandırması: 0 Otomatik Etkinleştirme: 0
+2026-11-25 06:01:57 |    18 | Microsoft-Windows-Wininit | VBS Anahtar Yalıtımı başlatıldı ve VSM ile yalıtılmış anahtarları koruyacak.
+2026-11-25 06:01:57 |    12 | Microsoft-Windows-Wininit | LSASS.exe korunan bir işlem olarak başlatıldı, düzey: 4.
+2026-11-25 06:01:58 |  1001 | Microsoft-Windows-WER-SystemErrorReporting | Bu bilgisayar bir hata denetiminde yeniden başlatıldı. Yapılan hata denetimi: 0x00020001 (0x0000000000000028, 0x0000000000000001, 0x0000000029b92701, 0x00000000fc800000). Döküm şuraya kaydedildi: C:\WINDOWS\Minidump\112526-11125-01.dmp. Rapor Kimliği: d0246465
+2026-11-25 06:01:58 |  6008 | EventLog | 05:59:56, ‎25.‎11.‎2026 tarihinde gerçekleşen önceki sistem kapanışı beklenmiyordu.
+2026-11-25 06:01:58 |  6005 | EventLog | Olay günlüğü hizmeti başlatıldı.
+2026-11-25 06:01:58 |    12 | Microsoft-Windows-UserModePowerService | C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_uf.exe işlemi (işlem kimliği:4916) {381b4222-f694-41f0-9685-ff5bb260df2e} olan ilke düzenini {381b4222-f694-41f0-9685-ff5bb260df2e} olarak sıfırladı
+2026-11-25 06:01:58 |    12 | Microsoft-Windows-UserModePowerService | C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_uf.exe işlemi (işlem kimliği:4916) {381b4222-f694-41f0-9685-ff5bb260df2e} olan ilke düzenini {381b4222-f694-41f0-9685-ff5bb260df2e} olarak sıfırladı
+2026-11-25 06:01:59 |    18 | TPM | Bu olay, Güvenilir Platform Modülü (TPM) hazırlığını/çalıştırılacak durum denetimini tetikler.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-25 06:12:13 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.458.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-25 13:21:05 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NKNC0LD5NN6-Microsoft.Xbox.TCUI
+2026-11-25 13:21:13 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRD1HKW-Microsoft.XboxIdentityProvider
+2026-11-25 13:21:22 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NMPJ99VJBWV-Microsoft.YourPhone
+2026-11-25 14:20:38 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.463.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-25 18:01:59 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-25 22:35:03 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->20.101.57.9:123).
+2026-11-26 03:21:04 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.470.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86399 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:03:04 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86400 saniyedir bu azaltılmış performans durumunda.
+2026-11-26 06:12:43 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.471.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-26 14:02:47 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NKNC0LD5NN6-Microsoft.Xbox.TCUI
+2026-11-26 14:02:49 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NFTCH6J7FHV-Microsoft.PowerAutomateDesktop
+2026-11-26 14:02:49 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRD1HKW-Microsoft.XboxIdentityProvider
+2026-11-26 16:15:00 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.478.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-26 17:46:03 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-26 17:48:05 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy7\WINDOWS\System32\config\SYSTEM kovanı için (TM: {8e5c376a-e87c-11f1-9b05-f6ebbc86d5fe}, RM: {8e5c3769-e87c-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-26 17:48:05 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy7\WINDOWS\System32\config\DRIVERS kovanı için (TM: {8e5c376d-e87c-11f1-9b05-f6ebbc86d5fe}, RM: {8e5c376c-e87c-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-26 17:48:06 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy7\WINDOWS\System32\config\SOFTWARE kovanı için (TM: {8e5c3770-e87c-11f1-9b05-f6ebbc86d5fe}, RM: {8e5c376f-e87c-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-26 17:48:13 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy8\WINDOWS\System32\config\SYSTEM kovanı için (TM: {8e5c3793-e87c-11f1-9b05-f6ebbc86d5fe}, RM: {8e5c3792-e87c-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-26 17:48:13 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy8\WINDOWS\System32\config\DRIVERS kovanı için (TM: {8e5c3796-e87c-11f1-9b05-f6ebbc86d5fe}, RM: {8e5c3795-e87c-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-26 17:48:13 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy8\WINDOWS\System32\config\SOFTWARE kovanı için (TM: {8e5c3799-e87c-11f1-9b05-f6ebbc86d5fe}, RM: {8e5c3798-e87c-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-26 17:48:19 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy6\WINDOWS\System32\config\SYSTEM kovanı için (TM: {8e5c37bc-e87c-11f1-9b05-f6ebbc86d5fe}, RM: {8e5c37bb-e87c-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-26 17:48:19 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy6\WINDOWS\System32\config\DRIVERS kovanı için (TM: {8e5c37bf-e87c-11f1-9b05-f6ebbc86d5fe}, RM: {8e5c37be-e87c-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-26 17:48:19 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy6\WINDOWS\System32\config\SOFTWARE kovanı için (TM: {8e5c37c2-e87c-11f1-9b05-f6ebbc86d5fe}, RM: {8e5c37c1-e87c-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-26 22:19:07 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->20.101.57.9:123).
+2026-11-27 04:45:24 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.486.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:03:06 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-27 06:12:14 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.488.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-27 14:45:34 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRD1HKW-Microsoft.XboxIdentityProvider
+2026-11-27 14:45:35 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NKNC0LD5NN6-Microsoft.Xbox.TCUI
+2026-11-27 17:45:23 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.495.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-27 18:02:04 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-27 22:35:08 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-28 06:02:28 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.503.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:03:07 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-28 06:12:14 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.504.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-28 15:45:44 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NKNC0LD5NN6-Microsoft.Xbox.TCUI
+2026-11-28 15:45:45 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9N4D0MSMP0PT-Microsoft.VP9VideoExtensions
+2026-11-28 15:45:45 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRD1HKW-Microsoft.XboxIdentityProvider
+2026-11-28 15:45:49 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9PMMSR1CGPWG-Microsoft.HEIFImageExtension
+2026-11-28 18:02:05 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-28 18:30:57 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.510.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-28 22:35:09 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->20.101.57.9:123).
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:03:09 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 86401 saniyedir bu azaltılmış performans durumunda.
+2026-11-29 06:12:18 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.518.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-29 16:45:34 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRD1HKW-Microsoft.XboxIdentityProvider
+2026-11-29 16:45:35 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NKNC0LD5NN6-Microsoft.Xbox.TCUI
+2026-11-29 16:45:36 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9PLFNLNT3G5G-AppUp.IntelGraphicsExperience
+2026-11-29 18:02:07 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy10\WINDOWS\System32\config\SYSTEM kovanı için (TM: {9a1a56c0-ea32-11f1-9b05-f6ebbc86d5fe}, RM: {9a1a56bf-ea32-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-29 18:02:07 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy10\WINDOWS\System32\config\DRIVERS kovanı için (TM: {9a1a56c3-ea32-11f1-9b05-f6ebbc86d5fe}, RM: {9a1a56c2-ea32-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-29 18:02:07 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy10\WINDOWS\System32\config\SOFTWARE kovanı için (TM: {9a1a56c6-ea32-11f1-9b05-f6ebbc86d5fe}, RM: {9a1a56c5-ea32-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-29 18:02:14 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy9\WINDOWS\System32\config\SYSTEM kovanı için (TM: {9a1a56eb-ea32-11f1-9b05-f6ebbc86d5fe}, RM: {9a1a56ea-ea32-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-29 18:02:14 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy9\WINDOWS\System32\config\DRIVERS kovanı için (TM: {9a1a56ee-ea32-11f1-9b05-f6ebbc86d5fe}, RM: {9a1a56ed-ea32-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-29 18:02:15 |    11 | Microsoft-Windows-Kernel-General | \??\GLOBALROOT\Device\HarddiskVolumeShadowCopy9\WINDOWS\System32\config\SOFTWARE kovanı için (TM: {9a1a56f1-ea32-11f1-9b05-f6ebbc86d5fe}, RM: {9a1a56f0-ea32-11f1-9b05-f6ebbc86d5fe}) TxR başlatma aşaması 0xC00000A2 sonucuyla bitti (İç kod=7).
+2026-11-29 18:02:21 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-29 19:00:54 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.527.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-29 22:35:25 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-30 10:13:56 |    12 | Microsoft-Windows-Kernel-General | İşletim sistemi ‎2026‎-‎11‎-‎30T07:13:55.500000000Z sistem saatinde başlatıldı.
+2026-11-30 10:13:56 |   153 | Microsoft-Windows-Kernel-Boot | Sanallaştırma tabanlı güvenlik (ilkeler: VBS Enabled,VSM Required,Hvci,Boot Chain Signer Soft Enforced): enabled due to VBS registry configuration.
+2026-11-30 10:13:56 |    18 | Microsoft-Windows-Kernel-Boot | Bu sistemde 0x1 önyükleme seçeneği var.
+2026-11-30 10:13:56 |    20 | Microsoft-Windows-Kernel-Boot | Son kapatma işleminin başarı durumu false biçimindeydi. Son önyükleme işleminin başarı durumu true biçimindeydi.
+2026-11-30 10:13:56 |   129 | Microsoft-Windows-Hyper-V-Hypervisor | Hiper yönetici G/Ç yeniden eşlemeyi başlatmış. Donanım mevcut: true Donanım etkin: true İlkesi: 0x0 Etkin özellikler: 0x63 İç bilgiler: 0x0 Sorunlar: 0x0 Ek bilgi: 0x0
+2026-11-30 10:13:56 |    20 | Microsoft-Windows-Kernel-General | Artık saniye yapılandırması güncelleştirildi. Neden: Leap second data initialized from registry during boot Etkinleştirilen artık saniye: true Yeni artık saniye sayısı: 0 Eski artık saniye sayısı: 0
+2026-11-30 10:13:58 |   125 | Microsoft-Windows-Kernel-Power | ACPI ısı dilimi \_TZ.TZ00 numaralandırıldı. _PSV = 0K _TC1 = 0 _TC2 = 0 _TSP = 0ms _AC0 = 358K _AC1 = 328K _AC2 = 323K _AC3 = 318K _AC4 = 313K _AC5 = 0K _AC6 = 0K _AC7 = 0K _AC8 = 0K _AC9 = 0K _CRT = 383K _HOT = 0K en az kısıtlama = 0 _CR3 = 0K
+2026-11-30 10:13:58 |    41 | Microsoft-Windows-Kernel-Power | Sistem düzgün kapatılmadan yeniden başlatılmış. Bu hatanın nedeni sistemin yanıt vermeyi durdurması, kilitlenmesi veya beklenmeyen bir şekilde güç kaybına uğramış olması olabilir. | props=0,0,0,0,0,0,0,0,0,False,0,0,False,0,0,False,False,0,0,3,1
+2026-11-30 10:14:03 |    17 | Microsoft-Windows-Subsys-SMSS | Platform ikilisi başarılı bir şekilde yürütüldü.
+2026-11-30 10:14:05 |    19 | Microsoft-Windows-Wininit | Sanallaştırma Tabanlı Güvenlik yeni zamanlayıcı oluşturma durumu HRESULT: İşlem başarıyla tamamlandı. Gereken yeni mandal zamanlayıcısı: false Sistem güncelleştirmesinin tamamlanmasını bekleyen yeni mandal zamanlayıcısı: false Önceki mandal zamanlayıcısı mevcu
+2026-11-30 10:14:05 |    14 | Microsoft-Windows-Wininit | Credential Guard yapılandırması: Kayıt Defteri Yapılandırması: 0x0 Sınama Yapılandırması: 0 Otomatik Etkinleştirme: 0
+2026-11-30 10:14:05 |    18 | Microsoft-Windows-Wininit | VBS Anahtar Yalıtımı başlatıldı ve VSM ile yalıtılmış anahtarları koruyacak.
+2026-11-30 10:14:05 |    12 | Microsoft-Windows-Wininit | LSASS.exe korunan bir işlem olarak başlatıldı, düzey: 4.
+2026-11-30 10:14:06 |  6008 | EventLog | 04:42:05, ‎30.‎11.‎2026 tarihinde gerçekleşen önceki sistem kapanışı beklenmiyordu.
+2026-11-30 10:14:06 |  6005 | EventLog | Olay günlüğü hizmeti başlatıldı.
+2026-11-30 10:14:06 |    12 | Microsoft-Windows-UserModePowerService | C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_uf.exe işlemi (işlem kimliği:4832) {381b4222-f694-41f0-9685-ff5bb260df2e} olan ilke düzenini {381b4222-f694-41f0-9685-ff5bb260df2e} olarak sıfırladı
+2026-11-30 10:14:06 |    12 | Microsoft-Windows-UserModePowerService | C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_uf.exe işlemi (işlem kimliği:4832) {381b4222-f694-41f0-9685-ff5bb260df2e} olan ilke düzenini {381b4222-f694-41f0-9685-ff5bb260df2e} olarak sıfırladı
+2026-11-30 10:14:07 |    18 | TPM | Bu olay, Güvenilir Platform Modülü (TPM) hazırlığını/çalıştırılacak durum denetimini tetikler.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:15:12 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 10:24:25 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.537.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-30 13:20:01 |    12 | Microsoft-Windows-Kernel-General | İşletim sistemi ‎2026‎-‎11‎-‎30T10:20:00.500000000Z sistem saatinde başlatıldı.
+2026-11-30 13:20:01 |   153 | Microsoft-Windows-Kernel-Boot | Sanallaştırma tabanlı güvenlik (ilkeler: VBS Enabled,VSM Required,Hvci,Boot Chain Signer Soft Enforced): enabled due to VBS registry configuration.
+2026-11-30 13:20:01 |    18 | Microsoft-Windows-Kernel-Boot | Bu sistemde 0x1 önyükleme seçeneği var.
+2026-11-30 13:20:01 |    20 | Microsoft-Windows-Kernel-Boot | Son kapatma işleminin başarı durumu false biçimindeydi. Son önyükleme işleminin başarı durumu true biçimindeydi.
+2026-11-30 13:20:01 |   129 | Microsoft-Windows-Hyper-V-Hypervisor | Hiper yönetici G/Ç yeniden eşlemeyi başlatmış. Donanım mevcut: true Donanım etkin: true İlkesi: 0x0 Etkin özellikler: 0x63 İç bilgiler: 0x0 Sorunlar: 0x0 Ek bilgi: 0x0
+2026-11-30 13:20:01 |    20 | Microsoft-Windows-Kernel-General | Artık saniye yapılandırması güncelleştirildi. Neden: Leap second data initialized from registry during boot Etkinleştirilen artık saniye: true Yeni artık saniye sayısı: 0 Eski artık saniye sayısı: 0
+2026-11-30 13:20:03 |   161 | volmgr | Döküm dosyası oluşturma, döküm oluşturma sırasındaki hata nedeniyle başarısız oldu. BugCheckProgress: 0x00000053
+2026-11-30 13:20:03 |   125 | Microsoft-Windows-Kernel-Power | ACPI ısı dilimi \_TZ.TZ00 numaralandırıldı. _PSV = 0K _TC1 = 0 _TC2 = 0 _TSP = 0ms _AC0 = 358K _AC1 = 328K _AC2 = 323K _AC3 = 318K _AC4 = 313K _AC5 = 0K _AC6 = 0K _AC7 = 0K _AC8 = 0K _AC9 = 0K _CRT = 383K _HOT = 0K en az kısıtlama = 0 _CR3 = 0K
+2026-11-30 13:20:03 |    41 | Microsoft-Windows-Kernel-Power | Sistem düzgün kapatılmadan yeniden başlatılmış. Bu hatanın nedeni sistemin yanıt vermeyi durdurması, kilitlenmesi veya beklenmeyen bir şekilde güç kaybına uğramış olması olabilir. | props=131073,40,1,700000001,4236247040,0,0,0,0,False,0,0,False,0,0,False,False,0,0,3,0
+2026-11-30 13:20:09 |    17 | Microsoft-Windows-Subsys-SMSS | Platform ikilisi başarılı bir şekilde yürütüldü.
+2026-11-30 13:20:11 |    19 | Microsoft-Windows-Wininit | Sanallaştırma Tabanlı Güvenlik yeni zamanlayıcı oluşturma durumu HRESULT: İşlem başarıyla tamamlandı. Gereken yeni mandal zamanlayıcısı: false Sistem güncelleştirmesinin tamamlanmasını bekleyen yeni mandal zamanlayıcısı: false Önceki mandal zamanlayıcısı mevcu
+2026-11-30 13:20:11 |    14 | Microsoft-Windows-Wininit | Credential Guard yapılandırması: Kayıt Defteri Yapılandırması: 0x0 Sınama Yapılandırması: 0 Otomatik Etkinleştirme: 0
+2026-11-30 13:20:11 |    18 | Microsoft-Windows-Wininit | VBS Anahtar Yalıtımı başlatıldı ve VSM ile yalıtılmış anahtarları koruyacak.
+2026-11-30 13:20:11 |    12 | Microsoft-Windows-Wininit | LSASS.exe korunan bir işlem olarak başlatıldı, düzey: 4.
+2026-11-30 13:20:12 |  1001 | Microsoft-Windows-WER-SystemErrorReporting | Bu bilgisayar bir hata denetiminde yeniden başlatıldı. Yapılan hata denetimi: 0x00020001 (0x0000000000000028, 0x0000000000000001, 0x0000000029b92701, 0x00000000fc800000). Döküm şuraya kaydedildi: C:\WINDOWS\Minidump\113026-11812-01.dmp. Rapor Kimliği: e0201d94
+2026-11-30 13:20:12 |  6008 | EventLog | 12:54:06, ‎30.‎11.‎2026 tarihinde gerçekleşen önceki sistem kapanışı beklenmiyordu.
+2026-11-30 13:20:12 |  6005 | EventLog | Olay günlüğü hizmeti başlatıldı.
+2026-11-30 13:20:12 |    12 | Microsoft-Windows-UserModePowerService | C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_uf.exe işlemi (işlem kimliği:4788) {381b4222-f694-41f0-9685-ff5bb260df2e} olan ilke düzenini {381b4222-f694-41f0-9685-ff5bb260df2e} olarak sıfırladı
+2026-11-30 13:20:12 |    12 | Microsoft-Windows-UserModePowerService | C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_uf.exe işlemi (işlem kimliği:4788) {381b4222-f694-41f0-9685-ff5bb260df2e} olan ilke düzenini {381b4222-f694-41f0-9685-ff5bb260df2e} olarak sıfırladı
+2026-11-30 13:20:13 |    18 | TPM | Bu olay, Güvenilir Platform Modülü (TPM) hazırlığını/çalıştırılacak durum denetimini tetikler.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:21:18 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:26:57 |    12 | Microsoft-Windows-Kernel-General | İşletim sistemi ‎2026‎-‎11‎-‎30T10:26:56.500000000Z sistem saatinde başlatıldı.
+2026-11-30 13:26:57 |   153 | Microsoft-Windows-Kernel-Boot | Sanallaştırma tabanlı güvenlik (ilkeler: VBS Enabled,VSM Required,Hvci,Boot Chain Signer Soft Enforced): enabled due to VBS registry configuration.
+2026-11-30 13:26:57 |    18 | Microsoft-Windows-Kernel-Boot | Bu sistemde 0x1 önyükleme seçeneği var.
+2026-11-30 13:26:57 |    18 | Microsoft-Windows-Kernel-Boot | Bu sistemde 0x1 önyükleme seçeneği var.
+2026-11-30 13:26:57 |    20 | Microsoft-Windows-Kernel-Boot | Son kapatma işleminin başarı durumu true biçimindeydi. Son önyükleme işleminin başarı durumu true biçimindeydi.
+2026-11-30 13:26:57 |   129 | Microsoft-Windows-Hyper-V-Hypervisor | Hiper yönetici G/Ç yeniden eşlemeyi başlatmış. Donanım mevcut: true Donanım etkin: true İlkesi: 0x0 Etkin özellikler: 0x63 İç bilgiler: 0x0 Sorunlar: 0x0 Ek bilgi: 0x0
+2026-11-30 13:26:57 |    20 | Microsoft-Windows-Kernel-General | Artık saniye yapılandırması güncelleştirildi. Neden: Leap second data initialized from registry during boot Etkinleştirilen artık saniye: true Yeni artık saniye sayısı: 0 Eski artık saniye sayısı: 0
+2026-11-30 13:26:59 |   125 | Microsoft-Windows-Kernel-Power | ACPI ısı dilimi \_TZ.TZ00 numaralandırıldı. _PSV = 0K _TC1 = 0 _TC2 = 0 _TSP = 0ms _AC0 = 358K _AC1 = 328K _AC2 = 323K _AC3 = 318K _AC4 = 313K _AC5 = 0K _AC6 = 0K _AC7 = 0K _AC8 = 0K _AC9 = 0K _CRT = 383K _HOT = 0K en az kısıtlama = 0 _CR3 = 0K
+2026-11-30 13:26:59 |    41 | Microsoft-Windows-Kernel-Power | Sistem düzgün kapatılmadan yeniden başlatılmış. Bu hatanın nedeni sistemin yanıt vermeyi durdurması, kilitlenmesi veya beklenmeyen bir şekilde güç kaybına uğramış olması olabilir. | props=0,0,0,0,0,6,134405079545239067,3221225684,16,False,1,0,False,0,0,False,False,0,0,3,0
+2026-11-30 13:27:04 |    17 | Microsoft-Windows-Subsys-SMSS | Platform ikilisi başarılı bir şekilde yürütüldü.
+2026-11-30 13:27:06 |    19 | Microsoft-Windows-Wininit | Sanallaştırma Tabanlı Güvenlik yeni zamanlayıcı oluşturma durumu HRESULT: İşlem başarıyla tamamlandı. Gereken yeni mandal zamanlayıcısı: false Sistem güncelleştirmesinin tamamlanmasını bekleyen yeni mandal zamanlayıcısı: false Önceki mandal zamanlayıcısı mevcu
+2026-11-30 13:27:06 |    14 | Microsoft-Windows-Wininit | Credential Guard yapılandırması: Kayıt Defteri Yapılandırması: 0x0 Sınama Yapılandırması: 0 Otomatik Etkinleştirme: 0
+2026-11-30 13:27:06 |    18 | Microsoft-Windows-Wininit | VBS Anahtar Yalıtımı başlatıldı ve VSM ile yalıtılmış anahtarları koruyacak.
+2026-11-30 13:27:06 |    12 | Microsoft-Windows-Wininit | LSASS.exe korunan bir işlem olarak başlatıldı, düzey: 4.
+2026-11-30 13:27:07 |  6008 | EventLog | 13:20:12, ‎30.‎11.‎2026 tarihinde gerçekleşen önceki sistem kapanışı beklenmiyordu.
+2026-11-30 13:27:07 |  6005 | EventLog | Olay günlüğü hizmeti başlatıldı.
+2026-11-30 13:27:07 |    12 | Microsoft-Windows-UserModePowerService | C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_uf.exe işlemi (işlem kimliği:4568) {381b4222-f694-41f0-9685-ff5bb260df2e} olan ilke düzenini {381b4222-f694-41f0-9685-ff5bb260df2e} olarak sıfırladı
+2026-11-30 13:27:07 |    12 | Microsoft-Windows-UserModePowerService | C:\Windows\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_c493e10bcfd25250\ipf_uf.exe işlemi (işlem kimliği:4568) {381b4222-f694-41f0-9685-ff5bb260df2e} olan ilke düzenini {381b4222-f694-41f0-9685-ff5bb260df2e} olarak sıfırladı
+2026-11-30 13:27:08 |    18 | TPM | Bu olay, Güvenilir Platform Modülü (TPM) hazırlığını/çalıştırılacak durum denetimini tetikler.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 9 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 5 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 4 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 3 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 2 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 1 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 0 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 6 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 13 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 11 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 7 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 10 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 8 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 12 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 22 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 15 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 14 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 23 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 19 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 16 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 20 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 17 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 21 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:28:13 |    37 | Microsoft-Windows-Kernel-Processor-Power | 0 grubundaki 18 işlemcisinin hızı sistem üretici yazılımı tarafından sınırlandırılıyor. Son rapordan bu yana işlemci 71 saniyedir bu azaltılmış performans durumunda.
+2026-11-30 13:37:26 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: Microsoft Defender Antivirus - KB2267602 (Sürüm 1.463.538.0) - Güncel Kanal (Geniş) için Güvenlik Zekası Güncelleştirmesi
+2026-11-30 17:27:08 |    37 | Microsoft-Windows-Time-Service | The time provider NtpClient is currently receiving valid time data from time.windows.com,0x9 (ntp.m|0x9|0.0.0.0:123->104.40.149.189:123).
+2026-11-30 17:35:27 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9WZDNCRD1HKW-Microsoft.XboxIdentityProvider
+2026-11-30 17:35:28 |    19 | Microsoft-Windows-WindowsUpdateClient | Yükleme Başarılı: Windows şu güncelleştirmeyi başarıyla yüklendi: 9NKNC0LD5NN6-Microsoft.Xbox.TCUI
+olay sayisi: 593
+
+====================================================================================================
+UYGULAMA OLAY GÜNLÜĞÜ, SON 12 GÜN (python / nvidia / mavi ekran)
+====================================================================================================
+2026-11-30 04:36:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 04:36:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 04:36:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 04:36:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 04:36:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 04:36:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 04:40:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 04:40:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 04:40:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 04:40:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 04:40:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 04:40:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 04:40:04 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:14:11 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:14:11 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 10:14:12 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:14:12 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:14:12 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:14:12 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:17:06 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:17:06 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 10:17:06 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:17:06 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:17:06 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:17:06 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:17:35 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:17:35 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 10:17:35 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:17:35 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:17:35 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 10:17:35 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 11:58:11 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 11:58:11 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 11:58:11 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 11:58:11 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 11:58:11 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 11:58:11 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:20:16 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\113026-11812-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11828-0.sysdata.xm
+2026-11-30 13:20:16 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:20:16 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 13:20:16 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:20:16 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:20:16 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:20:16 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:20:16 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\113026-11812-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11828-0.sysdata.xm
+2026-11-30 13:20:17 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:20:17 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 13:20:17 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:20:17 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:20:17 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:20:17 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:20:17 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\113026-11812-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11828-0.sysdata.xm
+2026-11-30 13:23:12 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:23:12 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 13:23:12 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:23:12 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:23:12 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:23:12 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:23:12 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\113026-11812-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11828-0.sysdata.xm
+2026-11-30 13:27:13 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:27:13 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 13:27:13 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:27:13 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:27:13 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:27:13 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:27:13 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\113026-11812-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11828-0.sysdata.xm
+2026-11-30 13:30:08 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:30:08 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 13:30:08 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:30:08 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:30:08 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:30:08 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 13:30:08 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\113026-11812-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11828-0.sysdata.xm
+2026-11-30 15:24:02 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 117 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 15:24:02 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\112526-11125-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11156-0.sysdata.xm
+2026-11-30 15:24:02 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 15:24:02 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 15:24:02 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 15:24:02 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: LiveKernelEvent Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 141 P2: aaaaaaaaaaaaaaaa P3: aaaaaaaaaaaaaaaa P4: aaaaaaaaaaaaaaaa P5: aaaaaaaaaaaaaaaa P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\LiveKernelReports\WATCHDOG\WA
+2026-11-30 15:24:02 |  1001 | Windows Error Reporting | Hata demeti , tür 0 Olay Adı: BlueScreen Yanıt: Kullanılamıyor Kabin Kimliği: 0 Sorun imzası: P1: 20001 P2: 28 P3: 1 P4: 29b92701 P5: fc800000 P6: 10_0_26200 P7: 0_0 P8: 256_1 P9: P10: İliştirilmiş dosyalar: \\?\C:\WINDOWS\Minidump\113026-11812-01.dmp \\?\C:\WINDOWS\SystemTemp\WER-11828-0.sysdata.xm
+
+====================================================================================================
+DONANIM VE BELLEK
+====================================================================================================
+--- bilgisayar
+
+
+Manufacturer        : ASUSTeK COMPUTER INC.
+Model               : Pro ET500I W8
+TotalPhysicalMemory : 136540045312
+
+
+
+--- anakart
+
+
+Manufacturer : ASUSTeK COMPUTER INC.
+Product      : W880-S
+
+
+
+--- islemci
+
+
+Name                      : Intel(R) Core(TM) Ultra 9 285K
+NumberOfCores             : 24
+NumberOfLogicalProcessors : 24
+MaxClockSpeed             : 3700
+
+
+
+--- bellek modulleri
+
+   Capacity Speed Manufacturer                     PartNumb
+                                                   er      
+   -------- ----- ------------                     --------
+34359738368  4400 Shenzhen Larix Technology Co Ltd BORY-...
+34359738368  4400 Shenzhen Larix Technology Co Ltd BORY-...
+34359738368  4400 Shenzhen Larix Technology Co Ltd BORY-...
+34359738368  4400 Shenzhen Larix Technology Co Ltd BORY-...
+
+
+--- isletim sistemi (KB cinsinden bellek)
+
+
+Caption                : Microsoft Windows 11 Pro for Works
+                         tations
+Version                : 10.0.26200
+LastBootUpTime         : 30/11/2026 13:26:56
+TotalVisibleMemorySize : 133339888
+FreePhysicalMemory     : 121269348
+TotalVirtualMemorySize : 141728496
+FreeVirtualMemory      : 125908936
+
+
+
+--- sayfa dosyasi (MB)
+
+
+Name              : C:\pagefile.sys
+AllocatedBaseSize : 8192
+CurrentUsage      : 0
+PeakUsage         : 0
+
+
+
+--- sayfa dosyasi ayari
+--- ekran kartlari
+
+
+Name          : Microsoft Remote Display Adapter
+DriverVersion : 10.0.26100.9818
+DriverDate    : 21/06/2006 03:00:00
+
+Name          : Intel(R) Graphics
+DriverVersion : 32.0.101.6127
+DriverDate    : 11/10/2024 03:00:00
+
+Name          : NVIDIA GeForce RTX 5060 Ti
+DriverVersion : 32.0.16.1088
+DriverDate    : 22/07/2026 03:00:00
+
+
+
+--- diskler (GB)
+C:  bos 1.409,0 / 1.861,9
+--- ACPI sicaklik bolgeleri (yonetici hakki isteyebilir; 0.1 Kelvin)
+okunamadi: Access denied
+
+====================================================================================================
+ÇÖKME DÖKÜMLERİ
+====================================================================================================
+--- C:\Windows\Minidump
+2026-11-25 06:01:55  112526-11125-01.dmp  12.693.133 bayt
+2026-11-30 13:20:09  113026-11812-01.dmp  10.048.993 bayt
+--- C:\Windows\MEMORY.DMP
+okunamadi ya da yok
+--- LiveKernelReports
+okunamadi ya da yok
+--- kullanici cokme dokumleri
+yok
+
+====================================================================================================
+GÜÇ PLANI
+====================================================================================================
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Dengeli)
+
+====================================================================================================
+KULLANILABİLİR UYKU DURUMLARI
+====================================================================================================
+The following sleep states are available on this system:
+    Standby (S3)
+    Hibernate
+    Fast Startup
+
+The following sleep states are not available on this system:
+    Standby (S1)
+	The system firmware does not support this standby state.
+
+    Standby (S2)
+	The system firmware does not support this standby state.
+
+    Standby (S0 Low Power Idle)
+	The system firmware does not support this standby state.
+
+    Hybrid Sleep
+	The hypervisor does not support this standby state.
+
+====================================================================================================
+UYKU AYARLARI (saniye; AC = prizde)
+====================================================================================================
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Dengeli)
+  GUID Alias: SCHEME_BALANCED
+  Subgroup GUID: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (Uyku)
+    GUID Alias: SUB_SLEEP
+    Power Setting GUID: 29f6c1db-86da-48c5-9fdb-f2b67b1f44da  (Uykudan Önce Bekleme)
+      GUID Alias: STANDBYIDLE
+      Minimum Possible Setting: 0x00000000
+      Maximum Possible Setting: 0xffffffff
+      Possible Settings increment: 0x00000001
+      Possible Settings units: saniye bekle
+    Current AC Power Setting Index: 0x00000000
+    Current DC Power Setting Index: 0x00000258
+
+    Power Setting GUID: 94ac6d29-73ce-41a6-809f-6363ba21b47e  (Karma uyumaya izin ver)
+      GUID Alias: HYBRIDSLEEP
+      Possible Setting Index: 000
+      Possible Setting Friendly Name: Kapalı
+      Possible Setting Index: 001
+      Possible Setting Friendly Name: Açık
+    Current AC Power Setting Index: 0x00000001
+    Current DC Power Setting Index: 0x00000001
+
+    Power Setting GUID: 9d7815a6-7ee4-497e-8888-515a05f02364  (Hazırda beklemeden önce geçecek süre)
+      GUID Alias: HIBERNATEIDLE
+      Minimum Possible Setting: 0x00000000
+      Maximum Possible Setting: 0xffffffff
+      Possible Settings increment: 0x00000001
+      Possible Settings units: saniye bekle
+    Current AC Power Setting Index: 0x00000000
+    Current DC Power Setting Index: 0x00000000
+
+    Power Setting GUID: bd3b718a-0680-4d9d-8ab2-e1d2b4ac806d  (Uyandırma zamanlayıcılarına izin ver)
+      GUID Alias: RTCWAKE
+      Possible Setting Index: 000
+      Possible Setting Friendly Name: Devre Dışı Bırak
+      Possible Setting Index: 001
+      Possible Setting Friendly Name: Etkinleştir
+      Possible Setting Index: 002
+      Possible Setting Friendly Name: Sadece Önemli Uyandırma Zamanlayıcıları
+    Current AC Power Setting Index: 0x00000001
+    Current DC Power Setting Index: 0x00000000
+
+====================================================================================================
+SON UYANMA NEDENİ
+====================================================================================================
+Wake History Count - 0
+
+====================================================================================================
+NVIDIA-SMI
+====================================================================================================
+Mon Nov 30 18:14:44 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.88                 KMD Version: 610.88        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5060 Ti   WDDM  |   00000000:02:00.0 Off |                  N/A |
+|  0%   33C    P8              1W /  180W |    2240MiB /  16311MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            6312      C   ...3\envs\medikal_gpu\python.exe      N/A      |
++-----------------------------------------------------------------------------------------+
+
+====================================================================================================
+EKRAN KARTI SICAKLIK VE GÜÇ SINIRLARI
+====================================================================================================
+==============NVSMI LOG==============
+
+Timestamp                                              : Mon Nov 30 18:14:44 2026
+Driver Version                                         : 610.88 [Deprecated; will be removed in CUDA 14.0. Use KMD Version instead]
+CUDA Version                                           : 13.3 [Deprecated; will be removed in CUDA 14.0. Use CUDA UMD Version instead]
+KMD Version                                            : 610.88
+CUDA UMD Version                                       : 13.3
+
+Attached GPUs                                          : 1
+GPU 00000000:02:00.0
+    FB Memory Usage
+        Total                                          : 16311 MiB
+        Reserved                                       : 261 MiB
+        Used                                           : 2240 MiB
+        Free                                           : 13811 MiB
+    BAR1 Memory Usage
+        Total                                          : 16384 MiB
+        Used                                           : 16355 MiB
+        Free                                           : 29 MiB
+    Conf Compute Protected Memory Usage
+        Total                                          : N/A
+        Used                                           : N/A
+        Free                                           : N/A
+    Temperature
+        GPU Current Temp                               : 33 C
+        GPU Current T.Limit Temp                       : 54 C
+        GPU Shutdown T.Limit Temp Specification        : -5 C
+        GPU Slowdown T.Limit Temp Specification        : -2 C
+        GPU Max Operating T.Limit Temp Specification   : 0 C
+        GPU Target Temperature Specification           : N/A
+        Memory Current Temp                            : N/A
+        Memory Max Operating T.Limit Temp Specification: N/A
+    GPU Power Readings
+        Average Power Draw                             : 1.12 W
+        Instantaneous Power Draw                       : 1.12 W
+        GPU Ceiling Power Limit
+            Current Power Limit                        : 180.00 W
+            Requested Power Limit                      : 180.00 W
+            Default Power Limit                        : 180.00 W
+        GPU Base Power
+            Current Base Power                         : N/A
+            Requested Base Power                       : N/A
+            Default Base Power                         : N/A
+        Min Power Limit                                : 150.00 W
+        Max Power Limit                                : 198.00 W
+    Power Samples
+        Duration                                       : 119.38 sec
+        Number of Samples                              : 119
+        Max                                            : 1.28 W
+        Min                                            : 1.08 W
+        Avg                                            : 1.11 W
+    GPU Memory Power Readings 
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+    EDPp Multiplier                                    : N/A
+
+====================================================================================================
+EKRAN KARTINI KULLANAN SÜREÇLER
+====================================================================================================
+pid, process_name, used_gpu_memory [MiB]
+6312, C:\Users\Workstation\anaconda3\envs\medikal_gpu\python.exe, [N/A]
+
+====================================================================================================
+PYTORCH
+====================================================================================================
+torch 2.7.1+cu128, CUDA 12.8, cuDNN 90701, kullanılabilir: True
+NVIDIA GeForce RTX 5060 Ti: 14.8 GB boş / 15.9 GB

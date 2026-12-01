@@ -1,0 +1,118 @@
+====================================================================================================
+ZAMAN VE SİSTEM
+====================================================================================================
+2026-11-30 19:10:19
+Windows-10-10.0.26200-SP0
+mantıksal işlemci: 24
+
+====================================================================================================
+İŞLEMCİ VE BIOS
+====================================================================================================
+--- islemci
+
+
+Name                      : Intel(R) Core(TM) Ultra 9 285K
+NumberOfCores             : 24
+NumberOfLogicalProcessors : 24
+MaxClockSpeed             : 3700
+CurrentClockSpeed         : 2696
+LoadPercentage            : 3
+
+
+
+--- BIOS
+
+
+Manufacturer      : American Megatrends Inc.
+SMBIOSBIOSVersion : 3202
+ReleaseDate       : 29/04/2026 03:00:00
+
+
+
+--- sanallastirma / Hyper-V
+
+
+HypervisorPresent : True
+
+====================================================================================================
+GÜÇ PLANI
+====================================================================================================
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Dengeli)
+
+====================================================================================================
+GÜÇ PLANI: EN YÜKSEK İŞLEMCİ DURUMU (AC değeri 0x64 = %100 olmalı)
+====================================================================================================
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Dengeli)
+  GUID Alias: SCHEME_BALANCED
+  Subgroup GUID: 54533251-82be-4824-96c1-47b60b740d00  (İşlemci güç yönetimi)
+    GUID Alias: SUB_PROCESSOR
+    Power Setting GUID: bc5038f7-23e0-4960-96da-33abaf5935ec  (En yüksek işlemci durumu)
+      GUID Alias: PROCTHROTTLEMAX
+      Minimum Possible Setting: 0x00000000
+      Maximum Possible Setting: 0x00000064
+      Possible Settings increment: 0x00000001
+      Possible Settings units: %
+    Current AC Power Setting Index: 0x00000064
+    Current DC Power Setting Index: 0x00000064
+
+====================================================================================================
+GÜÇ PLANI: EN DÜŞÜK İŞLEMCİ DURUMU
+====================================================================================================
+Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Dengeli)
+  GUID Alias: SCHEME_BALANCED
+  Subgroup GUID: 54533251-82be-4824-96c1-47b60b740d00  (İşlemci güç yönetimi)
+    GUID Alias: SUB_PROCESSOR
+    Power Setting GUID: 893dee8e-2bef-41e0-89c6-b55d0929964c  (En düşük işlemci durumu)
+      GUID Alias: PROCTHROTTLEMIN
+      Minimum Possible Setting: 0x00000000
+      Maximum Possible Setting: 0x00000064
+      Possible Settings increment: 0x00000001
+      Possible Settings units: %
+    Current AC Power Setting Index: 0x00000005
+    Current DC Power Setting Index: 0x00000005
+
+====================================================================================================
+BOŞTA
+====================================================================================================
+  çekirdek sayısı 24; taban frekans 2696 MHz
+  meşgul çekirdek sayısı (kullanım >= %50): 2
+  meşgul çekirdeklerde etkin frekans: en yüksek 3963 MHz, en düşük 3909 MHz, ortalama 3936 MHz
+  performans yüzdesi (100 = taban frekans; üstü turbo): en yüksek 147, en düşük 0
+
+====================================================================================================
+TEK ÇEKİRDEK YÜK (12 sn)
+====================================================================================================
+1 süreç
+ ilk ölçüm:
+  çekirdek sayısı 24; taban frekans 2696 MHz
+  meşgul çekirdek sayısı (kullanım >= %50): 1
+  meşgul çekirdeklerde etkin frekans: en yüksek 4017 MHz, en düşük 4017 MHz, ortalama 4017 MHz
+  performans yüzdesi (100 = taban frekans; üstü turbo): en yüksek 149, en düşük 0
+
+====================================================================================================
+BÜTÜN ÇEKİRDEKLER YÜK (30 sn, 24 süreç)
+====================================================================================================
+24 süreç
+ ilk ölçüm:
+  çekirdek sayısı 24; taban frekans 2696 MHz
+  meşgul çekirdek sayısı (kullanım >= %50): 24
+  meşgul çekirdeklerde etkin frekans: en yüksek 2669 MHz, en düşük 2397 MHz, ortalama 2492 MHz
+  performans yüzdesi (100 = taban frekans; üstü turbo): en yüksek 104, en düşük 98
+ son ölçüm:
+  çekirdek sayısı 24; taban frekans 2696 MHz
+  meşgul çekirdek sayısı (kullanım >= %50): 24
+  meşgul çekirdeklerde etkin frekans: en yüksek 2615 MHz, en düşük 2350 MHz, ortalama 2432 MHz
+  performans yüzdesi (100 = taban frekans; üstü turbo): en yüksek 102, en düşük 95
+
+====================================================================================================
+YÜKTEN SONRA
+====================================================================================================
+  çekirdek sayısı 24; taban frekans 2696 MHz
+  meşgul çekirdek sayısı (kullanım >= %50): 0
+  meşgul çekirdeklerde etkin frekans: en yüksek 1806 MHz, en düşük 1806 MHz, ortalama 1806 MHz
+  performans yüzdesi (100 = taban frekans; üstü turbo): en yüksek 67, en düşük 0
+
+====================================================================================================
+NASIL OKUNUR
+====================================================================================================
+Etkin frekans = taban frekans x performans yüzdesi / 100. Tek çekirdek yükünde performans yüzdesi 100'ün belirgin üstüne çıkıyorsa turbo çalışıyor demektir. Bütün çekirdekler yükteyken ilk ölçümden son ölçüme belirgin düşüş ısı ya da güç sınırına işaret eder. Yük altında bile 100'ün altında kalıyorsa işlemci gerçekten kısılıyor demektir.

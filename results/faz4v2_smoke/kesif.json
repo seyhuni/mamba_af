@@ -1,0 +1,265 @@
+{
+  "families": [
+    "mamba_rr",
+    "mamba_ecgrr",
+    "mamba_layers_b",
+    "mamba",
+    "mamba_ctx30s",
+    "mamba_ctx5min",
+    "mamba_ctx30min",
+    "mamba_layers_a",
+    "mamba_bidir"
+  ],
+  "n_records": 60,
+  "n_patients": 30,
+  "n_boot": 10000,
+  "ceiling_by_class": {
+    "nonaf": 1.0,
+    "persistent": 3.0,
+    "paroxysmal": 4.5
+  },
+  "n_by_class": {
+    "nonaf": 20,
+    "persistent": 20,
+    "paroxysmal": 20
+  },
+  "by_class": {
+    "mamba_rr": {
+      "nonaf": -0.3,
+      "persistent": 2.475,
+      "paroxysmal": 1.275
+    },
+    "mamba_ecgrr": {
+      "nonaf": -0.125,
+      "persistent": 1.800000001490116,
+      "paroxysmal": 1.4666666626930236
+    },
+    "mamba_layers_b": {
+      "nonaf": -0.925,
+      "persistent": 3.0,
+      "paroxysmal": 0.525
+    },
+    "mamba": {
+      "nonaf": -0.925,
+      "persistent": 3.0,
+      "paroxysmal": 0.475
+    },
+    "mamba_ctx30s": {
+      "nonaf": -0.9,
+      "persistent": 3.0,
+      "paroxysmal": 0.45
+    },
+    "mamba_ctx5min": {
+      "nonaf": -0.85,
+      "persistent": 2.9,
+      "paroxysmal": 0.5
+    },
+    "mamba_ctx30min": {
+      "nonaf": -0.925,
+      "persistent": 3.0,
+      "paroxysmal": 0.475
+    },
+    "mamba_layers_a": {
+      "nonaf": -0.9,
+      "persistent": 3.0,
+      "paroxysmal": 0.45
+    },
+    "mamba_bidir": {
+      "nonaf": -1.0,
+      "persistent": 3.0,
+      "paroxysmal": 0.45
+    }
+  },
+  "gap_share": {
+    "mamba_rr": {
+      "nonaf": 0.25742574257425743,
+      "persistent": 0.10396039603960396,
+      "paroxysmal": 0.6386138613861386
+    },
+    "mamba_ecgrr": {
+      "nonaf": 0.20995334360408868,
+      "persistent": 0.2239502328996014,
+      "paroxysmal": 0.56609642349631
+    },
+    "mamba_layers_b": {
+      "nonaf": 0.326271186440678,
+      "persistent": 0.0,
+      "paroxysmal": 0.673728813559322
+    },
+    "mamba": {
+      "nonaf": 0.3235294117647059,
+      "persistent": 0.0,
+      "paroxysmal": 0.6764705882352942
+    },
+    "mamba_ctx30s": {
+      "nonaf": 0.31932773109243695,
+      "persistent": 0.0,
+      "paroxysmal": 0.680672268907563
+    },
+    "mamba_ctx5min": {
+      "nonaf": 0.31092436974789917,
+      "persistent": 0.01680672268907563,
+      "paroxysmal": 0.6722689075630253
+    },
+    "mamba_ctx30min": {
+      "nonaf": 0.3235294117647059,
+      "persistent": 0.0,
+      "paroxysmal": 0.6764705882352942
+    },
+    "mamba_layers_a": {
+      "nonaf": 0.31932773109243695,
+      "persistent": 0.0,
+      "paroxysmal": 0.680672268907563
+    },
+    "mamba_bidir": {
+      "nonaf": 0.3305785123966942,
+      "persistent": 0.0,
+      "paroxysmal": 0.6694214876033058
+    }
+  },
+  "top_patient": {
+    "patient": 98,
+    "ceiling_share": 0.1411764705882353,
+    "n_records": 4,
+    "n_episodes": 10,
+    "second_share": 0.1,
+    "ceiling_all": 2.8333333333333335,
+    "ceiling_excl": 2.607142857142857,
+    "ceiling_only": 6.0,
+    "U_excl": {
+      "mamba_rr": 1.2232142857142858,
+      "mamba_ecgrr": 1.03571428624647,
+      "mamba_layers_b": 0.9196428571428571,
+      "mamba": 0.9017857142857143,
+      "mamba_ctx30s": 0.9017857142857143,
+      "mamba_ctx5min": 0.9017857142857143,
+      "mamba_ctx30min": 0.9017857142857143,
+      "mamba_layers_a": 0.9017857142857143,
+      "mamba_bidir": 0.8660714285714286
+    },
+    "U_only": {
+      "mamba_rr": 0.125,
+      "mamba_ecgrr": 1.2083333134651184,
+      "mamba_layers_b": 0.125,
+      "mamba": 0.125,
+      "mamba_ctx30s": 0.125,
+      "mamba_ctx5min": 0.125,
+      "mamba_ctx30min": 0.125,
+      "mamba_layers_a": 0.125,
+      "mamba_bidir": 0.125
+    }
+  },
+  "bootstrap": {
+    "mamba_rr": {
+      "U": 1.15,
+      "ci": [
+        0.6525331613854091,
+        1.6634659090909092
+      ]
+    },
+    "mamba_ecgrr": {
+      "U": 1.04722222139438,
+      "ci": [
+        0.6345029232271931,
+        1.4604903844497823
+      ],
+      "diff_vs_best": 0.10277777860561987,
+      "diff_ci": [
+        -0.24294906251627593,
+        0.4833624028955084
+      ],
+      "p": 0.5844
+    },
+    "mamba_layers_b": {
+      "U": 0.8666666666666667,
+      "ci": [
+        0.3114715434580885,
+        1.508624470659407
+      ],
+      "diff_vs_best": 0.2833333333333332,
+      "diff_ci": [
+        -0.12264150943396213,
+        0.6269874899112187
+      ],
+      "p": 0.171
+    },
+    "mamba": {
+      "U": 0.85,
+      "ci": [
+        0.3,
+        1.5
+      ],
+      "diff_vs_best": 0.29999999999999993,
+      "diff_ci": [
+        -0.1121181185722927,
+        0.6525482580037666
+      ],
+      "p": 0.1664
+    },
+    "mamba_ctx30s": {
+      "U": 0.85,
+      "ci": [
+        0.32142857142857145,
+        1.4800098039215686
+      ],
+      "diff_vs_best": 0.29999999999999993,
+      "diff_ci": [
+        -0.11016949152542366,
+        0.6666666666666666
+      ],
+      "p": 0.1652
+    },
+    "mamba_ctx5min": {
+      "U": 0.85,
+      "ci": [
+        0.3358208955223881,
+        1.4561592558983665
+      ],
+      "diff_vs_best": 0.29999999999999993,
+      "diff_ci": [
+        -0.06730769230769229,
+        0.6333333333333333
+      ],
+      "p": 0.1176
+    },
+    "mamba_ctx30min": {
+      "U": 0.85,
+      "ci": [
+        0.3,
+        1.5
+      ],
+      "diff_vs_best": 0.29999999999999993,
+      "diff_ci": [
+        -0.1121181185722927,
+        0.6525482580037666
+      ],
+      "p": 0.1664
+    },
+    "mamba_layers_a": {
+      "U": 0.85,
+      "ci": [
+        0.32142857142857145,
+        1.4800098039215686
+      ],
+      "diff_vs_best": 0.29999999999999993,
+      "diff_ci": [
+        -0.11016949152542366,
+        0.6666666666666666
+      ],
+      "p": 0.1652
+    },
+    "mamba_bidir": {
+      "U": 0.8166666666666667,
+      "ci": [
+        0.2656131628787879,
+        1.4649420160570914
+      ],
+      "diff_vs_best": 0.33333333333333326,
+      "diff_ci": [
+        -0.08163265306122447,
+        0.6923076923076923
+      ],
+      "p": 0.1254
+    }
+  }
+}
