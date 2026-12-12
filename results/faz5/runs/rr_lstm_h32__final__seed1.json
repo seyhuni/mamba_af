@@ -1,0 +1,27 @@
+{
+  "family": "rr_lstm",
+  "kind": "rr",
+  "n_params": 17089,
+  "steps": 3000,
+  "seed": 20269041,
+  "val_part": null,
+  "checkpoints": {},
+  "peak_mem_mb": 890,
+  "train_seconds": 7.6,
+  "it_per_s": 314.96,
+  "stopped_at": 2400,
+  "total_seconds": 7.6,
+  "cfg": {
+    "batch": 128,
+    "seq_beats": 128,
+    "lr": 0.002,
+    "wd": 0.01,
+    "model": {
+      "hidden": 32,
+      "layers": 1,
+      "drop": 0.0
+    },
+    "pat_balance": true
+  },
+  "run_id": "rr_lstm_h32__final__seed1"
+}

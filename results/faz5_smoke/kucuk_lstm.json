@@ -1,0 +1,269 @@
+{
+  "rr_lstm_h8": {
+    "family": "rr_lstm_h8",
+    "name": "RR-LSTM, 8 birim, tek katman",
+    "cfg": {
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "model": {
+        "hidden": 8,
+        "layers": 1,
+        "drop": 0.0
+      },
+      "pat_balance": true
+    },
+    "cv_run_ids": [
+      "rr_lstm_h8__val1",
+      "rr_lstm_h8__val2",
+      "rr_lstm_h8__val3",
+      "rr_lstm_h8__val4",
+      "rr_lstm_h8__val5"
+    ],
+    "threshold": 0.05,
+    "steps_total": 30,
+    "stop_at": 18,
+    "n_params": 1201,
+    "oof_U": 0.8166666626930237,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.28823529271518483,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.7083333134651184,
+      "3": 0.6666666865348816,
+      "4": 1.0416666269302368,
+      "5": 1.0
+    },
+    "oof_U_fold_sd": 0.1679119988116885,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.38181818181818183,
+        "ppv": 0.35,
+        "f1": 0.3652173913043478,
+        "tp": 21,
+        "fn": 34,
+        "fp": 39
+      },
+      "episode_se_by_length": {
+        "lt30": 0.16216216216216217,
+        "30to300": 0.8333333333333334,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 1.0,
+        "ppv": 0.35031906906906907,
+        "f1": 0.5188685801654042,
+        "sp": 0.0
+      },
+      "record_class": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.0
+      }
+    },
+    "it_per_s": 53.47,
+    "peak_mem_mb": 61,
+    "train_seconds_per_run": 0.6,
+    "batch": null,
+    "accum": null,
+    "train_loss_last": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "not_learned": [],
+    "final_weights": [
+      "checkpoints/faz5_smoke/rr_lstm_h8__seed1.pt"
+    ],
+    "mac_per_beat": 1064.0
+  },
+  "rr_lstm_h16": {
+    "family": "rr_lstm_h16",
+    "name": "RR-LSTM, 16 birim, tek katman",
+    "cfg": {
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "model": {
+        "hidden": 16,
+        "layers": 1,
+        "drop": 0.0
+      },
+      "pat_balance": true
+    },
+    "cv_run_ids": [
+      "rr_lstm_h16__val1",
+      "rr_lstm_h16__val2",
+      "rr_lstm_h16__val3",
+      "rr_lstm_h16__val4",
+      "rr_lstm_h16__val5"
+    ],
+    "threshold": 0.4,
+    "steps_total": 30,
+    "stop_at": 18,
+    "n_params": 4449,
+    "oof_U": 0.9166666865348816,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.323529418777017,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.7083333134651184,
+      "3": 0.6666666865348816,
+      "4": 1.0833333730697632,
+      "5": 1.4583333730697632
+    },
+    "oof_U_fold_sd": 0.3129164035447229,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.4727272727272727,
+        "ppv": 0.40625,
+        "f1": 0.4369747899159664,
+        "tp": 26,
+        "fn": 29,
+        "fp": 38
+      },
+      "episode_se_by_length": {
+        "lt30": 0.40540540540540543,
+        "30to300": 0.6111111111111112,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.7803375301366193,
+        "ppv": 0.3544658067656364,
+        "f1": 0.487490586561794,
+        "sp": 0.2337137079300881
+      },
+      "record_class": {
+        "accuracy": 0.36666666666666664,
+        "macro_f1": 0.3216747410295797,
+        "af_any_se": 0.925,
+        "af_any_sp": 0.15
+      }
+    },
+    "it_per_s": 292.14,
+    "peak_mem_mb": 86,
+    "train_seconds_per_run": 0.1,
+    "batch": null,
+    "accum": null,
+    "train_loss_last": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "not_learned": [],
+    "final_weights": [
+      "checkpoints/faz5_smoke/rr_lstm_h16__seed1.pt"
+    ],
+    "mac_per_beat": 4176.0
+  },
+  "rr_lstm_h32": {
+    "family": "rr_lstm_h32",
+    "name": "RR-LSTM, 32 birim, tek katman",
+    "cfg": {
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "model": {
+        "hidden": 32,
+        "layers": 1,
+        "drop": 0.0
+      },
+      "pat_balance": true
+    },
+    "cv_run_ids": [
+      "rr_lstm_h32__val1",
+      "rr_lstm_h32__val2",
+      "rr_lstm_h32__val3",
+      "rr_lstm_h32__val4",
+      "rr_lstm_h32__val5"
+    ],
+    "threshold": 0.35,
+    "steps_total": 30,
+    "stop_at": 18,
+    "n_params": 17089,
+    "oof_U": 0.9208333492279053,
+    "oof_U_ceiling": 2.8333333333333335,
+    "oof_U_ratio": 0.32500000560984893,
+    "oof_U_rule_ceiling": 2.7333333333333334,
+    "oof_U_by_fold": {
+      "1": 0.6666666865348816,
+      "2": 0.75,
+      "3": 0.6666666865348816,
+      "4": 1.3333333730697632,
+      "5": 1.1875
+    },
+    "oof_U_fold_sd": 0.28271992867888945,
+    "n_oof_records": 60,
+    "detail": {
+      "episode": {
+        "se": 0.45454545454545453,
+        "ppv": 0.3333333333333333,
+        "f1": 0.38461538461538464,
+        "tp": 25,
+        "fn": 30,
+        "fp": 50
+      },
+      "episode_se_by_length": {
+        "lt30": 0.35135135135135137,
+        "30to300": 0.6666666666666666,
+        "gt300": null
+      },
+      "episode_n_by_length": {
+        "lt30": 37,
+        "30to300": 18,
+        "gt300": 0
+      },
+      "duration": {
+        "se": 0.8280873292258237,
+        "ppv": 0.3423311184939092,
+        "f1": 0.4844080545326334,
+        "sp": 0.14217102412249025
+      },
+      "record_class": {
+        "accuracy": 0.35,
+        "macro_f1": 0.2499623096638022,
+        "af_any_se": 1.0,
+        "af_any_sp": 0.0
+      }
+    },
+    "it_per_s": 307.16,
+    "peak_mem_mb": 137,
+    "train_seconds_per_run": 0.1,
+    "batch": null,
+    "accum": null,
+    "train_loss_last": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "not_learned": [],
+    "final_weights": [
+      "checkpoints/faz5_smoke/rr_lstm_h32__seed1.pt"
+    ],
+    "mac_per_beat": 16544.0
+  }
+}

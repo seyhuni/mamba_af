@@ -1,0 +1,13 @@
+# Packages imported by the code in src/, with the versions of the environment that produced the results
+# (taken from requirements.txt, the full "pip freeze" of the conda environment "mlst", 2 December 2026).
+# requirements.txt also lists packages of other projects that share the environment.
+# Python 3.11.17. PyTorch is the CUDA 12.8 build: pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128
+torch==2.7.1
+numpy==2.2.6
+pandas==3.0.6
+pyarrow==26.0.1
+scipy==1.17.1
+scikit-learn==1.9.1
+xgboost==3.2.0
+wfdb==5.0.0
+matplotlib==3.11.2

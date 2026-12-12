@@ -113,6 +113,53 @@ def snn_rr_infer(model, data, ids, cfg):
     return out, st
 
 
+def lstm_long(rnn, x, piece: int = 8192):
+    """Output of a (stacked, bidirectional) nn.LSTM in evaluation mode for one long sequence x [1, T, C], computed
+    layer by layer and in pieces with the state carried over. The result equals rnn(x)[0]; cuDNN refuses a single
+    call on very long sequences (seen on SHDB-AF: a 24-hour recording has about 100,000 beats)."""
+    import torch
+    D = 2 if rnn.bidirectional else 1
+    h = x.float()
+    with torch.autocast(device_type=x.device.type, enabled=False):
+        for layer in range(rnn.num_layers):
+            outs = []
+            for d in range(D):
+                sfx = f"_l{layer}" + ("_reverse" if d else "")
+                cell = torch.nn.LSTM(h.shape[-1], rnn.hidden_size, 1, batch_first=True).to(x.device)
+                cell.load_state_dict({f"{n}_l0": getattr(rnn, n + sfx).detach() for n in ("weight_ih", "weight_hh", "bias_ih", "bias_hh")})
+                cell.eval()
+                seq = h.flip(1) if d else h
+                st, ys = None, []
+                for a in range(0, seq.shape[1], piece):
+                    y, st = cell(seq[:, a:a + piece].contiguous(), st)
+                    ys.append(y)
+                y = torch.cat(ys, dim=1)
+                outs.append(y.flip(1) if d else y)
+            h = torch.cat(outs, dim=-1)
+    return h
+
+
+def rr_lstm_infer(model, data, ids, piece: int = 8192):
+    """The Phase 3 per-beat branch for RR-LSTM models (whole recording in one pass), safe for long recordings."""
+    import torch
+    from af_data import beat_probs_to_grid
+    model.eval()
+    out = {}
+    with torch.no_grad():
+        for i in ids:
+            r = data.recs[i]
+            if r.nb == 0:
+                out[r.key] = np.zeros(r.n10, dtype=np.float32)
+                continue
+            f = data.rr_features(r.boff + torch.arange(r.nb, device=data.device))[None]
+            if r.nb <= piece:
+                pb = torch.sigmoid(model(f).float())[0]
+            else:
+                pb = torch.sigmoid(model.head(lstm_long(model.rnn.rnn, model.inp(f.float()), piece)).squeeze(-1).float())[0]
+            out[r.key] = beat_probs_to_grid(data.beats_s[r.idx], pb.cpu().numpy(), r.n10)
+    return out
+
+
 def run_model(sp: dict, wpath: Path, data, ids):
     """Probability traces {key: float32 [n10]} of one model (one seed) and optional operation counts."""
     import torch
@@ -132,6 +179,8 @@ def run_model(sp: dict, wpath: Path, data, ids):
                                                          data.recs[i].n10) for i in ids}, None
         model = build(sp["family"], sp["cfg"].get("model", {})).to(dev)
         model.load_state_dict(torch.load(wpath, map_location=dev, weights_only=False)["state_dict"])
+        if kind == "rr":
+            return rr_lstm_infer(model, data, ids), None
         return infer(kind, model, data, ids, sp["cfg"]), None
     if sp["src"] == "faz4":
         import faz4_train as f4t
@@ -279,7 +328,7 @@ def main() -> int:
     ap.add_argument("--stage", choices=["small", "infer", "all"], default="all")
     ap.add_argument("--models", nargs="+", help="only these models")
     ap.add_argument("--datasets", nargs="+", help="only these databases (CPSC2021 SHDB-AF LTAFDB AFDB NSRDB)")
-    ap.add_argument("--max-samples", type=int, default=50_000_000, help="samples (100 Hz) per group of recordings")
+    ap.add_argument("--max-samples", type=int, default=400_000_000, help="samples (100 Hz) per group of recordings")
     ap.add_argument("--tags", default="faz3,faz4v2,faz4b", help="result tags of Phases 3, 4A and 4B (testing only)")
     ap.add_argument("--cpu", action="store_true", help="run on the CPU (testing only)")
     ap.add_argument("--no-restart", action="store_true")

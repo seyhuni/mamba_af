@@ -303,11 +303,51 @@ Bitince sohbete **"Faz 5 bitti"** yazın.
 
 ---
 
-## Sonraki fazlar
+## Faz 6: makale taslağı, şekiller ve tekrarlanabilirlik paketi
 
-| Faz | İş | Nerede çalışır |
-|---|---|---|
-| 6 | Makale taslağı ve tekrarlanabilirlik paketi | Claude + iş istasyonu |
+Yeni eğitim yoktur; GPU gerekmez. Taslak `manuscript/` klasöründe, rapor `docs/faz_6_rapor.md` dosyasındadır.
+
+### Adım 1. Şekilleri üretin, makale sayılarını kontrol edin, paket sürümlerini sabitleyin (tek satır)
+
+```bat
+python src\faz6_sekiller.py && python src\faz6_dogrula.py && pip freeze > requirements.txt
+```
+
+- Şekiller `figures\faz6\` altına PNG (300 dpi) ve PDF olarak yazılır. Şekil 3, `data\processed` ve `data\preds` klasörlerini kullanır; bulunamazsa atlanır ve ekrana yazılır.
+- `faz6_dogrula.py` makaledeki ve ek dosyadaki 11 tabloyu sonuç dosyalarından (`results\faz3`, `faz4v2`, `faz4b`, `faz5`) yeniden üretip karşılaştırır ve metindeki değerleri denetler. Son satırda `Bütün değerler sonuç dosyalarıyla uyuşuyor.` yazmalı. Tabloların kendisi `python src\faz6_tablolar.py` ile yazdırılır.
+- `requirements.txt` ortamdaki paket sürümlerinin tam listesidir.
+
+### Adım 2. Claude'a haber verin
+
+"Faz 6 şekilleri üretildi" yazmanız yeterli. Şekil 3'ü birlikte değerlendireceğiz.
+
+### Gönderim paketi
+
+Dergiye yüklenecek dosyalar `submission_CBM\` klasöründedir; yükleme sırası ve göndermeden önce bakılacaklar `submission_CBM\README_GONDERIM.md` dosyasında yazılıdır.
+
+### İsteğe bağlı: sonuçları yeniden üretme
+
+```bat
+reproduce.bat analiz
+```
+
+Kayıtlı tahminlerden istatistikleri, Faz 5 raporunu, şekilleri ve makale kontrolünü yeniden üretir (eğitim yapmaz). `reproduce.bat` (seçeneksiz) bütün hattı ham arşivlerden başlatır; günler sürer ve tamamlanan koşuları atlar.
+
+### Depoyu GitHub'a gönderme (12 Aralık 2026)
+
+Depo: `https://github.com/seyhuni/mamba_af`. Gönderim paketleri, `manuscript\`, `KAYNAKLAR\`, kişisel klasörler ve `results\tani\` (iş istasyonu tanı çıktıları) `.gitignore` ile dışarıda tutulur.
+
+```bat
+git rm -r -q --cached --ignore-unmatch results/tani
+git add .gitignore README.md MODEL_CARD.md KOMUTLAR.md reproduce.bat requirements.txt requirements-min.txt requirements-base.txt src configs docs experiments figures results
+git status --short
+git commit -m "Faz 3-6: modeller, degerlendirme, sekiller, tekrarlanabilirlik paketi" -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01LjMek7heL85dyazGVtQwWx"
+git branch -M main
+git remote add origin https://github.com/seyhuni/mamba_af.git
+git push -u origin main
+```
+
+`git status --short` çıktısında `??` ile başlayan satır kalmamalıdır. `git push` sırasında Git kendi oturum açma penceresini açar.
 
 ## Uzun işler için
 

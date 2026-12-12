@@ -1,0 +1,969 @@
+[
+  {
+    "name": "rr_xgb",
+    "src": "faz3",
+    "family": "rr_xgb",
+    "cfg": {
+      "max_depth": 6,
+      "n_estimators": 600,
+      "learning_rate": 0.05,
+      "pat_weight": true,
+      "gamma": 1.0,
+      "reg_lambda": 10.0
+    },
+    "thr": 0.2,
+    "weights": [
+      "checkpoints/faz3/rr_xgb__seed1.pkl",
+      "checkpoints/faz3/rr_xgb__seed2.pkl",
+      "checkpoints/faz3/rr_xgb__seed3.pkl"
+    ],
+    "need_signal": false,
+    "group": "baseline"
+  },
+  {
+    "name": "rr_logreg",
+    "src": "faz3",
+    "family": "rr_logreg",
+    "cfg": {
+      "C": 10.0,
+      "pat_weight": true,
+      "class_weight": "balanced"
+    },
+    "thr": 0.25,
+    "weights": [
+      "checkpoints/faz3/rr_logreg__seed1.pkl",
+      "checkpoints/faz3/rr_logreg__seed2.pkl",
+      "checkpoints/faz3/rr_logreg__seed3.pkl"
+    ],
+    "need_signal": false,
+    "group": "baseline"
+  },
+  {
+    "name": "rr_lstm",
+    "src": "faz3",
+    "family": "rr_lstm",
+    "cfg": {
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "model": {
+        "hidden": 128,
+        "layers": 3,
+        "drop": 0.3
+      },
+      "pat_balance": true
+    },
+    "thr": 0.15,
+    "weights": [
+      "checkpoints/faz3/rr_lstm__seed1.pt",
+      "checkpoints/faz3/rr_lstm__seed2.pt",
+      "checkpoints/faz3/rr_lstm__seed3.pt"
+    ],
+    "need_signal": false,
+    "group": "baseline"
+  },
+  {
+    "name": "cnn_win",
+    "src": "faz3",
+    "family": "cnn_win",
+    "cfg": {
+      "batch": 128,
+      "win_s": 5,
+      "hop_s": 0.5,
+      "lr": 0.001,
+      "wd": 0.05,
+      "infer_batch": 512,
+      "model": {
+        "width": 48,
+        "blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "drop": 0.3
+      },
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "steps_mult": 2.0
+    },
+    "thr": 0.3,
+    "weights": [
+      "checkpoints/faz3/cnn_win__seed1.pt",
+      "checkpoints/faz3/cnn_win__seed2.pt",
+      "checkpoints/faz3/cnn_win__seed3.pt"
+    ],
+    "need_signal": true,
+    "group": "baseline"
+  },
+  {
+    "name": "resnet_deep",
+    "src": "faz3",
+    "family": "resnet_deep",
+    "cfg": {
+      "batch": 96,
+      "win_s": 12,
+      "hop_s": 0.5,
+      "lr": 0.0005,
+      "wd": 0.01,
+      "infer_batch": 512,
+      "model": {
+        "width": 32,
+        "blocks": [
+          3,
+          4,
+          6,
+          3
+        ],
+        "drop": 0.1
+      },
+      "aug": 2.0,
+      "label_smooth": 0.05
+    },
+    "thr": 0.45,
+    "weights": [
+      "checkpoints/faz3/resnet_deep__seed1.pt",
+      "checkpoints/faz3/resnet_deep__seed2.pt",
+      "checkpoints/faz3/resnet_deep__seed3.pt"
+    ],
+    "need_signal": true,
+    "group": "baseline"
+  },
+  {
+    "name": "crnn",
+    "src": "faz3",
+    "family": "crnn",
+    "cfg": {
+      "batch": 64,
+      "crop_s": 30,
+      "lr": 0.001,
+      "wd": 0.01,
+      "infer_batch": 256,
+      "model": {
+        "width": 128,
+        "n_res": 4,
+        "hidden": 128,
+        "layers": 2,
+        "drop": 0.1
+      },
+      "boundary_frac": 0.25
+    },
+    "thr": 0.35,
+    "weights": [
+      "checkpoints/faz3/crnn__seed1.pt",
+      "checkpoints/faz3/crnn__seed2.pt",
+      "checkpoints/faz3/crnn__seed3.pt"
+    ],
+    "need_signal": true,
+    "group": "baseline"
+  },
+  {
+    "name": "transformer",
+    "src": "faz3",
+    "family": "transformer",
+    "cfg": {
+      "batch": 64,
+      "crop_s": 60,
+      "lr": 0.0005,
+      "wd": 0.05,
+      "infer_batch": 256,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "heads": 4,
+        "drop": 0.1,
+        "n_res": 1
+      }
+    },
+    "thr": 0.45,
+    "weights": [
+      "checkpoints/faz3/transformer__seed1.pt",
+      "checkpoints/faz3/transformer__seed2.pt",
+      "checkpoints/faz3/transformer__seed3.pt"
+    ],
+    "need_signal": true,
+    "group": "baseline"
+  },
+  {
+    "name": "unet",
+    "src": "faz3",
+    "family": "unet",
+    "cfg": {
+      "batch": 48,
+      "crop_s": 30,
+      "lr": 0.001,
+      "wd": 0.01,
+      "boundary_w": 1.0,
+      "infer_batch": 128,
+      "model": {
+        "width": 24,
+        "depth": 5,
+        "drop": 0.0
+      },
+      "aug": 2.0,
+      "label_smooth": 0.05
+    },
+    "thr": 0.5,
+    "weights": [
+      "checkpoints/faz3/unet__seed1.pt",
+      "checkpoints/faz3/unet__seed2.pt",
+      "checkpoints/faz3/unet__seed3.pt"
+    ],
+    "need_signal": true,
+    "group": "baseline"
+  },
+  {
+    "name": "hu2023",
+    "src": "faz3",
+    "family": "hu2023",
+    "cfg": {
+      "batch": 256,
+      "win_s": 3,
+      "lr": 0.001,
+      "wd": 0.05,
+      "infer_batch": 512,
+      "model": {
+        "width": 64,
+        "n_res": 8,
+        "layers": 2,
+        "heads": 4,
+        "drop": 0.3
+      },
+      "pat_balance": true,
+      "aug": 2.0,
+      "label_smooth": 0.05
+    },
+    "thr": 0.45,
+    "weights": [
+      "checkpoints/faz3/hu2023__seed1.pt",
+      "checkpoints/faz3/hu2023__seed2.pt",
+      "checkpoints/faz3/hu2023__seed3.pt"
+    ],
+    "need_signal": true,
+    "group": "baseline"
+  },
+  {
+    "name": "mamba",
+    "src": "faz4",
+    "family": "mamba",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 2,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      },
+      "warm_s": 30,
+      "warm_frac": 0.5
+    },
+    "thr": 0.3,
+    "weights": [
+      "checkpoints/faz4v2/mamba__seed1.pt",
+      "checkpoints/faz4v2/mamba__seed2.pt",
+      "checkpoints/faz4v2/mamba__seed3.pt"
+    ],
+    "need_signal": true,
+    "group": "mamba"
+  },
+  {
+    "name": "mamba_ctx30s",
+    "src": "faz4",
+    "family": "mamba_ctx30s",
+    "cfg": {
+      "crop_s": 30,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 2,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      },
+      "warm_s": 30,
+      "warm_frac": 0.5,
+      "infer_window_s": 30
+    },
+    "thr": 0.5,
+    "weights": [
+      "checkpoints/faz4v2/mamba_ctx30s__seed1.pt"
+    ],
+    "need_signal": true,
+    "group": "mamba_abl"
+  },
+  {
+    "name": "mamba_ctx5min",
+    "src": "faz4",
+    "family": "mamba_ctx5min",
+    "cfg": {
+      "crop_s": 300,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 2,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      },
+      "warm_s": 30,
+      "warm_frac": 0.5,
+      "infer_window_s": 300
+    },
+    "thr": 0.55,
+    "weights": [
+      "checkpoints/faz4v2/mamba_ctx5min__seed1.pt"
+    ],
+    "need_signal": true,
+    "group": "mamba_abl"
+  },
+  {
+    "name": "mamba_ctx30min",
+    "src": "faz4",
+    "family": "mamba_ctx30min",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 2,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      },
+      "warm_s": 30,
+      "warm_frac": 0.5,
+      "infer_window_s": 1800
+    },
+    "thr": 0.35,
+    "weights": [
+      "checkpoints/faz4v2/mamba__seed1.pt",
+      "checkpoints/faz4v2/mamba__seed2.pt",
+      "checkpoints/faz4v2/mamba__seed3.pt"
+    ],
+    "need_signal": true,
+    "group": "mamba_abl"
+  },
+  {
+    "name": "mamba_rr",
+    "src": "faz4",
+    "family": "mamba_rr",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 2,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "rr",
+        "bidir": false
+      },
+      "warm_s": 30,
+      "warm_frac": 0.5
+    },
+    "thr": 0.45,
+    "weights": [
+      "checkpoints/faz4v2/mamba_rr__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "mamba_abl"
+  },
+  {
+    "name": "mamba_ecgrr",
+    "src": "faz4",
+    "family": "mamba_ecgrr",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 2,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg+rr",
+        "bidir": false
+      },
+      "warm_s": 30,
+      "warm_frac": 0.5
+    },
+    "thr": 0.3,
+    "weights": [
+      "checkpoints/faz4v2/mamba_ecgrr__seed1.pt"
+    ],
+    "need_signal": true,
+    "group": "mamba_abl"
+  },
+  {
+    "name": "mamba_bidir",
+    "src": "faz4",
+    "family": "mamba_bidir",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 0,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 4,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": true
+      },
+      "warm_s": 30,
+      "warm_frac": 0.5,
+      "infer_window_s": 1800
+    },
+    "thr": 0.1,
+    "weights": [
+      "checkpoints/faz4v2/mamba_bidir__seed1.pt"
+    ],
+    "need_signal": true,
+    "group": "mamba_abl"
+  },
+  {
+    "name": "mamba_layers_a",
+    "src": "faz4",
+    "family": "mamba_layers_a",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 2,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 2,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      },
+      "warm_s": 30,
+      "warm_frac": 0.5
+    },
+    "thr": 0.35,
+    "weights": [
+      "checkpoints/faz4v2/mamba_layers_a__seed1.pt"
+    ],
+    "need_signal": true,
+    "group": "mamba_abl"
+  },
+  {
+    "name": "mamba_layers_b",
+    "src": "faz4",
+    "family": "mamba_layers_b",
+    "cfg": {
+      "crop_s": 1800,
+      "signal_s": 7200,
+      "lr": 0.001,
+      "wd": 0.05,
+      "delay_s": 2,
+      "pat_balance": true,
+      "boundary_frac": 0.25,
+      "aug": 2.0,
+      "label_smooth": 0.0,
+      "infer_batch": 8,
+      "model": {
+        "width": 128,
+        "layers": 6,
+        "d_state": 8,
+        "expand": 2,
+        "drop": 0.1,
+        "down": 4,
+        "n_res": 1,
+        "inputs": "ecg",
+        "bidir": false
+      },
+      "warm_s": 30,
+      "warm_frac": 0.5
+    },
+    "thr": 0.3,
+    "weights": [
+      "checkpoints/faz4v2/mamba_layers_b__seed1.pt"
+    ],
+    "need_signal": true,
+    "group": "mamba_abl"
+  },
+  {
+    "name": "snn",
+    "src": "faz4b",
+    "family": "snn",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.8,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "thr": 0.3,
+    "weights": [
+      "checkpoints/faz4b/snn__seed1.pt",
+      "checkpoints/faz4b/snn__seed2.pt",
+      "checkpoints/faz4b/snn__seed3.pt"
+    ],
+    "need_signal": false,
+    "group": "snn"
+  },
+  {
+    "name": "snn_T2",
+    "src": "faz4b",
+    "family": "snn_T2",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.8,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 2
+      }
+    },
+    "thr": 0.3,
+    "weights": [
+      "checkpoints/faz4b/snn_T2__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "snn_abl"
+  },
+  {
+    "name": "snn_T4",
+    "src": "faz4b",
+    "family": "snn_T4",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.8,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 4
+      }
+    },
+    "thr": 0.2,
+    "weights": [
+      "checkpoints/faz4b/snn_T4__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "snn_abl"
+  },
+  {
+    "name": "snn_th05",
+    "src": "faz4b",
+    "family": "snn_th05",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.8,
+        "v_th": 0.5,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "thr": 0.25,
+    "weights": [
+      "checkpoints/faz4b/snn_th05__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "snn_abl"
+  },
+  {
+    "name": "snn_th2",
+    "src": "faz4b",
+    "family": "snn_th2",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.8,
+        "v_th": 2.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "thr": 0.35,
+    "weights": [
+      "checkpoints/faz4b/snn_th2__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "snn_abl"
+  },
+  {
+    "name": "snn_uni",
+    "src": "faz4b",
+    "family": "snn_uni",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.8,
+        "v_th": 1.0,
+        "bidir": false,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "thr": 0.5,
+    "weights": [
+      "checkpoints/faz4b/snn_uni__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "snn_abl"
+  },
+  {
+    "name": "snn_reg0",
+    "src": "faz4b",
+    "family": "snn_reg0",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.0,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.8,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "thr": 0.35,
+    "weights": [
+      "checkpoints/faz4b/snn_reg0__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "snn_abl"
+  },
+  {
+    "name": "snn_reg05",
+    "src": "faz4b",
+    "family": "snn_reg05",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.5,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.8,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      }
+    },
+    "thr": 0.3,
+    "weights": [
+      "checkpoints/faz4b/snn_reg05__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "snn_abl"
+  },
+  {
+    "name": "snn_distill",
+    "src": "faz4b",
+    "family": "snn_distill",
+    "cfg": {
+      "input": "rr",
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.8,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1
+      },
+      "distill": {
+        "tag": "faz4v2",
+        "final_seed": 1,
+        "alpha": 0.5
+      }
+    },
+    "thr": 0.25,
+    "weights": [
+      "checkpoints/faz4b/snn_distill__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "snn_abl"
+  },
+  {
+    "name": "snn_ecg",
+    "src": "faz4b",
+    "family": "snn_ecg",
+    "cfg": {
+      "input": "ecg_delta",
+      "batch": 64,
+      "lr": 0.002,
+      "wd": 0.01,
+      "pat_balance": true,
+      "infer_batch": 64,
+      "rate_reg": 0.1,
+      "model": {
+        "hidden": 128,
+        "layers": 2,
+        "beta": 0.8,
+        "v_th": 1.0,
+        "bidir": true,
+        "rec": true,
+        "drop": 0.1,
+        "sim_steps": 1,
+        "delta": 0.25,
+        "kernel": 20
+      },
+      "crop_s": 60,
+      "boundary_frac": 0.25,
+      "aug": 1.0
+    },
+    "thr": 0.05,
+    "weights": [
+      "checkpoints/faz4b/snn_ecg__seed1.pt"
+    ],
+    "need_signal": true,
+    "group": "snn_abl"
+  },
+  {
+    "name": "rr_lstm_h8",
+    "src": "faz3",
+    "family": "rr_lstm",
+    "cfg": {
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "model": {
+        "hidden": 8,
+        "layers": 1,
+        "drop": 0.0
+      },
+      "pat_balance": true
+    },
+    "thr": 0.25,
+    "weights": [
+      "checkpoints/faz5/rr_lstm_h8__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "small"
+  },
+  {
+    "name": "rr_lstm_h16",
+    "src": "faz3",
+    "family": "rr_lstm",
+    "cfg": {
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "model": {
+        "hidden": 16,
+        "layers": 1,
+        "drop": 0.0
+      },
+      "pat_balance": true
+    },
+    "thr": 0.4,
+    "weights": [
+      "checkpoints/faz5/rr_lstm_h16__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "small"
+  },
+  {
+    "name": "rr_lstm_h32",
+    "src": "faz3",
+    "family": "rr_lstm",
+    "cfg": {
+      "batch": 128,
+      "seq_beats": 128,
+      "lr": 0.002,
+      "wd": 0.01,
+      "model": {
+        "hidden": 32,
+        "layers": 1,
+        "drop": 0.0
+      },
+      "pat_balance": true
+    },
+    "thr": 0.5,
+    "weights": [
+      "checkpoints/faz5/rr_lstm_h32__seed1.pt"
+    ],
+    "need_signal": false,
+    "group": "small"
+  }
+]

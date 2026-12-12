@@ -34,7 +34,7 @@ def meta_of(dataset: str) -> pd.DataFrame:
     return meta.sort_values("record").reset_index(drop=True)
 
 
-def chunks(meta: pd.DataFrame, max_samples: int = 50_000_000) -> list[list[int]]:
+def chunks(meta: pd.DataFrame, max_samples: int = 400_000_000) -> list[list[int]]:
     """Row indices grouped so that a group holds at most max_samples samples (long recordings alone)."""
     out, cur, tot = [], [], 0
     for i, n in enumerate(np.maximum(meta.n.to_numpy(), (meta.duration_s.to_numpy() * FS).astype(np.int64))):

@@ -16,3 +16,16 @@ checkpoints/
 # işletim sistemi
 Thumbs.db
 desktop.ini
+# depoda yayımlanmayanlar: gönderim paketleri, makale taslakları, kaynak kitap, kişisel notlar, iş istasyonu tanı çıktıları
+blackmamba_*_submission_*/
+submission_CBM/
+manuscript/
+*.zip
+*.rar
+KAYNAKLAR/
+AF_Yuku_Huseyin_Yanik/
+Claude outputs/
+notebooks/
+results/tani/
+00_ADIM_ADIM.*
+Calisma3_AF_Mamba_SNN_ADIM_ADIM.md
